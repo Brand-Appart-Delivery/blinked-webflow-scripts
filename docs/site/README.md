@@ -8,6 +8,7 @@ Détails dans les trois rapports :
 | [cms.md](cms.md) | 16 collections, champs, relations (erDiagram), items exemples, collections mortes |
 | [webflow-structure.md](webflow-structure.md) | Pages, sections, 17 composants, styles et variables, interactions, formulaires, **custom code par page (copie exacte)** |
 | [front.md](front.md) | Types d'URL, librairies, interactions publiées, modules JS par page, SEO technique, poids |
+| [sous-services.md](sous-services.md) | Pages sous-service (2026-12-01) : composants « Sous-service - … », correspondance avec le contenu Netlify, reste à faire |
 
 ## Identité
 

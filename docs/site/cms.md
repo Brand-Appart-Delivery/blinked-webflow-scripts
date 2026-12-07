@@ -168,9 +168,8 @@ Items : Quentin Lemonnier (Fondateur & CEO), Claire Gicquel (Head of SEA), « No
 | Slug | `slug` | PlainText | R | |
 | Levier | `levier` | Reference → Leviers Réalisations | | |
 | Image de couverture | `image-de-couverture` | Image | | |
-| Overlay | `overlay` | Image | | aussi OG image du template |
+| SEO / Image de partage | `overlay` | Image | | og:image / twitter:image du template (slug historique `overlay`) |
 | Description brève | `description-breve` | PlainText 1 ligne | | |
-| Description | `description` | RichText | | |
 | Pourcentage 1 | `pourcentage-clics` | PlainText 1 ligne | | **slug ≠ libellé** ; valeur texte (« +1M ») |
 | Texte Pourcentage 1 | `texte-pourcentage-1` | PlainText 1 ligne | | |
 | Pourcentage 2 | `pourcentage-conversion` | PlainText 1 ligne | | **slug ≠ libellé** |
@@ -179,7 +178,6 @@ Items : Quentin Lemonnier (Fondateur & CEO), Claire Gicquel (Head of SEA), « No
 | Pourcentage 4 / Texte Pourcentage 4 | `pourcentage-4` / `texte-pourcentage-4` | PlainText 1 ligne | | **jamais remplis** |
 | Services | `services` | MultiReference → Services | | 1 item renseigné |
 | Secteurs Case studies | `secteurs-case-studies` | MultiReference → Secteurs Réalisations | | 1 item renseigné |
-| Accompagnement | `accompagnement` | RichText | | |
 | Avis | `avis` | Reference → Témoignages clients | | 1 item renseigné |
 | SEO / Meta-title | `seo-meta-title` | PlainText 1 ligne | | SEO — **vide partout** |
 | SEO / Meta-desc | `seo-meta-desc` | PlainText 1 ligne | | SEO — **vide partout** |
@@ -420,7 +418,11 @@ carte résultat clé, « Les résultats clés » (Pourcentage 1-4), « La probl�
 carrousel des autres cas.
 
 Champs regroupés dans le CMS : Hero · Carte résultat clé · Les résultats clés · La problématique ·
-Récit (composants) · Le mot du client · Cartes et classement · SEO · Ancienne fiche (plus affichée).
+Récit (composants) · Le mot du client · Cartes et classement · SEO (Meta-title, Meta-desc, Image de partage).
+
+2026-12-01 : champs `description` et `accompagnement` supprimés (ancienne fiche, plus affichés), avec
+leurs éléments masqués du template ; `overlay` renommé « SEO / Image de partage ». Sauvegarde :
+`backups/cms-backup-2026-12-01-ancienne-fiche-suppression.json`.
 
 ### Composants du rich text « Récit » (groupe « Cas d'étude »)
 

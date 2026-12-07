@@ -1,0 +1,35 @@
+// Accordéon de FAQ statique (components/accordion.js), pages sous-service.
+//
+// Structure : [data-accordion] > [data-accordion-item] >
+//   [data-accordion-trigger] (.faq6_question) + [data-accordion-panel] (.faq6_answer)
+// Les réponses ne sont repliées que si le JS tourne ([data-accordion-ready]) :
+// sans JS, toute la FAQ reste lisible.
+
+[data-accordion-ready] {
+  [data-accordion-panel] {
+    overflow: hidden;
+    transition: height 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  [data-accordion-trigger] {
+    cursor: pointer;
+  }
+
+  // Le « + » pivote en « × » quand la question est ouverte.
+  // On fait pivoter l'icône, pas la pastille grise (.faq6_plus_wrapper) :
+  // elle est plus large que haute et se déformerait en tournant.
+  .faq6_plus_wrapper .icon-embed-xxsmall {
+    transition: transform 0.3s ease;
+  }
+
+  .is-open .faq6_plus_wrapper .icon-embed-xxsmall {
+    transform: rotate(45deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-accordion-ready] [data-accordion-panel],
+  [data-accordion-ready] .faq6_plus_wrapper .icon-embed-xxsmall {
+    transition: none;
+  }
+}

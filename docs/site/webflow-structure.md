@@ -35,6 +35,39 @@ Légende des statuts : **Publiée** = `draft:false` et publiable · **Brouillon*
 | Page juridique | `/static-template-slug-1749804729172` | `6979ce915767387cd0f9aa30` | Brouillon | Gabarit de page légale |
 | Marquee CSS | `/marquee-css` | `6979ce915767387cd0f9aa33` | Brouillon | Bac à sable pour le marquee CSS (`👌-marquee-*`) |
 
+### 1.1 bis Pages services et sous-services (créées le 1/12/2026, en brouillon)
+
+Demande client : le design du template Services sert aux pages « sous-service », aux URLs racine
+ci-dessous (une page CMS ne peut pas être à la racine, d'où des pages statiques ; elles seront
+construites avec les composants « Sous-service - … », voir `sous-services.md`). Contenu : site texte Netlify
+`hilarious-empanada-133dc5.netlify.app`. Design des 3 pages parentes : à venir.
+
+| Groupe | Page | Slug | ID |
+|---|---|---|---|
+| SEA | **Agence SEA** (parente) | `/agence-sea` | `6b0f410f548476cfb4b0158b` |
+| SEA | Google Ads | `/google-ads` | `6b0f4cb19b18ca7ab4b62c2d` |
+| SEA | ChatGPT Ads | `/chatgpt-ads` | `6b0f4d815e48fb343deb5a60` |
+| SEA | Bing Ads | `/bing-ads` | `6b0f411164c3b634f6e84e02` |
+| SEA | E-commerce | `/e-commerce` | `6b0f4d8112f69b74a0a6e9e3` |
+| SEA | Leadgen | `/leadgen` | `6b0f4d8207312ffa164236ff` |
+| SEA | Réduire son CPA | `/reduire-son-cpa` | `6b0f4d83ef97d59b814bef3f` |
+| SMA | **Agence SMA** (parente) | `/agence-sma` | `6b0f4113e58085ed87d4e23e` |
+| SMA | Stratégie Social Ads | `/strategie-social-ads` | `6b0f4d83e7c9c6e3e8f348d5` |
+| SMA | Meta Ads | `/agence-meta-ads` | `6b0f4d840ba1c346ad4e564c` |
+| SMA | TikTok Ads | `/agence-tiktok-ads` | `6b0f4d86fdb725a3d004fd02` |
+| SMA | LinkedIn Ads | `/agence-linkedin-ads` | `6b0f4d86d63c6c5b332cc754` |
+| SMA | Pinterest Ads | `/agence-pinterest-ads` | `6b0f4d8729862a71d9714587` |
+| Programmatique | **Agence Programmatique** (parente) | `/agence-programmatique` | `6b0f4118dc075f9b99c68caf` |
+| Programmatique | DV360 | `/dv360` | `6b0f4d872ee60b50f5e91a09` |
+| Programmatique | Amazon DSP | `/amazon-dsp` | `6b0f4d883354787fd95d9680` |
+| Programmatique | Display & Vidéo 360 | `/display-video` | `6b0f4d88d686af105ccc7cd4` |
+| Programmatique | CTV & DOOH | `/ctv-dooh` | `6b0f4d890493e8b22bc1bf5e` |
+| Programmatique | Retargeting programmatique | `/retargeting` | `6b0f4d8a0493e8b22bc1bf98` |
+
+Méga-menu « Nos services » (composant Nav) : `.mega_services > .mega_cols > .mega_col × 3`,
+chaque colonne = `.mega_col-title` (pastille `.services_card_icon.is-menu` avec SVG intégré `.mega_icon` + titre en capitales SEA / Social / Programmatique, lien vers la page parente) + `.mega_sublinks > .mega_sublink` (sous-services),
+tous liés en mode « page ». La carte cas client K-Way et le lien « Tous nos cas d'étude » ont été retirés (1/12/2026).
+
 ### 1.2 Templates CMS
 
 | Template | Chemin des items | ID page | Collection | Statut | Rôle |
@@ -76,11 +109,12 @@ Squelette commun à presque toutes les pages (Client-First) : `body > .page-wrap
    2. `section.section_a-propos`
    3. `section.section_services`
    4. `section.section_chiffres-cles`. C'est une instance **détachée** de « Section - Chiffres clés » (même id d'élément `a542b311-…`) : la section contient aussi l'image `.chiffres_cle_bg_abs` et l'embed `.chiffres-cle_bg_bottom`.
-   5. `section.section_case-study`
-   6. `section.section_avis`
-   7. `section.section_blog`
-   8. composant **Section - Groupe**
-   9. composant **Footer + CTA** (Title et Text surchargés)
+   5. `section.section_case-study` **masquée** (1/12/2026, ancien carrousel swiper `.is-cs` gardé de côté)
+   6. composant **Section - Cases slider** (props Tagline « Case Studies », Titre « Nos succès : la performance en action », Texte surchargés ; slot « Cartes » = Collection List Réalisations recréée sur la page, mêmes liaisons que le template Services)
+   7. `section.section_avis`
+   8. `section.section_blog`
+   9. composant **Section - Groupe**
+   10. composant **Footer + CTA** (Title et Text surchargés)
 
 ### Services (`697b459098e7daa6c0ee89bc`)
 1. Global Styles · `.nav_fixed` (vide)

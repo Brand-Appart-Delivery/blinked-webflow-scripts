@@ -1,9 +1,9 @@
-// src/components/cases-slider.js — carrousel de cas clients (fiches service).
+// src/components/cases-slider.js — carrousel de cas clients (fiches service, Home).
 // Maquette Figma 2896-4892 : carte active large au centre (accroche, chiffres,
 // bouton « Découvrir »), cartes voisines étroites avec le logo client, les
 // deux voisines directes légèrement plus bas. Défilement en boucle.
 //
-// STRUCTURE (posée dans Webflow, template Services) :
+// STRUCTURE (composant Webflow « Section - Cases slider », template Services et Home) :
 //   section[data-cslider]
 //     [data-cslider-viewport]               zone visible (overflow hidden)
 //       Collection List → Réalisations

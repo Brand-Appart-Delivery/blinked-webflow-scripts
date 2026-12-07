@@ -13,6 +13,7 @@ import { initCore } from "./core/core.js";
 import { initSvgInline } from "./content/svg-inline.js";
 import { initTitleAccent } from "./content/title-accent.js";
 import { initCaseStudy } from "./content/case-study.js";
+import { initSousService } from "./content/sous-service.js";
 import { initBento } from "./components/bento.js";
 import { initSliders } from "./components/sliders.js";
 import { initMagnetic } from "./components/magnetic.js";
@@ -23,6 +24,7 @@ import { initGallery } from "./components/gallery.js";
 import { initNavDropdown } from "./components/nav-dropdown.js";
 import { initNavScroll } from "./components/nav-scroll.js";
 import { initLogoMarquee } from "./components/logo-marquee.js";
+import { initAccordion } from "./components/accordion.js";
 import { initCardsReveal } from "./animations/cards-reveal.js";
 import { initImageReveal } from "./animations/image-reveal.js";
 import { initParallax, initStoryParallax } from "./animations/parallax.js";
@@ -39,6 +41,7 @@ onReady(() => {
   initTitleAccent();
   initBento(); // avant case-study : retire les cases vides du bento
   initCaseStudy();
+  initSousService(); // avant les animations : retire les paragraphes vides
 
   // Composants
   initSliders();
@@ -50,6 +53,7 @@ onReady(() => {
   initCasesSlider();
   initVideoPlayer();
   initGallery();
+  initAccordion();
 
   // Animations et sections (en dernier)
   initCardsReveal();

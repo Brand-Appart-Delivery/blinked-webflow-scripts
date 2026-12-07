@@ -1,0 +1,23 @@
+// Fiche sous-service (template CMS « Sous-services », /expertises/…).
+//
+// Le rich text « Contenu » ([data-ss-contenu]) contient les composants
+// « Sous-service - … » : ce sont des sections pleine largeur, le rich text ne
+// doit ajouter ni marge ni décalage autour.
+
+[data-ss-contenu] {
+  // Pas de pseudo-éléments « clearfix » de .w-richtext entre les sections
+  &::before,
+  &::after {
+    content: none;
+  }
+
+  > * {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  // Paragraphes vides de l'éditeur, avant que le JS ne les retire
+  > p:empty {
+    display: none;
+  }
+}
