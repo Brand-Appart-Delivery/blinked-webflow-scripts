@@ -91,11 +91,14 @@ Légende : **R** = requis. Tous les champs sont éditables. `name` et `slug` son
 | Contenu de l'article | `contenu-de-l-article` | RichText | | jusqu'à ~21 000 car. HTML |
 | Catégorie de blog | `categorie-de-blog` | Reference → Catégories Blogs | | renseigné sur 95/95 |
 | Auteurs | `auteurs` | Reference (simple) → Auteurs | | **1 seul article renseigné** |
-| FAQ | `faq` | MultiReference → FAQs | | 90/95 articles, 3 à 8 FAQ par article (5 en général) |
-| FAQ_HTML | `faq-html` | RichText | | **champ alternatif, utilisé sur 1 seul article** (`sea-google-ads`) |
+| FAQ | `faq` | MultiReference → FAQs | | 91/95 articles, 3 à 8 FAQ par article (5 en général) |
 | SEO / Meta-title | `seo-meta-title` | PlainText 1 ligne | | SEO — 95/95 |
 | SEO / Meta-desc | `seo-meta-desc` | PlainText 1 ligne | | SEO — 90/95 |
-| Page | `page` | Option | | options : `Lexique` (id `27749cf32912985d80106ea4d90f43b6`) — **jamais utilisé** |
+| Page | `page` | Option | | options : `Lexique` — **jamais utilisé**, groupe « À supprimer » : la suppression est bloquée car le champ est encore lié quelque part dans le Designer |
+
+2026-12-07 : `faq-html` supprimé. Ses 4 questions (article `sea-google-ads`) sont devenues des fiches
+FAQs liées par la multi-réf `faq`. Sauvegarde : `backups/cms-backup-2026-12-07-champs-supprimes-blog.json`.
+Groupes : Infos & classement · Contenu · FAQ · SEO · À supprimer.
 
 Usage des catégories : Publicité sectorielle 22, Formats & Campagnes Google Ads 18, Métriques & Budget Google Ads 14, Agences & Conseil 12, Stratégie Google Ads 10, Gestion de compte Google Ads 6, Google Ads sectoriel 6, SEA / Search Ads 2, Stratégie 2, Expertise 2, Data & Analytics 1. Les catégories « Programmatique & Display » et « Social Ads / SMA » n'ont aucun article.
 
@@ -143,8 +146,15 @@ Items : Quentin Lemonnier (Fondateur & CEO), Claire Gicquel (Head of SEA), « No
 | Question | `name` | PlainText | R |
 | Slug | `slug` | PlainText | R |
 | Réponses | `reponses` | RichText | |
+| Sous-service | `sous-service` | Reference → Sous-services | |
+| Ordre | `ordre` | Number (entier) | |
 
-498 items, tous publiés. Slug généré sous la forme `{slug-article}-q{n}-{question-tronquée}` (ex. `creer-compte-google-ads-expert-q6-comment-securiser-les-acces-lors-de-la-d`), donc chaque FAQ est attachée à un article précis. 459 FAQ sont référencées par un article, **39 orphelines**, 3 questions en doublon exact.
+2026-12-07 : `sous-service` + `ordre` ajoutés (groupe « Page sous-service »). Le template
+Sous-services affiche une liste FAQs filtrée sur « Sous-service = fiche en cours », triée par
+« Ordre ». Les FAQ des articles et des services restent liées depuis leur fiche (multi-réf), sans
+ces deux champs.
+
+498 items au 2026-11-17 (avant l'ajout des FAQ des sous-services et de `sea-google-ads`), tous publiés. Slug généré sous la forme `{slug-article}-q{n}-{question-tronquée}` (ex. `creer-compte-google-ads-expert-q6-comment-securiser-les-acces-lors-de-la-d`), donc chaque FAQ est attachée à un article précis. 459 FAQ sont référencées par un article, **39 orphelines**, 3 questions en doublon exact.
 **Exemple** : `6a0c76eccb75103bf438bb60` — Q : « Comment sécuriser les accès lors de la délégation à une agence partenaire ? » — R : « La sécurité de vos actifs financiers est une priorité. Vous devez définir des permissions strictes entre les accès "Standard" et "Administrateur". Il est impératif d'inviter vos collaborateurs ou votr… »
 
 ### 3.5 🌐 Lexiques — `lexiques` (`6979ce915767387cd0f9aaae`)
@@ -166,7 +176,7 @@ Items : Quentin Lemonnier (Fondateur & CEO), Claire Gicquel (Head of SEA), « No
 |---|---|---|---|---|
 | Nom de l'entreprise | `name` | PlainText | R | |
 | Slug | `slug` | PlainText | R | |
-| Levier | `levier` | Reference → Leviers Réalisations | | |
+| Levier | `levier` | Reference → Leviers Réalisations | | remplacé par `tags-leviers`, groupe « À supprimer » (suppression bloquée : encore lié dans le Designer) |
 | Image de couverture | `image-de-couverture` | Image | | |
 | SEO / Image de partage | `overlay` | Image | | og:image / twitter:image du template (slug historique `overlay`) |
 | Description brève | `description-breve` | PlainText 1 ligne | | |
@@ -226,32 +236,25 @@ Items : Saas, Startup, « SMA Opitmisation » (faute de frappe, et c'est un levi
 | CTA / Description | `cta-description` | PlainText 1 ligne | |
 | CTA / Texte bouton | `cta-texte-bouton` | PlainText 1 ligne | |
 
-**Refonte du 2026-11-17 / 18 (Figma 3067-9772)** : la collection est à **60/60 champs** (limite Webflow). Les champs des anciennes sections (caractéristiques, méthodologie, blocs stratégie / data) ont été **renommés et réutilisés** : leur slug reste l'ancien, seul le nom affiché change. Ancien contenu : `backups/cms-backup-2026-11-17-services-refonte.json`. Tout est lié à de vrais éléments (pas de rich text) pour que le Designer affiche le rendu final.
+**Refonte du 2026-11-17 / 18 abandonnée, champs supprimés le 2026-12-07.** Le template Services est revenu à
+l'ancienne mise en page (caractéristiques, processus, expertises, blocs image + texte, leviers, FAQ,
+Footer + CTA). Les 24 champs propres à la refonte (hero, carte hero, intro, problème, vidéo,
+bénéfices) ont été supprimés, ainsi que le bloc de hero masqué du template qui les affichait :
+la collection passe de 60 à 37 champs. Le contenu « intro / problème » a été repris par les pages
+Sous-services. Sauvegarde : `backups/cms-backup-2026-12-07-champs-supprimes-services.json`
+(24 champs × 4 items).
 
-| Nom affiché | Slug | Type |
-|---|---|---|
-| Hero / Titre accent | `hero-titre-accent` | PlainText (fin du H1 en italique, `content/title-accent.js`) |
-| Hero / Texte | `hero-texte` | PlainText |
-| Hero / Bouton secondaire | `hero-bouton-secondaire` | PlainText (lien `#expertises`) |
-| Carte hero / Titre, Titre suffixe, Texte | `carte-hero-titre`, `carte-hero-titre-suffixe`, `carte-hero-texte` | PlainText (le label « Notre lecture » est fixe) |
-| Carte hero / Info 1-3 label | `caracteristiques-description-1..3` | PlainText (réutilisés) |
-| Carte hero / Info 1-3 valeur | `carte-hero-info-1..3-valeur-2` | PlainText |
-| Intro / Titre, Texte 1, Texte 2 | `intro-titre`, `intro-texte-1`, `intro-texte-2` | PlainText |
-| Intro / Point 1-3 | `caracteristiques-titre-1..3` | PlainText (réutilisés) |
-| Problème / Titre, Sous-titre | `probleme-titre`, `probleme-sous-titre` | PlainText |
-| Problème 1-4 / Titre, Texte | `processus-titre-1..4`, `processus-description-1..4` | PlainText (réutilisés ; titre vide = ligne masquée) |
-| Vidéo / Titre, Texte, Lien, Poster | `video-titre`, `video-texte`, `video-lien` (VideoLink), `video-poster` (Image) | lien vide = section masquée ; poster + bouton lecture (`components/video-player.js`). Lien provisoire : Big Buck Bunny |
-| Bénéfices / Titre | `benefices-titre` | PlainText |
-| Bénéfice 1 / Titre, Sous-titre, Texte, Illustration | `processus-titre-5`, `processus-description-5`, `feature-bloc-1-description`, `section-2-image` | réutilisés |
-| Bénéfice 2 / Titre, Sous-titre, Texte, Illustration | `feature-bloc-1-titre`, `caracteristiques-h2`, `feature-bloc-2-description`, `benefice-2-illustration` | réutilisés + Image |
-| Bénéfice 3 / Titre, Sous-titre, Texte, Illustration | `feature-bloc-2-titre`, `benefice-3-sous-titre`, `benefice-3-texte`, `benefice-3-illustration` | |
+Les champs réutilisés par la refonte ont retrouvé un nom lié à leur section : « Caractéristique 1-3 /
+Titre, Description », « Processus / Titre, Image », « Processus étape 1-4 / Titre, Description »,
+« Bloc 1-2 / Titre, Texte ». Ajoutés pour le méga-menu : `sous-titre-menu` (PlainText) et
+`sous-services-mega-menu` (MultiReference → Sous-services).
 
-« La différence se joue sur » et « Notre lecture » (carte) sont des textes fixes du template. Champs rangés en groupes Webflow par section (Général & menu, 1. Hero, 1b. Carte, 2. Notre lecture, 3. Le problème, 4. Expertises, 5. Vidéo, 6. Ce que vous gagnez, CTA, SEO).
+Groupes Webflow : Général & menu · 1. Hero · 2. Caractéristiques · 3. Le processus · 4. Expertises ·
+5. Blocs image + texte · 6. Leviers · 7. CTA final (props du composant Footer + CTA) · SEO.
 
 Expertises Services : champ `illustration` (Image) ajouté, affiché à la place du logo. Expertises SEA renommées (Search & RSA, Shopping & Merchant Center, YouTube & Demand Gen, Remarketing & audiences) et créées (Performance Max maîtrisé, Tracking & data). Sauvegarde avant modification : `backups/cms-backup-2026-11-17-services-refonte.json`.
 
 Items : SEA (`sea-google-ads`, publié), SMA (`sma-social-media-advertising`, publié), Programmatique (`expertise-programmatique`, **brouillon mais publié le 04/03**), « SEA - SMA - PROGAMATIQUE » (`sea---sma---progamatique`, brouillon vide, faute de frappe, référencé par une réalisation).
-Collection « page builder » : chaque section de la fiche service = un groupe de champs numérotés (pas de field groups Webflow définis).
 **Exemple** : `6995b8bf8476011e892a20ac` — « SEA (Search Engine Advertising) » / `sea-google-ads` ; h1 « Vos clients vous cherchent déjà. Assurons-nous qu'ils vous trouvent. » ; theme « SEA » ; description-breve « Le SEA vous positionne exactement au moment où le besoin apparaît. Notre objectif : transformer cette recherche en appel, en devis ou en vente… » ; plateformes → Google, Microsoft, Apple Search ads ; caractéristiques : Visibilité instantanée / Trafic qualifié / Résultats mesurables ; méthodologie (H2 « Un pilotage structuré de votre acquisition ») : Audit & analyse → Configuration technique → Lancement & optimisation → Reporting transparent ; expertises → Search, Display, Shopping, YouTube / Vidéo ; CTA « Vous souhaitez activer la publicité Google mais ne savez pas par où commencer ? » / bouton « Parler à un expert » ; SEO title « Agence SEA & Google Ads : Search, Shopping, YouTube | Blinked ».
 
 ### 3.9 🔒 Plateformes Services — `plateformes-services` (`697b340231c56641c73f07eb`)
@@ -387,7 +390,7 @@ Créée le 02/06/2026, template publié, **0 item**.
 - **FAQs** : 39 FAQ orphelines (dont les 9 articles en brouillon expliquent probablement une partie), 3 questions dupliquées.
 
 ### Incohérences / champs inutilisés
-- Champs jamais remplis : Blog `page` (Option), Blog `faq-html` (1 seul usage), Réalisations `pourcentage-3/4` + textes + `seo-meta-*`, Services `processus-*-5`, Auteurs `image-profil`, Equipes `image-de-profil`.
+- Champs jamais remplis : Blog `page` (Option, à supprimer), Réalisations `pourcentage-3/4` + textes + `seo-meta-*`, Services `processus-*-5`, Auteurs `image-profil`, Equipes `image-de-profil`.
 - Slugs de champ ≠ libellés (piège pour le code) : `pourcentage-clics` = « Pourcentage 1 », `pourcentage-conversion` = « Pourcentage 2 », `caracteristiques-h2` = « Méthodologie / H2 », `processus-*` = « Méthodologie / … », `feature-bloc-1-*` = « BLOC STRATEGIE », `feature-bloc-2-*` = « BLOC DATA », `icone-2` = « Icone », `section-2-image` = « Méthodologie - image », `afficher-ff` = « Afficher ? ».
 - Conventions SEO hétérogènes : `seo-meta-title`/`seo-meta-desc` partout sauf Lexiques (`seo-metatitle`/`seo-metadescription`).
 - Slugs de collection : `case-studie` (anglais tronqué, URL publique `/case-studie/…` alors que la liste est `/realisations`), `tag-case-studies` pour des secteurs.
@@ -413,12 +416,16 @@ Créée le 02/06/2026, template publié, **0 item**.
 ## Fiche cas client (template Réalisations, refonte Figma 2896-793 — 2026-11-18)
 
 Sections du template, dans l'ordre : hero (`[data-dark-hero]`, image = « Image de couverture »),
-carte résultat clé, « Les résultats clés » (Pourcentage 1-4), « La problématique »,
+carte résultat clé, « Les résultats clés » (Pourcentage 1-4),
 **Récit** (rich text `recit`), « Le mot du client » (référence `avis`, section masquée si vide),
 carrousel des autres cas.
 
-Champs regroupés dans le CMS : Hero · Carte résultat clé · Les résultats clés · La problématique ·
-Récit (composants) · Le mot du client · Cartes et classement · SEO (Meta-title, Meta-desc, Image de partage).
+Champs regroupés dans le CMS : Hero · Carte résultat clé · Les résultats clés · Récit (composants) ·
+Le mot du client · Cartes et classement · SEO (Meta-title, Meta-desc, Image de partage) · À supprimer (`levier`).
+
+2026-12-07 : champs `problematique-titre`, `-texte-1`, `-texte-2` supprimés (contenu déjà recopié dans
+« Récit »), ainsi que la section Problématique masquée du template. `levier` reste à supprimer (encore
+lié dans le Designer). Sauvegarde : `backups/cms-backup-2026-12-07-champs-supprimes-realisations.json`.
 
 2026-12-01 : champs `description` et `accompagnement` supprimés (ancienne fiche, plus affichés), avec
 leurs éléments masqués du template ; `overlay` renommé « SEO / Image de partage ». Sauvegarde :
@@ -454,6 +461,5 @@ Construits sur le Style Guide, à insérer dans le champ Récit (bouton « + » 
 | CS · Citation | `02aeae79-bd33-46e8-af1e-26a7a8b9e0e6` | Label, texte blanc, texte accent orange (Figma 2896-1883). |
 
 - La problématique passe dans le rich text « Récit » sous forme de « CS · Bloc texte »
-  (même maquette que « La méthode »). La section Problématique du template est masquée ;
-  les champs `problematique-*` ne sont plus affichés.
+  (même maquette que « La méthode »). Section et champs `problematique-*` supprimés le 2026-12-07.
 - Fond : `[data-glows]` sur le main-wrapper du template (halos, `_glows.scss`).

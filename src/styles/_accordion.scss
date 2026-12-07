@@ -1,4 +1,4 @@
-// Accordéon de FAQ statique (components/accordion.js), pages sous-service.
+// Accordéon de toutes les FAQ du site (components/accordion.js).
 //
 // Structure : [data-accordion] > [data-accordion-item] >
 //   [data-accordion-trigger] (.faq6_question) + [data-accordion-panel] (.faq6_answer)
@@ -25,6 +25,13 @@
   .is-open .faq6_plus_wrapper .icon-embed-xxsmall {
     transform: rotate(45deg);
   }
+}
+
+// Section FAQ sans aucune question (liste CMS vide, ex. sous-service sans
+// FAQ) : on masque toute la section plutôt que « No items found ».
+.secton_faq:has([data-accordion] .w-dyn-empty),
+.secton_faq[data-accordion]:has(.w-dyn-empty) {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

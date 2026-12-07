@@ -7,6 +7,8 @@
 //   h1[data-title-accent="résultats business"]   texte lié au champ H1
 // Le texte de l'attribut doit être présent tel quel dans le titre (de
 // préférence à la fin). Absent ou introuvable : le titre reste tel quel.
+// Attribut vide (data-title-accent="") : pas d'accent, mais le titre est
+// quand même masqué au chargement puis révélé (ex. hero des sous-services).
 //
 // OPTION : data-title-accent-class="cs_accent" pour une autre classe que
 // celle par défaut (.hero_title-accent, style de la home).

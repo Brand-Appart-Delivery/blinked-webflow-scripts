@@ -104,7 +104,7 @@ Animations IX2 publiées :
 |---|---|---|---|
 | Navbar 9 menu [Open]/[Close] | NAVBAR_OPEN/CLOSE | `.menu-icon1_line-*` (burger) | toutes |
 | Logo 3 [Loop] (×2) | SCROLL_INTO_VIEW | `.logo3_component` (défilement des logos, transform) | home, services, qui-sommes-nous |
-| FAQ 6 accordion | clic / 2e clic | `.faq6_answer` (hauteur), `.icon-embed-xxsmall` | services + services détail |
+| ~~FAQ 6 accordion~~ | — | détachée le 2026-12-07 : toutes les FAQ passent par `components/accordion.js` | — |
 | Content 27 accordion / table of contents | clic | `.content27_link-content`, `.content27_link-wrapper` | articles (sommaire mobile, déclenché aussi par `fs-toc-element=ix-trigger`) |
 | Accordion 2 | clic | `.accordion2_bottom`, `.accordion2_icon` | articles |
 | Timeline Circle [Scroll] | SCROLLING_IN_VIEW | `.timeline5_circle` | **aucune** : la classe n'existe sur aucune page (event orphelin) |
@@ -113,7 +113,7 @@ Toutes les IX restantes sont de l'UI (accordéons, burger, marquee) : aucune ani
 
 ### Recouvrements avec nos modules / le code inline
 
-- `.faq6_question` reçoit l'IX FAQ (clic) et figure aussi dans `cards-reveal.js` (SELECTORS). Les propriétés diffèrent (hauteur de la réponse d'un côté, opacité/y de la question de l'autre), donc pas de conflit direct. En revanche `.faq6_question` et `.confiance_logo_block` **ne sont pas** dans la liste masquée de `_cards-reveal.scss`. Le `gsap.to({opacity:1, y:0})` part donc d'un état déjà visible et ne produit **aucune animation** : il faut soit les ajouter au SCSS, soit les retirer du JS.
+- `.faq6_question` (FAQ via `accordion.js` depuis le 2026-12-07) figure aussi dans `cards-reveal.js` (SELECTORS). Les propriétés diffèrent (hauteur de la réponse d'un côté, opacité/y de la question de l'autre), donc pas de conflit direct. En revanche `.faq6_question` et `.confiance_logo_block` **ne sont pas** dans la liste masquée de `_cards-reveal.scss`. Le `gsap.to({opacity:1, y:0})` part donc d'un état déjà visible et ne produit **aucune animation** : il faut soit les ajouter au SCSS, soit les retirer du JS.
 - `.navbar9_component` est la cible de plusieurs choses : l'IX burger ; `core.js`, qui lit sa hauteur (`NAV_SELECTOR`) pour l'offset des ancres ; le code inline de la home (`gsap.from` y -40 / opacity 0) ; la classe `nav-is-light` au scroll (inline, 6 pages) ; l'animation du dropdown (inline, 18 pages).
 - `.section_logo3` / `.logo3_component` : l'IX marquee (transform sur `.logo3_component`) et l'intro inline de la home (`from` sur `.section_logo3`, `.logo3_item`) touchent des éléments différents. Pas de conflit, mais trois sources d'animation dans la même section.
 - `[data-collapse]` (`src/components/collapse.js`) **capte la navbar Webflow** (`.w-nav[data-collapse="medium"]`, attribut natif du composant Navbar) sur 104 pages. Le module ne fait rien (pas de trigger/content), mais le nom entre en collision avec Webflow : à renommer (ex. `data-accordion`) avant de s'en servir.

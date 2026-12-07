@@ -23,7 +23,7 @@ un design.
 | 5 | **Sous-service - Angle** (`ea7a30d4…`) | « Angle différenciant / mix paid media » | Label, Titre, Texte 1, Texte 2 |
 | 6 | **Sous-service - Pourquoi** (`e50c6b75…`) | « Pourquoi Blinked » | Label, Titre, Texte, 5 arguments (titre, sous-titre, texte ; 4 et 5 masquables) |
 | 7 | **Section - Cases slider** | « Preuves » (les cas « +XX % » sont remplacés par les vrais cas clients) | Tagline, Titre, Texte ; Collection List Réalisations recréée dans le slot « Cartes » sur chaque page |
-| 8 | **Sous-service - FAQ** (`1069d76d…`) | FAQ | Titre, Texte, 6 questions/réponses (6e masquable). Accordéon : `components/accordion.js` (`data-accordion`) |
+| 8 | **Section FAQ** (copie détachée du composant FAQ, plus le composant « Sous-service - FAQ ») | FAQ | Champs « FAQ / Titre » et « FAQ / Texte » de la fiche ; questions = liste 🔒 FAQs filtrée sur « Sous-service = fiche en cours », triée par « Ordre » (migration du 7/12/2026). Section masquée s'il n'y a aucune question. Accordéon : `components/accordion.js` (`data-accordion`) |
 | 9 | **Footer + CTA** | CTA final « Parlons-en » | Title, Text, texte du bouton |
 
 SEO de la page : `title` et `meta description` du HTML Netlify.
@@ -81,7 +81,17 @@ SEO de la page : `title` et `meta description` du HTML Netlify.
 - Ordre des colonnes : tri par `Sous-titre menu` (Moteurs de recherche → Réseaux sociaux →
   Vidéo, TV & écrans) ; l'offre 360 est exclue (`Thème du service` ≠ 360).
   Ordre des sous-services : celui du champ multi-référence (glisser-déposer dans le CMS).
-- La collection Services est à 60 champs (limite Webflow) : le champ `benefices-titre` a été
-  supprimé pour créer le multi-référence (sauvegarde : `backups/cms-backup-2026-12-07-services-champ-benefices-titre.json`).
+- Le champ `benefices-titre` de Services a été supprimé pour créer le multi-référence
+  (sauvegarde : `backups/cms-backup-2026-12-07-services-champ-benefices-titre.json`). Depuis le
+  nettoyage du 7/12 (24 champs de la refonte supprimés), la collection est à 37 champs.
 - Ajouter un sous-service au menu : créer la fiche, puis l'ajouter au champ « Sous-services
   (méga-menu) » du service parent.
+
+## FAQ des sous-services (7/12/2026)
+
+- Une question = une fiche de la collection 🔒 FAQs, avec « Sous-service » (référence vers la
+  fiche) et « Ordre » (1 = en premier). Ajouter une question : créer la fiche FAQ et remplir ces
+  deux champs, rien à toucher sur la fiche sous-service.
+- Le titre et la phrase de la section sont sur la fiche sous-service (groupe « 3. FAQ »).
+- Le champ « Contenu » ne contient plus le composant « Sous-service - FAQ » (sauvegarde avant
+  migration : `backups/cms-backup-2026-12-07-sous-services-avant-faq.json`).

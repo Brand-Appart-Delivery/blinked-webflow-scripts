@@ -1,10 +1,14 @@
-// src/components/accordion.js — accordéon de FAQ statique (pages sous-service).
+// src/components/accordion.js — accordéon de toutes les FAQ du site.
 //
-// La FAQ CMS du site s'ouvre avec une interaction Webflow liée à chaque
-// élément (data-w-id) : elle ne fonctionne pas sur une FAQ recréée. Ce module
-// gère l'ouverture / fermeture des questions à partir d'attributs.
+// Même balisage (classes faq6_*) et même comportement partout :
+//   - composant « FAQ » (page Services, template Services, liste CMS) ;
+//   - template Sous-services : section FAQ (copie détachée du composant),
+//     liste 🔒 FAQs filtrée sur « Sous-service = fiche en cours », triée par « Ordre » ;
+//   - FAQ des articles (template Blog Posts, liste CMS multi-réf « FAQ »).
+// Plus d'interaction Webflow sur les questions : l'ancienne (IX2) avait ses
+// 1er / 2e clics inversés et s'ouvrait au 2e clic.
 //
-// STRUCTURE (composant Webflow « Sous-service - FAQ ») :
+// STRUCTURE :
 //   [data-accordion]                    conteneur
 //     [data-accordion-item]             une question
 //       [data-accordion-trigger]        question cliquable (.faq6_question)
