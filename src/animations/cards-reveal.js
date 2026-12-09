@@ -22,6 +22,7 @@ const SELECTORS = [
   ".faq6_question",
   ".processus_layout_card",
   "[data-cases-card]", // cartes de la page Réalisations (pas celle du méga-menu)
+  "[data-svc-problem] .svc_problem", // cartes à icône des sections « Problème » (sous-services)
 ];
 
 export function initCardsReveal(root = document) {

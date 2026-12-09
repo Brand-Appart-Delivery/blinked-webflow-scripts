@@ -16,14 +16,14 @@ un design.
 
 | # | Composant | Contenu Netlify | Props principales |
 |---|---|---|---|
-| 1 | **Sous-service - Hero** (`047a5c13…`) | H1, intro, CTA, carte chiffres du hero | Note, Titre (H1), Texte, boutons (texte + lien), carte (label, chiffre, unité, texte, 3 infos). Contient Logos, courbe et halos (la Nav est posée à part, en tête du template, pour accéder à son slot « Mega menu ») |
+| 1 | **Sous-service - Hero** (`047a5c13…`) | H1, intro, CTA, carte chiffres du hero | Note, Titre (H1), Texte, boutons (texte + lien), carte (label, chiffre, unité, texte, 3 infos). Contient Logos, courbe et halos (la Nav est posée à part, en tête du template, pour accéder à son slot « Mega menu »). Mobile (≤ 767 px, maquette Figma 2896-3650) : carte masquée, contenu centré, boutons pleine largeur |
 | 2 | **Sous-service - Intro** (`ff2627f6…`) | Paragraphe d'intro + bandeau de chiffres | Label, Titre, Texte 1/2, 3 points (numéro + texte), « Afficher les points ». Depuis le 9/12/2026 : 3 chiffres max, plus de titre « En chiffres » ; chiffre en grand, orange d’accent (3rem, 2.5rem mobile) et légende grise dessous, comme les chiffres clés de la home (`_services.scss`). Si le numéro contient du texte (« 4 inventaires », « 5 k€/mois »), `content/sous-service.js` garde le nombre en grand et réduit le reste (`.ss_num_rest`, 0.45em) ; il cible l’attribut `data-ss-num` posé sur les 3 `svc_point_num` du composant |
-| 3 | **Sous-service - Problème** (`c0e5e149…`) | « L'opportunité que vous manquez » (cartes 01-0x) ; réutilisé pour les sections de cartes en plus (prérequis, formats, context hints, mix média…) | Label, Titre, Texte, 6 cartes (3, 4, 5 et 6 masquables ; « Afficher la carte 3 » `853a9445…`, vrai par défaut, ajouté le 8/12/2026 pour les sections à 2 cartes) |
-| 3 bis | **Sous-service - Comparatif** (`b6024b44…`, 8/12/2026) | Tableau « Agence classique vs Blinked » (3 colonnes) | Label, Titre, Texte ; Colonne classique, Colonne Blinked ; 6 lignes (critère, classique, Blinked), ligne 6 masquable (« Afficher la ligne 6 », faux par défaut). Croix grise côté classique, coche orange côté Blinked, colonne Blinked mise en avant ; lignes empilées sur mobile. Styles : `[data-ss-compare]` dans `_sous-service.scss` |
+| 3 | **Sous-service - Problème** (`c0e5e149…`) | « L'opportunité que vous manquez » (cartes 01-0x) ; réutilisé pour les sections de cartes en plus (prérequis, formats, context hints, mix média…) | Label, Titre, Texte, 6 cartes (3, 4, 5 et 6 masquables ; « Afficher la carte 3 » `853a9445…`, vrai par défaut, ajouté le 8/12/2026 pour les sections à 2 cartes). Sur ordinateur (≥ 992px, écran ≥ 700px de haut), le bloc de gauche (label, titre, texte) est sticky à 8rem du haut à côté de la liste (`_services.scss`). Les cartes apparaissent au scroll en cascade (`animations/cards-reveal.js`, comme les cartes du reste du site). Une icône par position de carte (HtmlEmbed `svc_icon`, depuis le 9/12/2026) : cible, loupe, calques, graphique, bouclier, éclair |
+| 3 bis | **Sous-service - Comparatif** (`b6024b44…`, 8/12/2026) | Tableau « Agence classique vs Blinked » (3 colonnes) | Label, Titre, Texte ; Colonne classique, Colonne Blinked ; 6 lignes (critère, classique, Blinked), ligne 6 masquable (« Afficher la ligne 6 », faux par défaut). Croix grise côté classique, coche orange côté Blinked, colonne Blinked mise en avant ; depuis le 9/12/2026 (design « carte surélevée ») : tableau sans cadre, colonne critères plus étroite (0.8fr), colonne Blinked en carte bleu marine (#1a2250) qui déborde de 1rem (pseudo-élément), logo blanc 1.15rem souligné d'orange à la place du texte « Chez Blinked » (gardé, transparent), en-tête classique en petites capitales grises ; lignes empilées sur mobile. Styles : `[data-ss-compare]` dans `_sous-service.scss` |
 | 3 ter | **Sous-service - Étapes** (`af52d16c…`, 8/12/2026) | « Notre méthode » en étapes numérotées | Label, Titre, Texte ; 5 étapes (titre, texte, tags séparés par « · »), étape 5 masquable (« Étape 5 visible », faux par défaut). Numéros 01-05 ; les tags (`[data-ss-tags]`) sont découpés en pastilles par `content/sous-service.js` ; une dernière carte impaire prend toute la largeur. Styles : `[data-ss-steps]` |
 | 4 | **Sous-service - Expertises** (`bd4c7592…`) | « Notre approche » (6 piliers) | Label, Titre, Texte, 6 expertises (image, titre, texte, puces séparées par « · ») ; image `.svc_exp_illu` en haut de carte, masquée si vide (8/12/2026) |
 | 5 | **Sous-service - Angle** (`ea7a30d4…`) | « Angle différenciant / mix paid media » | Label, Titre, Texte 1, Texte 2 |
-| 6 | **Sous-service - Pourquoi** (`e50c6b75…`) | « Pourquoi Blinked » | Label, Titre, Texte, 5 arguments (titre, sous-titre, texte, image ; 4 et 5 masquables) ; image `.svc_benefit_img` en bas de carte, masquée si vide (8/12/2026) ; même zoom au survol que les illustrations Expertises (9/12/2026) |
+| 6 | **Sous-service - Pourquoi** (`e50c6b75…`) | « Pourquoi Blinked » | Label, Titre, Texte, 5 arguments (titre, sous-titre, texte, image ; 4 et 5 masquables) ; image `.svc_benefit_img` en bas de carte, masquée si vide (8/12/2026) ; même zoom au survol que les illustrations Expertises (9/12/2026) ; une icône différente par argument (5 HtmlEmbed `svc_icon is-large` : courbe, base de données, maquette, audience, coche). Si le sous-titre vaut « Étape 01 » (ex. `/chatgpt-ads`, « Notre méthode »), `content/sous-service.js` met « 01 » dans le rond à la place de l'icône et retire le sous-titre |
 | 7 | **Section - Cases slider** | « Preuves » (les cas « +XX % » sont remplacés par les vrais cas clients) | Tagline, Titre, Texte ; Collection List Réalisations recréée dans le slot « Cartes » sur chaque page |
 | 8 | **Section FAQ** (copie détachée du composant FAQ, plus le composant « Sous-service - FAQ ») | FAQ | Champs « FAQ / Titre » et « FAQ / Texte » de la fiche ; questions = liste 🔒 FAQs filtrée sur « Sous-service = fiche en cours », triée par « Ordre » (migration du 7/12/2026). Section masquée s'il n'y a aucune question. Accordéon : `components/accordion.js` (`data-accordion`) |
 | 9 | **Footer + CTA** | CTA final « Parlons-en » | Title, Text, texte du bouton |
@@ -82,6 +82,24 @@ Ce qui reste hors site :
   nettoyage du 7/12 (24 champs de la refonte supprimés), la collection est à 37 champs.
 - Ajouter un sous-service au menu : créer la fiche, puis l'ajouter au champ « Sous-services
   (méga-menu) » du service parent.
+
+## Cartes des pages Services (9/12/2026)
+
+La section « Expertises » du template Services ne lit plus la collection 🔒 Expertises Services :
+sa liste CMS lit le champ multi-référence `sous-services-mega-menu` de la fiche Service (le même que le
+méga-menu), triée par « Ordre ». Chaque carte est un lien vers la fiche sous-service
+(`a[data-svc-card-link]`, styles dans `_services.scss` : 3 cartes par ligne, survol titre orange +
+flèche + icône agrandie).
+
+- Icône : champ `icone` (Image) des sous-services, rond orange 48 × 48 en SVG. 10 icônes reprises des
+  Expertises Services, 6 dessinées pour l'occasion (Bing, ChatGPT, Leadgen, Stratégie Social Ads,
+  Amazon DSP, Retargeting).
+- Texte : champ `description-breve` (1 phrase, ~80 caractères).
+- Titre et intro de la section : champs `expertises-titre-section` / `expertises-description-section`
+  de la fiche Service.
+- Le champ `expertises` (Expertises Services) des fiches Service n'est plus affiché.
+- Sauvegardes : `backups/cms-backup-2026-12-09-sous-services-cartes-services.json`,
+  `backups/cms-backup-2026-12-09-services-expertises-textes.json`.
 
 ## FAQ des sous-services (7/12/2026)
 

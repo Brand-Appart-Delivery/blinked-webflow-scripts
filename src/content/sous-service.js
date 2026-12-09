@@ -14,10 +14,16 @@
 // chiffrée (affichée en grand) du reste (affiché plus petit). Un chiffre seul
 // (« 13 % », « −30 à 50 % ») n'est pas découpé.
 //
+// Composant « Sous-service - Pourquoi » utilisé comme méthode en étapes : si le
+// sous-titre d'un argument est « Étape 01 » (ou « Step 1 »), le numéro remplace
+// l'icône dans le rond orange et la ligne du sous-titre est retirée.
+//
 // STRUCTURE (Webflow) :
 //   [data-ss-contenu]        le rich text lié au champ « Contenu »
 //   [data-ss-tags]           bloc des tags d'une étape (composant Étapes)
 //   [data-ss-num]            chiffre d'un point du bandeau (composant Intro)
+//   [data-svc-benefits] .svc_benefit      carte du composant Pourquoi, avec
+//     .svc_icon (rond de l'icône) et .svc_benefit_sub (sous-titre)
 // Styles : _sous-service.scss.
 
 // Paragraphe vide : rien d'autre que des espaces ou des caractères invisibles
@@ -72,7 +78,37 @@ function splitNumber(el) {
   el.append(big, small);
 }
 
+// « Étape 01 », « Step 2 » -> « 01 », « 02 » ; null si ce n'est pas une étape
+const STEP_RE = /^(?:étape|etape|step)\s*0*(\d{1,2})$/i;
+function stepNumber(text) {
+  const match = text.trim().match(STEP_RE);
+  return match ? match[1].padStart(2, "0") : null;
+}
+
+// Carte « Pourquoi » en mode étape : numéro dans le rond, sous-titre retiré
+function stepBenefit(card) {
+  const sub = card.querySelector(".svc_benefit_sub");
+  const icon = card.querySelector(".svc_icon");
+  const num = sub && stepNumber(sub.textContent);
+  if (!num || !icon) return;
+  icon.textContent = "";
+  icon.classList.add("is-step");
+  const span = document.createElement("span");
+  span.className = "ss_step_badge";
+  span.textContent = num;
+  icon.appendChild(span);
+  icon.removeAttribute("aria-hidden");
+  icon.setAttribute("aria-label", sub.textContent.trim()); // « Étape 01 » lu par les lecteurs d'écran
+  icon.setAttribute("role", "img");
+  sub.remove();
+}
+
 export function initSousService(root = document) {
+  root.querySelectorAll("[data-svc-benefits] .svc_benefit:not([data-ss-step-ready])").forEach((card) => {
+    card.setAttribute("data-ss-step-ready", "");
+    stepBenefit(card);
+  });
+
   root.querySelectorAll("[data-ss-tags]:not([data-ss-tags-ready])").forEach((block) => {
     block.setAttribute("data-ss-tags-ready", "");
     splitTags(block);
