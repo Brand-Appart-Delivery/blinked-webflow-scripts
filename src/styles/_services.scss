@@ -387,6 +387,22 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   }
 }
 
+// Ordinateur : le bloc sombre (hero + logos) remplit au moins l'écran, sinon
+// la section blanche suivante apparaît en bas. L'espace en plus va entre la
+// carte et les logos : le contenu reste en haut, aligné avec la courbe.
+// Même règle dans le head code Webflow, sinon le hero grandit au load.
+@media (min-width: 992px) {
+  .bg_gradient_hero:has(> [data-svc-hero]) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+  }
+
+  .bg_gradient_hero > [data-svc-hero] {
+    flex: 1 0 auto;
+  }
+}
+
 .svc_hero_curve {
   pointer-events: none;
 }
