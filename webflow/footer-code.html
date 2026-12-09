@@ -1,8 +1,34 @@
 <!--
   Webflow → Site settings → Custom code → FOOTER CODE (avant </body>)
+  Ce fichier contient TOUT le footer code du site : le coller en entier.
   Placer APRÈS les librairies externes (GSAP, ScrollTrigger, Lenis…) :
   main.js les lit sur window.
 -->
+
+<!-- Axeptio : bandeau cookies + Google Consent Mode (refus par défaut) -->
+<script>
+window.axeptioSettings = {
+  clientId: "699dc27599e73ff3dd00fa27",
+  cookiesVersion: "59dc1998-5af7-4a16-8776-5d90e80892d3",
+  googleConsentMode: {
+    default: {
+      analytics_storage: "denied",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      wait_for_update: 500
+    }
+  }
+};
+
+(function(d, s) {
+  var t = d.getElementsByTagName(s)[0], e = d.createElement(s);
+  e.async = true; e.src = "//static.axept.io/sdk.js";
+  t.parentNode.insertBefore(e, t);
+})(document, "script");
+</script>
+
+<!-- Scripts Blinked : main.js (après GSAP / ScrollTrigger / Swiper) -->
 <script>
   (window.__blinked || Promise.resolve({ base: 'https://cdn.jsdelivr.net/gh/Brand-Appart-Delivery/blinked-webflow-scripts@main' }))
     .then(function (o) {
