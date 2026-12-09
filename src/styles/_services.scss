@@ -254,6 +254,18 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     display: none;
   }
 
+  // Hero centré (avis, titre, texte, boutons) ; la carte garde son texte à
+  // gauche (elle est à côté de .svc_hero_main, pas dedans).
+  .main-wrapper .svc_hero_main,
+  .main-wrapper .svc_stack {
+    align-items: center;
+    text-align: center;
+  }
+
+  .main-wrapper .svc_hero_buttons {
+    justify-content: center;
+  }
+
   .main-wrapper .svc_intro_row,
   .main-wrapper .svc_problem_row {
     flex-direction: column;
@@ -291,36 +303,16 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     font-size: 2.5rem;
   }
 
-  // Hero mobile (maquette Figma 2896-3650) : sans la carte de droite, tout
-  // centré, avis en colonne, boutons pleine largeur.
-  // Même règles dans le head code Webflow, sinon le hero se recompose au load.
+  // Hero mobile (maquette Figma 2896-3650) : sans la carte de droite, avis
+  // en colonne. Même règles dans le head code Webflow, sinon le hero se
+  // recompose au load.
   .main-wrapper .svc_hero_card {
     display: none;
-  }
-
-  .main-wrapper .svc_hero_main,
-  .main-wrapper .svc_stack {
-    align-items: center;
-    text-align: center;
   }
 
   .main-wrapper .svc_rating {
     flex-direction: column;
     row-gap: 0.5rem;
-  }
-
-  .main-wrapper .svc_hero_buttons {
-    flex-direction: column;
-    align-items: stretch;
-    align-self: stretch;
-  }
-
-  // Texte centré, flèche au bord droit ; même marge au survol (tactile)
-  .main-wrapper .svc_hero_buttons .button_7,
-  .main-wrapper .svc_hero_buttons .button_7:hover {
-    justify-content: center;
-    padding-left: 4rem;
-    padding-right: 4rem;
   }
 
   .main-wrapper .svc_h2 {
@@ -346,6 +338,25 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   .main-wrapper .svc_infos {
     flex-wrap: wrap;
+  }
+}
+
+// --- Petit mobile -----------------------------------------------------------------
+// Boutons du hero l'un sous l'autre, pleine largeur (côte à côte au-dessus).
+// Même règles dans le head code Webflow.
+@media (max-width: 479px) {
+  .main-wrapper .svc_hero_buttons {
+    flex-direction: column;
+    align-items: stretch;
+    align-self: stretch;
+  }
+
+  // Texte centré, flèche au bord droit ; même marge au survol (tactile)
+  .main-wrapper .svc_hero_buttons .button_7,
+  .main-wrapper .svc_hero_buttons .button_7:hover {
+    justify-content: center;
+    padding-left: 4rem;
+    padding-right: 4rem;
   }
 }
 
@@ -377,29 +388,26 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   // Même règle dans le head code Webflow, sinon le hero grandit au load.
   padding-bottom: 7rem;
 
+  // Tablette et mobile : pas de courbe, le padding interne du hero suffit
   @media (max-width: 991px) {
-    padding-bottom: 4.5rem;
-  }
-
-  // Mobile : sans la carte du hero, moins d'espace avant les logos
-  @media (max-width: 767px) {
-    padding-bottom: 1.5rem;
+    padding-bottom: 0;
   }
 }
 
-// Ordinateur : le bloc sombre (hero + logos) remplit au moins l'écran, sinon
-// la section blanche suivante apparaît en bas. L'espace en plus va entre la
-// carte et les logos : le contenu reste en haut, aligné avec la courbe.
+// Le bloc sombre (hero + logos) remplit au moins l'écran, sinon la section
+// blanche suivante apparaît en bas. L'espace en plus est partagé au-dessus et
+// en dessous du hero (marges auto) : le contenu reste à peu près centré et la
+// courbe, dans le hero, reste alignée avec la carte. Si le contenu est plus
+// haut que l'écran, rien ne change.
 // Même règle dans le head code Webflow, sinon le hero grandit au load.
-@media (min-width: 992px) {
-  .bg_gradient_hero:has(> [data-svc-hero]) {
-    display: flex;
-    flex-direction: column;
-    min-height: 100svh;
-  }
+.bg_gradient_hero:has(> [data-svc-hero]) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
 
-  .bg_gradient_hero > [data-svc-hero] {
-    flex: 1 0 auto;
+  > [data-svc-hero],
+  > .section_logo3 {
+    margin-top: auto;
   }
 }
 

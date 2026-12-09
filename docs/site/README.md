@@ -42,6 +42,7 @@ Lexique · Contact · Legal ×3  Réalisations /case-studie/ (1 publié) Témoig
 | Module | Cible | Pages concernées |
 |---|---|---|
 | core (ancres, Lenis désactivé) | toute page | toutes |
+| core/touch-hover | retire les `:hover` de toutes les feuilles lisibles sur écran tactile (Webflow, styles collés, main.css chargé en crossorigin) | toutes |
 | content/svg-inline | `img.icon-svg` | home, services, articles |
 | components/sliders | `.swiper.is-equipe`, `.swiper.is-cs` | qui-sommes-nous, home |
 | components/magnetic | `[data-magnetic]` | toutes (CTA) |

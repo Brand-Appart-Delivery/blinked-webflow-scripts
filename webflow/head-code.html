@@ -74,19 +74,18 @@
     overflow: visible;
     padding-bottom: 7rem;
   }
-  @media screen and (min-width: 992px) {
-    .bg_gradient_hero:has(> [data-svc-hero]) {
-      display: flex;
-      flex-direction: column;
-      min-height: 100svh;
-    }
-    .bg_gradient_hero > [data-svc-hero] {
-      flex: 1 0 auto;
-    }
+  .bg_gradient_hero:has(> [data-svc-hero]) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+  }
+  .bg_gradient_hero:has(> [data-svc-hero]) > [data-svc-hero],
+  .bg_gradient_hero:has(> [data-svc-hero]) > .section_logo3 {
+    margin-top: auto;
   }
   @media screen and (max-width: 991px) {
     .section_hero:has(.svc_hero_curve) {
-      padding-bottom: 4.5rem;
+      padding-bottom: 0;
     }
     .main-wrapper .svc_hero {
       grid-template-columns: 1fr;
@@ -97,26 +96,28 @@
     .main-wrapper .svc_hero_curve {
       display: none;
     }
+    .main-wrapper .svc_hero_main,
+    .main-wrapper .svc_stack {
+      align-items: center;
+      text-align: center;
+    }
+    .main-wrapper .svc_hero_buttons {
+      justify-content: center;
+    }
   }
   @media screen and (max-width: 767px) {
-    .section_hero:has(.svc_hero_curve) {
-      padding-bottom: 1.5rem;
-    }
     .main-wrapper .svc_hero_title {
       font-size: 2.5rem;
     }
     .main-wrapper .svc_hero_card {
       display: none;
     }
-    .main-wrapper .svc_hero_main,
-    .main-wrapper .svc_stack {
-      align-items: center;
-      text-align: center;
-    }
     .main-wrapper .svc_rating {
       flex-direction: column;
       row-gap: 0.5rem;
     }
+  }
+  @media screen and (max-width: 479px) {
     .main-wrapper .svc_hero_buttons {
       flex-direction: column;
       align-items: stretch;
@@ -225,6 +226,8 @@
     window.__blinked.then(function (o) {
       const link = document.createElement('link');
       link.rel = 'stylesheet';
+      // crossorigin : main.css lisible par le JS (core/touch-hover.js)
+      link.crossOrigin = 'anonymous';
       link.href = o.base + '/main.css';
       document.head.appendChild(link);
       console.log('[Blinked] CSS :', link.href);

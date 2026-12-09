@@ -3,6 +3,7 @@ import { requestScrollRefresh } from "../utils/scroll-refresh.js";
 import { prefersReducedMotion } from "../utils/motion.js";
 import { initOverscroll } from "./overscroll.js";
 import { initPageLoad } from "./page-load.js";
+import { initTouchHover } from "./touch-hover.js";
 import { loadScript, loadStyle } from "../utils/load-asset.js";
 
 // false = scroll natif. true = Lenis (le script Lenis doit être chargé dans Webflow).
@@ -171,4 +172,5 @@ export function initCore() {
   initSmoothPage();
   initAnchors();
   initOverscroll();
+  initTouchHover(); // pas de :hover « collé » au tap sur écran tactile
 }
