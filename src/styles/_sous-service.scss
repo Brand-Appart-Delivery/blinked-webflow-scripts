@@ -20,4 +20,140 @@
   > p:empty {
     display: none;
   }
+
+  // Grilles de cartes (Expertises .svc_exp_grid, Pourquoi .svc_benefits) : une
+  // dernière ligne incomplète est centrée. Grille 3 colonnes réécrite en 6
+  // colonnes (une carte = 2 colonnes, même largeur qu'avant) pour pouvoir
+  // décaler d'une demi-carte. Les cartes masquées par prop ne sont pas dans le
+  // HTML, le comptage :nth-child reste juste.
+  @media (min-width: 992px) {
+    .main-wrapper & :is(.svc_exp_grid, .svc_benefits) {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+
+      > * {
+        grid-column: span 2;
+      }
+
+      // 1 carte seule sur la dernière ligne (4, 7…) : au centre
+      > :last-child:nth-child(3n + 1) {
+        grid-column: 3 / span 2;
+      }
+
+      // 2 cartes sur la dernière ligne (5, 8…) : décalées d'une demi-carte
+      > :nth-last-child(2):nth-child(3n + 1) {
+        grid-column: 2 / span 2;
+      }
+    }
+  }
+
+  // Tablette : Expertises sur 2 colonnes, une dernière carte seule est centrée
+  @media (min-width: 768px) and (max-width: 991px) {
+    .main-wrapper & .svc_exp_grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+
+      > * {
+        grid-column: span 2;
+      }
+
+      > :last-child:nth-child(odd) {
+        grid-column: 2 / span 2;
+      }
+    }
+  }
+
+  // Images des cartes (Expertises : .svc_exp_illu, Pourquoi : .svc_benefit_img).
+  // Prop « image » vide : Webflow sort son image de remplacement, on la masque.
+  :is(.svc_exp_illu, .svc_benefit_img):is(:not([src]), [src=""], [src*="placeholder."]) {
+    display: none;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Composant « Sous-service - Comparatif » ([data-ss-compare])
+// Tableau 3 colonnes (critère / agence classique / Blinked). Les styles de base
+// sont dans Webflow (classes ss_cmp_*) ; ici : alignement des lignes et icônes.
+
+[data-ss-compare] {
+  // Ordinateur : les 3 colonnes partagent les mêmes lignes (subgrid), une
+  // cellule qui passe sur 2 lignes agrandit toute la ligne du tableau.
+  @media (min-width: 768px) {
+    @supports (grid-template-rows: subgrid) {
+      .ss_cmp {
+        grid-template-rows: repeat(7, auto);
+      }
+
+      .ss_cmp_col {
+        display: grid;
+        grid-row: span 7;
+        grid-template-rows: subgrid;
+      }
+    }
+  }
+
+  // Pastille devant chaque valeur : croix grise (classique), coche orange (Blinked)
+  .ss_cmp_col:not(.is-keys) .ss_cmp_val::before {
+    content: "";
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.1rem;
+    border-radius: 50%;
+    background: #eef1f2
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 3l6 6M9 3L3 9' stroke='%238b9ea1' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")
+      center / 0.625rem no-repeat;
+  }
+
+  .ss_cmp_col.is-blinked .ss_cmp_val::before {
+    background-color: #f14624;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+
+  // Mobile : chaque colonne devient une carte, la colonne Blinked reste sombre
+  @media (max-width: 767px) {
+    .ss_cmp_col.is-blinked {
+      border-color: #0e1225;
+      background-color: #0e1225;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Composant « Sous-service - Étapes » ([data-ss-steps])
+// Cartes numérotées 01-05. Les tags (« a · b ») sont découpés en pastilles par
+// sous-service.js ; sans JS, le texte brut reste lisible.
+
+[data-ss-steps] {
+  // Numéros en contour orange, le premier plein
+  @supports (-webkit-text-stroke: 1px #000) {
+    .ss_step_num {
+      color: transparent;
+      -webkit-text-stroke: 1.5px #f14624;
+    }
+
+    .ss_step:first-child .ss_step_num {
+      color: #f14624;
+    }
+  }
+
+  // Nombre impair d'étapes : la dernière carte prend toute la largeur
+  @media (min-width: 768px) {
+    .ss_step:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  // Pas de tags : on masque le bloc
+  .ss_step_tags:empty {
+    display: none;
+  }
+
+  .ss_step_tag {
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background-color: #feece9;
+    color: #f14624;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
 }

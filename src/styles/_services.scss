@@ -65,6 +65,37 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   display: none;
 }
 
+// --- Intro : bandeau de 3 chiffres ----------------------------------------------
+// Même logique que les chiffres clés de la home : grand chiffre (orange
+// d'accent), légende courte en gris dessous. 3 chiffres maximum (une ligne).
+.main-wrapper .svc_point {
+  row-gap: 0.5rem;
+}
+
+.main-wrapper .svc_point_num {
+  color: #f14624;
+  font-size: 3rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+// « 4 inventaires », « 5 k€/mois » : le JS (content/sous-service.js) isole la
+// partie chiffrée ; le reste du texte est réduit (en em : suit la taille mobile).
+.ss_num_rest {
+  font-size: 0.45em;
+  line-height: 1;
+}
+
+.main-wrapper .svc_point_text {
+  color: #344346;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.main-wrapper .svc_points > .svc_point:nth-child(n + 4) {
+  display: none;
+}
+
 // --- Expertises : illustration (le logo est masqué dans Webflow) ---------------
 .svc_exp_illu.w-dyn-bind-empty {
   display: none;
@@ -187,6 +218,15 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   display: none;
 }
 
+// Même hover que les illustrations Expertises : léger zoom au survol de la carte
+.svc_benefit_img {
+  transition: transform 0.8s $ease-out;
+}
+
+.svc_benefits > :hover .svc_benefit_img {
+  transform: scale(1.02);
+}
+
 // --- Tablette -------------------------------------------------------------------
 // Les règles du hero (.svc_hero, .svc_hero_title, .svc_hero_curve) sont aussi
 // dans le head code Webflow : sinon le hero mobile se recompose au load.
@@ -257,6 +297,10 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     grid-template-columns: 1fr;
   }
 
+  .main-wrapper .svc_point_num {
+    font-size: 2.5rem;
+  }
+
   .main-wrapper .svc_infos {
     flex-wrap: wrap;
   }
@@ -269,11 +313,13 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .svc_button_outline,
-  .svc_exp_illu {
+  .svc_exp_illu,
+  .svc_benefit_img {
     transition: none;
   }
 
-  .svc_exp_card:hover .svc_exp_illu {
+  .svc_exp_card:hover .svc_exp_illu,
+  .svc_benefits > :hover .svc_benefit_img {
     transform: none;
   }
 }

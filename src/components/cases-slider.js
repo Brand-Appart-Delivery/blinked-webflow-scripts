@@ -1,7 +1,8 @@
 // src/components/cases-slider.js — carrousel de cas clients (fiches service, Home).
 // Maquette Figma 2896-4892 : carte active large au centre (accroche, chiffres,
-// bouton « Découvrir »), cartes voisines étroites avec le logo client, les
-// deux voisines directes légèrement plus bas. Défilement en boucle.
+// bouton « Découvrir »), cartes voisines étroites avec le logo client, en
+// quinconce : une carte sur deux plus bas en partant de la carte active (les
+// voisines directes en bas, les suivantes en haut, etc.). Défilement en boucle.
 //
 // STRUCTURE (composant Webflow « Section - Cases slider », template Services et Home) :
 //   section[data-cslider]
@@ -14,8 +15,8 @@
 //                                           devant toute la carte (même adresse)
 //     button[data-cslider-prev] / button[data-cslider-next]
 //
-// Les états sont des classes : .is-active (carte centrale), .is-near
-// (voisines directes, décalées vers le bas). Styles : _cslider.scss.
+// Les états sont des classes : .is-active (carte centrale), .is-low
+// (cartes à distance impaire de l'active, décalées vers le bas). Styles : _cslider.scss.
 // Pour la boucle, la liste est copiée plusieurs fois avant et après (au moins
 // MIN_BUFFER cartes de chaque côté) ; dès que la piste s'arrête, on se recale
 // sans animation sur les cartes d'origine. Les copies sont masquées aux
@@ -125,7 +126,8 @@ function setupSlider(section) {
     cards.forEach((card, i) => {
       const active = i === index;
       card.classList.toggle("is-active", active);
-      card.classList.toggle("is-near", Math.abs(i - index) === 1);
+      // Quinconce : distance impaire à la carte active = carte en bas
+      card.classList.toggle("is-low", Math.abs(i - index) % 2 === 1);
       // Seul le bouton de la carte active est atteignable au clavier.
       card.querySelectorAll("a:not(.cslider_overlay), button").forEach((el) => {
         if (active && !items[i].hasAttribute("data-cslider-clone")) el.removeAttribute("tabindex");

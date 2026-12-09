@@ -1,7 +1,7 @@
 // Carrousel de cas clients (fiches service) — voir components/cases-slider.js.
 //
 // Les classes cslider_* ont leur style de base dans Webflow. Ici : les
-// dimensions par écran, les états pilotés par le JS (.is-active, .is-near)
+// dimensions par écran, les états pilotés par le JS (.is-active, .is-low)
 // et les transitions, que le Designer ne sait pas faire.
 
 @use "zoom" as *;
@@ -14,7 +14,7 @@ $duration: 0.65s;
   --cs-big: 35rem; // carte active
   --cs-height: 27.5rem;
   --cs-gap: 1.5rem;
-  --cs-drop: 3rem; // décalage des voisines directes
+  --cs-drop: 3rem; // décalage des cartes du bas (quinconce)
 
   @media (max-width: 767px) {
     --cs-small: 9rem;
@@ -60,7 +60,8 @@ $duration: 0.65s;
     cursor: pointer;
   }
 
-  &.is-near {
+  // Une carte sur deux plus bas (quinconce)
+  &.is-low {
     transform: translateY(var(--cs-drop));
   }
 }

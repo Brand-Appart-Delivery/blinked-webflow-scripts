@@ -17,16 +17,20 @@ un design.
 | # | Composant | Contenu Netlify | Props principales |
 |---|---|---|---|
 | 1 | **Sous-service - Hero** (`047a5c13…`) | H1, intro, CTA, carte chiffres du hero | Note, Titre (H1), Texte, boutons (texte + lien), carte (label, chiffre, unité, texte, 3 infos). Contient Logos, courbe et halos (la Nav est posée à part, en tête du template, pour accéder à son slot « Mega menu ») |
-| 2 | **Sous-service - Intro** (`ff2627f6…`) | Paragraphe d'intro + bandeau de 4 chiffres | Label, Titre, Texte 1/2, Points titre, 4 points (numéro + texte), point 4 masquable |
-| 3 | **Sous-service - Problème** (`c0e5e149…`) | « L'opportunité que vous manquez » (cartes 01-0x) | Label, Titre, Texte, 6 cartes (5 et 6 masquables) |
-| 4 | **Sous-service - Expertises** (`bd4c7592…`) | « Notre approche » (6 piliers) | Label, Titre, Texte, 6 expertises (titre, texte, puces séparées par « · ») |
+| 2 | **Sous-service - Intro** (`ff2627f6…`) | Paragraphe d'intro + bandeau de chiffres | Label, Titre, Texte 1/2, 3 points (numéro + texte), « Afficher les points ». Depuis le 9/12/2026 : 3 chiffres max, plus de titre « En chiffres » ; chiffre en grand, orange d’accent (3rem, 2.5rem mobile) et légende grise dessous, comme les chiffres clés de la home (`_services.scss`). Si le numéro contient du texte (« 4 inventaires », « 5 k€/mois »), `content/sous-service.js` garde le nombre en grand et réduit le reste (`.ss_num_rest`, 0.45em) ; il cible l’attribut `data-ss-num` posé sur les 3 `svc_point_num` du composant |
+| 3 | **Sous-service - Problème** (`c0e5e149…`) | « L'opportunité que vous manquez » (cartes 01-0x) ; réutilisé pour les sections de cartes en plus (prérequis, formats, context hints, mix média…) | Label, Titre, Texte, 6 cartes (3, 4, 5 et 6 masquables ; « Afficher la carte 3 » `853a9445…`, vrai par défaut, ajouté le 8/12/2026 pour les sections à 2 cartes) |
+| 3 bis | **Sous-service - Comparatif** (`b6024b44…`, 8/12/2026) | Tableau « Agence classique vs Blinked » (3 colonnes) | Label, Titre, Texte ; Colonne classique, Colonne Blinked ; 6 lignes (critère, classique, Blinked), ligne 6 masquable (« Afficher la ligne 6 », faux par défaut). Croix grise côté classique, coche orange côté Blinked, colonne Blinked mise en avant ; lignes empilées sur mobile. Styles : `[data-ss-compare]` dans `_sous-service.scss` |
+| 3 ter | **Sous-service - Étapes** (`af52d16c…`, 8/12/2026) | « Notre méthode » en étapes numérotées | Label, Titre, Texte ; 5 étapes (titre, texte, tags séparés par « · »), étape 5 masquable (« Étape 5 visible », faux par défaut). Numéros 01-05 ; les tags (`[data-ss-tags]`) sont découpés en pastilles par `content/sous-service.js` ; une dernière carte impaire prend toute la largeur. Styles : `[data-ss-steps]` |
+| 4 | **Sous-service - Expertises** (`bd4c7592…`) | « Notre approche » (6 piliers) | Label, Titre, Texte, 6 expertises (image, titre, texte, puces séparées par « · ») ; image `.svc_exp_illu` en haut de carte, masquée si vide (8/12/2026) |
 | 5 | **Sous-service - Angle** (`ea7a30d4…`) | « Angle différenciant / mix paid media » | Label, Titre, Texte 1, Texte 2 |
-| 6 | **Sous-service - Pourquoi** (`e50c6b75…`) | « Pourquoi Blinked » | Label, Titre, Texte, 5 arguments (titre, sous-titre, texte ; 4 et 5 masquables) |
+| 6 | **Sous-service - Pourquoi** (`e50c6b75…`) | « Pourquoi Blinked » | Label, Titre, Texte, 5 arguments (titre, sous-titre, texte, image ; 4 et 5 masquables) ; image `.svc_benefit_img` en bas de carte, masquée si vide (8/12/2026) ; même zoom au survol que les illustrations Expertises (9/12/2026) |
 | 7 | **Section - Cases slider** | « Preuves » (les cas « +XX % » sont remplacés par les vrais cas clients) | Tagline, Titre, Texte ; Collection List Réalisations recréée dans le slot « Cartes » sur chaque page |
 | 8 | **Section FAQ** (copie détachée du composant FAQ, plus le composant « Sous-service - FAQ ») | FAQ | Champs « FAQ / Titre » et « FAQ / Texte » de la fiche ; questions = liste 🔒 FAQs filtrée sur « Sous-service = fiche en cours », triée par « Ordre » (migration du 7/12/2026). Section masquée s'il n'y a aucune question. Accordéon : `components/accordion.js` (`data-accordion`) |
 | 9 | **Footer + CTA** | CTA final « Parlons-en » | Title, Text, texte du bouton |
 
 SEO de la page : `title` et `meta description` du HTML Netlify.
+
+Les sections 2 à 6 (et Comparatif / Étapes) sont des composants posés dans le rich text `contenu` de la fiche CMS : leur ordre suit celui de la page Netlify (ex. Comparatif après Expertises, Étapes après Comparatif).
 
 ## Correspondances particulières
 
@@ -35,33 +39,25 @@ SEO de la page : `title` et `meta description` du HTML Netlify.
 - **ChatGPT Ads** (structure Netlify différente, correspondance manuelle) : carte du hero et points = chiffres du bandeau (31 marchés, 15 €/jour, 5-10 %, 40 M€) ; Problème = « Agence ou libre-service » (3 cartes) ; Expertises = « Mesurer ChatGPT Ads… » (4) ; Angle = « Ce que ChatGPT Ads permet… » ; Pourquoi = « Notre méthode » (3 étapes) ; bouton « Cadrer mon pilote ».
 - **CTV & DOOH** : 6 étapes dans « Pourquoi », 5 affichées.
 
-## Contenu Netlify non intégré, par page
+## Contenu Netlify non intégré (mis à jour le 8/12/2026)
 
-| Page | Sections laissées de côté |
-|---|---|
-| `/bing-ads` | [comparatif] Agence Microsoft Ads classique vs Blinked |
-| `/google-ads` | — |
-| `/chatgpt-ads` | Un context hint décrit une situation, pas un mot; Les premiers chiffres publiés, et pourquoi ils ne font pas une norme; Où placer ChatGPT Ads dans un mix Search, Social et programmatique; Pour qui c'est oui, pour qui c'est non; Formulaire de pré-qualification du hero et du CTA |
-| `/e-commerce` | [comparatif] Agence Google Ads e-commerce classique vs Blinked |
-| `/leadgen` | Quatre étapes pour piloter Google Ads sur la qualité des leads; [comparatif] Coût par lead ou coût par lead qualifié : l'indicateur piloté change les résultats |
-| `/reduire-son-cpa` | Définir votre CPA cible avant d'optimiser; Enchères automatiques et IA : ce qui fait vraiment baisser le CPA; [comparatif] Méthode classique vs méthode Blinked pour baisser le CPA |
-| `/strategie-social-ads` | [comparatif] Cadrer avant de diffuser |
-| `/agence-meta-ads` | [comparatif] Agence Meta Ads classique vs Blinked |
-| `/agence-tiktok-ads` | [comparatif] Agence TikTok Ads classique vs Blinked |
-| `/agence-linkedin-ads` | Notre méthode LinkedIn Ads B2B — de l'audit à la performance; [comparatif] Agence LinkedIn Ads classique vs Blinked |
-| `/agence-pinterest-ads` | [comparatif] Agence Pinterest Ads classique vs Blinked |
-| `/dv360` | [comparatif] Agence DV360 classique vs Blinked |
-| `/amazon-dsp` | Les formats que nous activons via le DSP Amazon; [comparatif] Agence Amazon généraliste vs Blinked |
-| `/display-video` | [comparatif] Agence display classique vs Blinked |
-| `/ctv-dooh` | [comparatif] Agence CTV/DOOH classique vs Blinked |
-| `/retargeting` | [comparatif] Retargeting classique vs Blinked |
+Le 8/12/2026, les sections manquantes ont été ajoutées dans le `contenu` de 15 fiches (sauvegarde :
+`backups/cms-backup-2026-12-08-sous-services-avant-sections.json`) : tableau comparatif sur 14 pages
+(toutes sauf `/google-ads` et `/chatgpt-ads`), Étapes sur `/leadgen` et `/agence-linkedin-ads`, cartes (Problème) pour les prérequis et
+les enchères de `/reduire-son-cpa`, les formats `/amazon-dsp` et les 4 sections de `/chatgpt-ads`.
+Ce qui reste hors site :
 
-## Contenu Netlify non intégré (pas de composant équivalent)
-
-- Tableau comparatif « Agence classique vs Blinked ».
-- Schéma des canaux (Search Microsoft / Google / Programmatique) et la vidéo « à intégrer ».
-- Cartes de preuves « +XX % » et citations « à compléter » (placeholders), badges partenaires.
-- Section « Notre accompagnement » (étapes J1–J10…) présente sur certaines pages (DV360).
+- **Visuels et placeholders** : schéma des canaux, vidéos « à intégrer », cartes de preuves « +XX % »,
+  citations « à compléter », badges partenaires.
+- **`/chatgpt-ads`** : maquette d'annonce dans la conversation ; formulaire de pré-qualification du hero
+  et du CTA ; le tableau Google Ads / Meta Ads / ChatGPT Ads (4 colonnes) est résumé dans une carte
+  « Face à Google Ads et Meta Ads » ; les sections ajoutées suivent l'ordre des composants existants,
+  qui diffère de Netlify (plusieurs sections de cartes à la suite).
+- **Liens et mises en forme** : les props texte n'acceptent ni lien ni gras. Perdus : le lien Meta Ads
+  de la carte « Et sur Meta Ads ? » (`/reduire-son-cpa`), les liens du texte de `/chatgpt-ads`, ceux du
+  texte « Pourquoi » de `/leadgen`.
+- **Formulaires** Netlify (remplacés par le CTA du footer).
+- Section « Notre accompagnement » (étapes J1–J10) de DV360 : non reprise dans ce lot.
 
 ## Points à faire valider par le client
 
@@ -95,3 +91,12 @@ SEO de la page : `title` et `meta description` du HTML Netlify.
 - Le titre et la phrase de la section sont sur la fiche sous-service (groupe « 3. FAQ »).
 - Le champ « Contenu » ne contient plus le composant « Sous-service - FAQ » (sauvegarde avant
   migration : `backups/cms-backup-2026-12-07-sous-services-avant-faq.json`).
+
+## Réécriture des textes (9/12/2026)
+
+Les 16 fiches ont été raccourcies (-20 à -35 %) et nettoyées des tirets « — » (fiches et 50 FAQ).
+Sauvegardes : `backups/cms-backup-2026-12-09-sous-services-avant-reecriture.json` et
+`backups/cms-backup-2026-12-09-faq-sous-services-avant-reecriture.json`.
+Repères de longueur (caractères) : H1 ≤ 75, texte du hero ≤ 200, titres de section ≤ 70,
+intros ≤ 220, titres de carte ≤ 50, textes de carte ≤ 170, chiffre du bandeau ≤ 12 et sa légende ≤ 60,
+meta title ≤ 62, meta description ≤ 158. Pas de « — » ni de « – » en incise.
