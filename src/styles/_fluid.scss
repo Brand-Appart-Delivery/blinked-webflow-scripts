@@ -1,0 +1,120 @@
+// Tailles fluides (typo, espacements) sous 992px — le desktop ne change pas.
+//
+// Pourquoi : un CSS inline de Webflow (embed « global styles ») calcule la
+// taille de base de la page (1rem) selon la largeur d'écran. Sur mobile elle
+// tombait à ~11,6px : tout le site (en rem) devenait minuscule, et les titres
+// sautaient d'une taille à l'autre aux paliers 991 / 767 / 479.
+//
+// Ici :
+// 1. 1rem = 15px sur mobile (390px) → 13,4px à 991px (raccord avec le desktop).
+//    Même règle dans le head code Webflow (évite un saut au chargement).
+// 2. Titres et espacements de section en clamp() : ils grandissent en continu
+//    entre 390px et 991px au lieu de changer par paliers.
+
+@use "sass:math";
+
+// Largeurs de référence (en vw / 100) et taille de 1rem à ces largeurs (px)
+$w1: 3.9;   // 390px
+$w2: 9.91;  // 991px
+$r1: 15;
+$r2: 13.4;
+
+// fluid(taille à 390px, taille à 991px) en px → clamp(min, rem + vw, max).
+// La partie rem suit le réglage de taille de texte du navigateur.
+@function fluid($p1, $p2) {
+  $det: $r1 * $w2 - $r2 * $w1;
+  $a: math.div($p1 * $w2 - $w1 * $p2, $det);
+  $b: math.div($r1 * $p2 - $r2 * $p1, $det);
+  $lo: math.min(math.div($p1, $r1), math.div($p2, $r2));
+  $hi: math.max(math.div($p1, $r1), math.div($p2, $r2));
+  @return clamp(#{math.div(math.round($lo * 1000), 1000)}rem,
+    #{math.div(math.round($a * 1000), 1000)}rem + #{math.div(math.round($b * 1000), 1000)}vw,
+    #{math.div(math.round($hi * 1000), 1000)}rem);
+}
+
+@media screen and (max-width: 991px) {
+  // --- 1. Taille de base -----------------------------------------------------
+  // html:root l'emporte sur le « html { font-size } » inline de Webflow.
+  // En rem du navigateur (16px par défaut) : 15px à 390px, 13,4px à 991px.
+  html:root {
+    font-size: clamp(0.8375rem, 1.0025rem - 0.2662vw, 0.9375rem);
+  }
+
+  // Champs de formulaire : 16px mini, sinon iOS zoome au focus.
+  input.w-input,
+  textarea.w-input,
+  select.w-select {
+    font-size: max(16px, 1rem);
+  }
+
+  // --- 2. Titres ---------------------------------------------------------------
+  h1,
+  .heading-style-h1,
+  .main-wrapper .svc_hero_title,
+  .cases_title {
+    font-size: fluid(36, 50);
+  }
+
+  h2,
+  .heading-style-h2,
+  .main-wrapper .svc_h2,
+  .cslider_title,
+  .locations-cta_title,
+  .secteurs-cta_title {
+    font-size: fluid(29, 40);
+  }
+
+  h3,
+  .heading-style-h3 {
+    font-size: fluid(22, 27);
+  }
+
+  // Titre du hero de la home (6rem sur desktop)
+  .hero_title {
+    font-size: fluid(44, 72);
+  }
+
+  .cs_manifesto_text {
+    font-size: fluid(28, 40);
+  }
+
+  .main-wrapper .svc_point_num {
+    font-size: fluid(36, 42);
+  }
+
+  // --- 3. Espacements ---------------------------------------------------------
+  .padding-global {
+    padding-left: fluid(20, 36);
+    padding-right: fluid(20, 36);
+  }
+
+  .padding-section-large,
+  .padding-section-xlarge {
+    padding-top: fluid(64, 88);
+    padding-bottom: fluid(64, 88);
+  }
+
+  .padding-section-medium {
+    padding-top: fluid(48, 64);
+    padding-bottom: fluid(48, 64);
+  }
+
+  .padding-section-small {
+    padding-top: fluid(32, 44);
+    padding-bottom: fluid(32, 44);
+  }
+
+  .main-wrapper .svc_pad {
+    padding-top: fluid(72, 104);
+    padding-bottom: fluid(72, 104);
+  }
+
+  // Logo de la nav : Webflow le borne à 7.5rem, qui variait avec le
+  // nouveau 1rem. Ici il grandit avec l'écran : 101px sur mobile (390px)
+  // → 128px à 991px, pour rejoindre le desktop (~135px). Padding à 0 :
+  // Webflow en mettait un différent à chaque palier (taille en dents de scie).
+  .navbar9_logo-link {
+    max-width: fluid(101, 128);
+    padding: 0;
+  }
+}

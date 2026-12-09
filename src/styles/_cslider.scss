@@ -214,6 +214,14 @@ $duration: 0.65s;
   white-space: nowrap;
 }
 
+// Mobile : pas de chiffres dans la carte (trop chargé à cette largeur) :
+// client, accroche et bouton « Découvrir » seulement
+@media (max-width: 767px) {
+  [data-cslider] .cslider_kpis {
+    display: none;
+  }
+}
+
 // Pas d'image carte dans le CMS : fond bleu nuit de la carte, sans image cassée
 [data-cslider] .cslider_image.w-dyn-bind-empty {
   display: none;
@@ -229,16 +237,73 @@ $duration: 0.65s;
 }
 
 // --- Bouton « Découvrir » : flèche qui glisse ----------------------------------
+// Même bouton que les boutons flèche du site (.button_7, composant Webflow
+// « Button Arrow ») : longue flèche à droite ; au survol elle sort par la
+// droite, une autre entre par la gauche et le texte glisse vers la droite.
+// Les deux flèches sont dessinées en CSS (même tracé que .button_7), l'icône
+// Webflow de la carte est masquée.
+$cslider-btn-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24'%3E%3Cpath d='M24.89 12.8H5.15a.85.85 0 1 1 0-1.7h19.74l-3.53-3.54a.83.83 0 0 1 .02-1.19.83.83 0 0 1 1.19 0l4.98 4.98a.85.85 0 0 1 0 1.2l-4.96 4.95a.84.84 0 0 1-1.19 0 .84.84 0 0 1 0-1.22l3.49-3.48Z'/%3E%3C/svg%3E");
+$button-ease: cubic-bezier(0.23, 1, 0.32, 1);
+
+[data-cslider] .cslider_button {
+  position: relative;
+  overflow: hidden;
+  gap: 0;
+  padding: 1rem 4rem 1rem 1.5rem;
+  border-radius: 2rem;
+  transition: padding 0.6s $button-ease;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 2rem;
+    height: 1.5rem;
+    margin-top: -0.75rem;
+    background-color: currentColor;
+    -webkit-mask: $cslider-btn-arrow center / contain no-repeat;
+    mask: $cslider-btn-arrow center / contain no-repeat;
+    transition:
+      left 0.8s $button-ease,
+      right 0.8s $button-ease,
+      opacity 0.8s $button-ease;
+  }
+
+  // Flèche au repos, à droite
+  &::after {
+    right: 1.5rem;
+  }
+
+  // Flèche qui entre par la gauche au survol
+  &::before {
+    left: -25%;
+    opacity: 0;
+  }
+}
+
 [data-cslider] .cslider_button-icon {
-  transition: transform 0.3s ease;
+  display: none;
 }
 
 // Le lien posé devant la carte (.cslider_overlay) capte la souris : le
 // survol du bouton est donc déclenché par le survol de la carte active.
-[data-cslider] .cslider_card.is-active:hover .cslider_button-icon,
-[data-cslider] .cslider_button:hover .cslider_button-icon,
-[data-cslider] .cslider_button:focus-visible .cslider_button-icon {
-  transform: translateX(0.25rem);
+@media (hover: hover) {
+  [data-cslider] .cslider_card.is-active:hover .cslider_button,
+  [data-cslider] .cslider_button:hover {
+    padding-left: 4rem;
+    padding-right: 1.5rem;
+
+    &::after {
+      right: -25%;
+      opacity: 0;
+    }
+
+    &::before {
+      left: 1rem;
+      opacity: 1;
+    }
+  }
 }
 
 // --- Lien sur toute la carte (ajouté par le JS) --------------------------------
@@ -254,11 +319,6 @@ $duration: 0.65s;
   cursor: pointer;
 }
 
-[data-cslider] .cslider_button:focus-visible,
-[data-cslider] .cslider_arrow:focus-visible {
-  outline: 0.125rem solid #f14624;
-  outline-offset: 0.125rem;
-}
 
 // --- Flèches de navigation ------------------------------------------------------
 [data-cslider] .cslider_nav {
@@ -319,6 +379,26 @@ $duration: 0.65s;
   }
 }
 
+// --- Variante « Sombre » (fiche cas client, maquette Figma 2896-1047) --------
+// Variante Webflow du composant « Section - Cases slider » : fond bleu nuit,
+// titre blanc, étiquette sombre (styles posés dans Webflow). Ici les flèches,
+// que les règles ci-dessus forcent en pastilles blanches : cercles en contour
+// fin, comme les sliders des sous-services sur fond sombre.
+// Webflow ajoute la classe w-variant-<id> aux éléments stylés par la variante.
+$cslider-dark: ".cslider_section.w-variant-8a50fdb5-b317-3bd4-010f-c6f866f1d0d8";
+
+#{$cslider-dark} .cslider_arrow {
+  color: #ffffff;
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.24);
+
+  &:hover {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #0e1225;
+  }
+}
+
 @keyframes cslider-arrow-next {
   0% {
     transform: translateX(0);
@@ -367,7 +447,9 @@ $duration: 0.65s;
   [data-cslider] .cslider_track,
   [data-cslider] .cslider_card,
   [data-cslider] .cslider_card *,
-  [data-cslider] .cslider_veil::after {
+  [data-cslider] .cslider_veil::after,
+  [data-cslider] .cslider_button::before,
+  [data-cslider] .cslider_button::after {
     transition: none !important;
   }
 

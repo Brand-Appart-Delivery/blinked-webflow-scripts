@@ -4,6 +4,8 @@
 // souris par glisser-déposer, et avec les flèches (une carte par clic).
 // Les flèches sont désactivées en bout de piste et masquées s'il n'y a rien à
 // faire défiler. Au chargement, la piste part toujours du début.
+// Sous 992px : carte en cours centrée et flèches sous la piste (CSS), comme
+// les sliders des sous-services.
 //
 // STRUCTURE (Webflow, composant « CS · Galerie créas ») :
 //   [data-cs-block] (ou [data-gallery])     conteneur
@@ -31,12 +33,19 @@ function setupGallery(track) {
   const cards = () => [...track.children].filter((el) => el.offsetParent !== null);
   const maxScroll = () => track.scrollWidth - track.clientWidth;
 
-  // Positions d'arrêt : chaque carte alignée sur le début de la piste
+  // Positions d'arrêt : chaque carte alignée sur le début de la piste, ou
+  // centrée si le CSS la cale au centre (scroll-snap-align: center, mobile)
   const stops = () => {
     const padding = parseFloat(getComputedStyle(track).paddingLeft) || 0;
-    const origin = track.getBoundingClientRect().left - track.scrollLeft + padding;
+    const origin = track.getBoundingClientRect().left - track.scrollLeft;
     const max = maxScroll();
-    return cards().map((card) => Math.min(max, Math.max(0, card.getBoundingClientRect().left - origin)));
+    return cards().map((card) => {
+      const box = card.getBoundingClientRect();
+      const left = box.left - origin;
+      const centered = getComputedStyle(card).scrollSnapAlign.includes("center");
+      const x = centered ? left - (track.clientWidth - box.width) / 2 : left - padding;
+      return Math.min(max, Math.max(0, x));
+    });
   };
 
   // Carte suivante / précédente depuis la position actuelle

@@ -1,0 +1,62 @@
+// Cases à cocher : la coche se dessine (components/checkbox.js).
+// L'image de coche Webflow est remplacée par un SVG tracé au cochage, et la
+// case rebondit légèrement. Décoché : la coche s'efface plus vite.
+
+$check-ease: cubic-bezier(0.65, 0, 0.35, 1);
+
+.w-checkbox-input--inputType-custom[data-check-ready] {
+  position: relative;
+
+  &.w--redirected-checked {
+    background-image: none;
+    animation: checkbox-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+
+.checkbox_check {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+
+  path {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.15s ease;
+  }
+}
+
+.w--redirected-checked .checkbox_check path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.35s $check-ease 0.08s;
+}
+
+@keyframes checkbox-pop {
+  0% {
+    transform: scale(1);
+  }
+
+  40% {
+    transform: scale(0.86);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w-checkbox-input--inputType-custom[data-check-ready].w--redirected-checked {
+    animation: none;
+  }
+
+  .checkbox_check path {
+    transition: none !important;
+  }
+}

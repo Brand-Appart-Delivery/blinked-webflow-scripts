@@ -1,0 +1,84 @@
+// Focus clavier, sur tout le site.
+//
+// Plus de contour (anneau bleu du navigateur, bordure bleue Webflow des
+// champs) : l'élément focus est signalé par un fond très légèrement foncé,
+// qui suit son arrondi (ombre intérieure, sous le contenu).
+// Sur fond sombre, la teinte s'éclaircit au lieu de foncer : la variable
+// --focus-tint change selon le fond (voir plus bas).
+// Les composants qui ont déjà leur propre état de focus (survol réutilisé)
+// gardent le leur : :where() n'a aucune spécificité, leurs règles gagnent.
+// Audit complet du 9/12/2026 (13 pages, desktop + mobile).
+
+$focus-tint: inset 0 0 0 100vmax var(--focus-tint, rgba(13, 18, 38, 0.06));
+$focus-tint-dark: rgba(255, 255, 255, 0.1);
+
+:focus,
+:focus-visible {
+  outline: none !important;
+}
+
+:where(
+    a,
+    button,
+    summary,
+    label,
+    [role="button"],
+    [tabindex]:not([tabindex="-1"]),
+    input:not([type="checkbox"], [type="radio"], [type="hidden"]),
+    select,
+    textarea
+  ):focus-visible {
+  box-shadow: $focus-tint;
+}
+
+// Bordure bleue Webflow des champs (invisible aujourd'hui, par sécurité)
+.w-input:focus,
+.w-select:focus {
+  border-color: transparent;
+}
+
+// Case à cocher personnalisée Webflow (formulaire contact) : Webflow pose
+// la classe sur la fausse case, l'input réel est masqué
+.w-checkbox-input--inputType-custom.w--redirected-focus-visible {
+  box-shadow: $focus-tint;
+}
+
+// --- Fonds sombres : teinte claire -------------------------------------------
+.footer_component,
+.svc_dark,
+.cs_hero,
+.cslider_section.w-variant-8a50fdb5-b317-3bd4-010f-c6f866f1d0d8 {
+  --focus-tint: #{$focus-tint-dark};
+}
+
+// Nav desktop transparente sur hero sombre
+@media (min-width: 992px) {
+  body:has(.bg_gradient_hero, [data-dark-hero]) .navbar9_component:not(.nav-is-light) {
+    --focus-tint: #{$focus-tint-dark};
+  }
+}
+
+// --- Burger mobile : la teinte sur la pastille ronde ---------------------------
+// (le bouton est carré, la pastille .menu-icon5 le recouvre entièrement)
+.w-nav-button:focus-visible {
+  box-shadow: none;
+}
+
+.w-nav-button:focus-visible .menu-icon5 {
+  box-shadow: inset 0 0 0 100vmax rgba(13, 18, 38, 0.08);
+}
+
+// --- Liens texte : petit arrondi plutôt qu'un rectangle à angles vifs --------
+:where(
+    .mega_sublink,
+    .mega_col-title,
+    .cases_filter,
+    .navbar9_link,
+    .navbar9_dropdown-toggle,
+    .content27_link,
+    .link-blog,
+    .w-richtext a,
+    .footer_link
+  ):focus-visible {
+  border-radius: 0.375rem;
+}

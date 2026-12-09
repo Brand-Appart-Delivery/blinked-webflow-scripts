@@ -35,14 +35,36 @@
 }
 
 .footer_submit-wrap {
+  height: 3rem;
   transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-// Focus clavier visible (l'input est transparent, on entoure le bloc).
-.footer_submit-wrap:has(.footer_submit:focus-visible),
-.footer_input:focus-visible {
-  outline: 0.125rem solid #f14624;
-  outline-offset: 0.125rem;
+// Champ newsletter un peu plus haut : 4rem (Webflow : 3,5rem)
+.footer_form {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+// Focus clavier (voir _focus.scss) : l'input « Envoyer » est transparent, la
+// teinte va sur le bloc rond qui l'entoure.
+.footer_submit-wrap:has(.footer_submit:focus-visible) {
+  box-shadow: inset 0 0 0 100vmax rgba(13, 18, 38, 0.1);
+}
+
+// Champ e-mail : la teinte claire couvre toute la pilule arrondie, pas le
+// seul champ (un champ texte est « focus-visible » même au clic).
+.footer_form {
+  transition: box-shadow 0.3s ease;
+}
+
+.footer_input:focus-visible,
+.footer_submit:focus-visible {
+  box-shadow: none;
+}
+
+.footer_form:has(.footer_input:focus-visible) {
+  box-shadow: inset 0 0 0 100vmax rgba(255, 255, 255, 0.06);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -50,4 +72,32 @@
   .footer_submit-wrap {
     transition: none;
   }
+}
+
+// Liens légaux du bas (confidentialité, mentions, CGV, Mekaa) : gris
+// très discret au repos, ils s'éclaircissent au survol pour qu'on
+// voie qu'ils sont cliquables.
+.footer_info_links .link {
+  transition: color 0.3s ease;
+}
+
+.footer_info_links .link:hover,
+.footer_info_links .link:focus-visible {
+  color: #dfe6e7;
+}
+
+// Lien « politique de confidentialité » sous la newsletter (ajouté par
+// components/footer-legal.js) : souligné discret, s'éclaircit au survol.
+.footer_legal-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(223, 230, 231, 0.35);
+  text-underline-offset: 0.2em;
+  transition: color 0.3s ease, text-decoration-color 0.3s ease;
+}
+
+.footer_legal-link:hover,
+.footer_legal-link:focus-visible {
+  color: #fff;
+  text-decoration-color: currentColor;
 }

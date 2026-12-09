@@ -83,6 +83,14 @@ html:has(.footer_logo_img) {
   background-position: left calc(100% + 7rem);
 }
 
+// Mots en italique des titres (Newsreader, classe Webflow .hero_title-accent) :
+// Webflow les met à 1.0417em ; un peu plus pour qu'ils pèsent autant que la
+// Golos à côté. Même taille partout (home, cas d'études, sous-services).
+h1 .hero_title-accent,
+h2 .hero_title-accent {
+  font-size: 1.08em;
+}
+
 // Titre avec accent (content/title-accent.js) : invisible tant que le span
 // n'est pas posé, sinon on le voit une frame sans style. Même règle dans le
 // head code Webflow (avant main.css). Repli : visible au bout de 3 s.

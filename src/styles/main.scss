@@ -7,9 +7,13 @@
 @use "cards-reveal";
 @use "footer";
 @use "cases";
+@use "blog";
+@use "custom-select";
+@use "legal";
 @use "nav";
 @use "cslider";
 @use "accordion";
+@use "checkbox";
 @use "services";
 @use "case-study";
 @use "sous-service";
@@ -17,3 +21,7 @@
 @use "logo-marquee";
 @use "home-cases";
 @use "perf";
+@use "chiffres-cles";
+@use "groupe";
+@use "focus";
+@use "fluid"; // en dernier : tailles fluides sous 992px

@@ -1,0 +1,154 @@
+// Blog — compléments au style Webflow : survol des cartes d'articles et du
+// fil d'Ariane, comme les autres cartes et liens du site.
+//   .blog-list_item-link   carte de la page Blog et « Nos derniers articles »
+//   .blog34_item-link      cartes « blog » de la home
+//   .breadcrumb-article_blog .link-blog   fil d'Ariane des articles
+
+@use "zoom" as *;
+
+$ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+// --- Cartes : léger zoom de l'image -----------------------------------------
+
+// Le cadre doit avoir le même arrondi que l'image, sinon l'image agrandie
+// déborde avec des coins carrés.
+.blog-list_image-wrapper {
+  border-radius: 1rem;
+}
+
+.blog34_image-wrapper {
+  border-radius: 1.5rem;
+}
+
+.blog-list_image,
+.blog34_image {
+  transition: transform 1.2s $ease-out;
+}
+
+// Chaque carte a une 2e image (visuel gris de remplacement) sous l'image de
+// l'article : invisible au repos, elle remontait dans le cadre au zoom
+// (barre grise en bas). On la retire quand l'article a sa propre image.
+.blog-list_image:not(.w-dyn-bind-empty) ~ .blog-list_image {
+  display: none;
+}
+
+.blog-list_item-link:hover .blog-list_image,
+.blog-list_item-link:focus-visible .blog-list_image {
+  transform: scale(hover-zoom(380)); // carte du blog (342 à 405 px)
+}
+
+// Page Blog : la première carte prend deux colonnes
+.section_blog-list .blog-list_item:first-child .blog-list_item-link:hover .blog-list_image,
+.section_blog-list .blog-list_item:first-child .blog-list_item-link:focus-visible .blog-list_image {
+  transform: scale(hover-zoom(711));
+}
+
+.blog34_item-link:hover .blog34_image,
+.blog34_item-link:focus-visible .blog34_image {
+  transform: scale(hover-zoom(343)); // carte blog de la home
+}
+
+// --- Recherche : teinte de focus sur toute la pilule (loupe comprise) -------
+// Un champ texte est « focus-visible » même au clic : la teinte de
+// _focus.scss ne couvrait que l'input, d'où un rectangle gris qui changeait.
+.blog-list_research-wrapper {
+  transition: box-shadow 0.3s ease;
+}
+
+.blog-list_filter-input:focus-visible {
+  box-shadow: none;
+}
+
+.blog-list_research-wrapper:has(.blog-list_filter-input:focus-visible) {
+  box-shadow: inset 0 0 0 100vmax rgba(13, 18, 38, 0.04);
+}
+
+// --- Fil d'Ariane : orange au survol, comme les liens du footer et du menu ---
+
+.breadcrumb-article_blog .link-blog {
+  transition: color 0.3s ease;
+
+  &:hover,
+  &:focus-visible {
+    color: #f14624;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-list_image,
+  .blog34_image,
+  .breadcrumb-article_blog .link-blog {
+    transition: none;
+  }
+
+  .blog-list_item-link:hover .blog-list_image,
+  .blog34_item-link:hover .blog34_image {
+    transform: none;
+  }
+}
+
+// --- Tableaux des articles ---------------------------------------------------
+// Les tableaux arrivent du CMS avec des styles inline (fond noir, bordures
+// grises) : on les remplace ici, d'où les !important. Rien à changer côté CMS.
+// En-tête bleu nuit, lignes séparées par un filet, coins arrondis ; sur
+// mobile le tableau défile horizontalement au lieu de déborder.
+
+$navy: #0d1226;
+$line: rgba(13, 18, 38, 0.08);
+
+.w-richtext .w-embed:has(> table) {
+  overflow-x: auto;
+  margin: 2rem 0;
+  border: 1px solid $line;
+  border-radius: 1rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.w-richtext table {
+  width: 100% !important;
+  min-width: 32rem;
+  margin: 0 !important;
+  border-collapse: collapse !important;
+  font-size: 0.9375rem !important;
+  line-height: 1.5;
+
+  th,
+  td {
+    padding: 1rem 1.25rem !important;
+    border: 0 !important;
+    text-align: left !important;
+    vertical-align: top !important;
+  }
+
+  th {
+    background: $navy !important;
+    color: #fff !important;
+    font-weight: 500 !important;
+  }
+
+  td {
+    border-top: 1px solid $line !important;
+    color: #344346;
+  }
+
+  // Première colonne : le libellé de la ligne
+  td:first-child {
+    color: $navy;
+    font-weight: 500;
+  }
+
+  tr:nth-child(odd) td {
+    background: rgba(13, 18, 38, 0.02);
+  }
+}
+
+@media (max-width: 767px) {
+  .w-richtext table {
+    font-size: 0.875rem !important;
+
+    th,
+    td {
+      padding: 0.875rem 1rem !important;
+    }
+  }
+}

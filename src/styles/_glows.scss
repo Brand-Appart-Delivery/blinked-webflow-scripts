@@ -8,7 +8,9 @@
 // Logique qui s'adapte à la hauteur de la page : un motif de 2 halos (un à
 // droite, un à gauche) répété verticalement. Plus la page est longue, plus il
 // y a de halos ; leur taille suit la largeur de l'écran (min() avec vw).
-// Les sections avec leur propre fond (hero, carrousel, footer) les recouvrent.
+// Les sections avec leur propre fond (hero, footer) les recouvrent. Le
+// carrousel de cas clients en variante « Sombre » est transparent : les halos
+// continuent dessous, sans coupure.
 
 $glow-color: #f14624;
 // Hauteur du motif (un halo à droite, un à gauche). Chaque halo doit tenir
@@ -37,7 +39,8 @@ $glow-start: 50rem; // décalage : premier halo sous le hero
   background-position: 0 $glow-start;
   background-repeat: repeat-y;
 
-  > .svc_dark {
+  > .svc_dark,
+  .cslider_section.w-variant-8a50fdb5-b317-3bd4-010f-c6f866f1d0d8 {
     background-color: transparent;
   }
 }

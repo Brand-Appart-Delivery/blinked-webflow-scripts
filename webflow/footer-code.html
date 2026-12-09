@@ -8,6 +8,8 @@
     .then(function (o) {
       const script = document.createElement('script');
       script.src = o.base + '/main.js';
+      // main.js introuvable : on affiche quand même la page (voir head code)
+      script.onerror = function () { window.__blinkedReady && window.__blinkedReady('js'); };
       document.body.appendChild(script);
       console.log('[Blinked] JS :', script.src);
     });

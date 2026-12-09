@@ -20,6 +20,10 @@ const LENIS_CSS = `https://cdn.jsdelivr.net/npm/lenis@${LENIS_VERSION}/dist/leni
 // Élément fixe en haut de page dont on tient compte pour le scroll vers une ancre.
 const NAV_SELECTOR = ".navbar9_component";
 
+// Zones qui défilent seules : Lenis les laisse au scroll natif
+// (data-lenis-prevent). Menu mobile plein écran (_nav.scss).
+const LENIS_PREVENT = ".w-nav-menu";
+
 const ANCHOR_DURATION = 2; // secondes
 const HASH_LOAD_DELAY = 400; // ms avant le scroll animé à l'arrivée avec un #hash
 
@@ -98,6 +102,10 @@ export function initLenis(force = false) {
   if (lenisInstance) return lenisInstance;
   if ((!SMOOTH_SCROLL_ENABLED && !force) || typeof window.Lenis === "undefined") return null;
   if (prefersReducedMotion()) return null;
+
+  // Sans ça, Lenis capte la molette dans le menu mobile et fait défiler la
+  // page derrière au lieu du menu.
+  document.querySelectorAll(LENIS_PREVENT).forEach((el) => el.setAttribute("data-lenis-prevent", ""));
 
   // Un Lenis cassé (autre version chargée par Webflow) ne doit pas bloquer
   // le reste du JS : sans lui, on garde le scroll natif.

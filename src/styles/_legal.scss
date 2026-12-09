@@ -1,0 +1,290 @@
+// Pages légales (Mentions légales, Politique de confidentialité, CGV) :
+// sommaire à gauche (components/legal-toc.js), hiérarchie du texte, survols.
+// Classes Webflow : .juridique-heading, .return-juridique, .juridique-content,
+// .rich-text-juridique ; le sommaire reprend les classes de celui des
+// articles (.content_sidebar, .content27_*).
+
+$navy: #0d1226;
+$text: #344346;
+$muted: #6c8184;
+$orange: #f14624;
+$orange-dark: #c8361a;
+$line: rgba(13, 18, 38, 0.1);
+$ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+// --- « Retour à l'accueil » ----------------------------------------------------
+.return-juridique {
+  align-self: flex-start;
+  color: $text;
+  transition: color 0.3s ease;
+
+  .w-embed {
+    transition: transform 0.4s $ease-out;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: $orange;
+
+    .w-embed {
+      transform: translateX(-0.25rem);
+    }
+  }
+}
+
+// --- Mise en page : sommaire + texte -------------------------------------------
+.juridique-content[data-legal-toc] {
+  grid-template-columns: 15rem minmax(0, 1fr);
+  column-gap: 5rem;
+  align-items: start;
+  max-width: 70rem;
+
+  // Webflow place le texte via un id « w-node-… » (grid-area) : on impose
+  // sommaire en colonne 1, texte en colonne 2
+  > .legal-toc {
+    grid-area: 1 / 1 / 2 / 2 !important;
+  }
+
+  > :not(.legal-toc) {
+    grid-area: 1 / 2 / 2 / 3 !important;
+  }
+}
+
+// Le sommaire est un <button> (repliable en mobile) : on retire le style
+// de bouton du navigateur
+.legal-toc_toggle {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $navy;
+  font: inherit;
+  text-align: left;
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.legal-toc_icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+// Liens du sommaire (pages légales et articles) : orange au survol
+.content27_link {
+  transition: color 0.3s ease;
+
+  .content_text {
+    transition: color 0.3s ease;
+  }
+
+  &:hover .content_text,
+  &:focus-visible .content_text {
+    color: $orange;
+  }
+}
+
+.legal-toc .content27_link.w--current .content_text {
+  color: $navy;
+}
+
+// --- Texte -----------------------------------------------------------------------
+.rich-text-juridique {
+  max-width: 46rem;
+  color: $text;
+  font-size: 1rem;
+  line-height: 1.7;
+
+  // Chapeau
+  > p:first-child {
+    margin-bottom: 0;
+    color: $navy;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  // Sections : filet + grand espace au-dessus
+  h2 {
+    margin: 3rem 0 1.25rem;
+    padding-top: 3rem;
+    border-top: 1px solid $line;
+    color: $navy;
+    font-size: 1.625rem;
+    font-weight: 400;
+    line-height: 1.3;
+    scroll-margin-top: 7rem;
+  }
+
+  > h2:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  h3 {
+    margin: 2rem 0 0.5rem;
+    color: $navy;
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  h2 + h3 {
+    margin-top: 0;
+  }
+
+  p {
+    margin: 0 0 1rem;
+  }
+
+  ul,
+  ol {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    margin: 0 0 1.25rem;
+    padding-left: 1.25rem;
+  }
+
+  li {
+    padding-left: 0.25rem;
+
+    &::marker {
+      color: $orange;
+    }
+  }
+
+  strong {
+    color: $navy;
+    font-weight: 500;
+  }
+
+  a {
+    color: $orange;
+    text-decoration: underline;
+    text-decoration-color: rgba(241, 70, 36, 0.35);
+    text-underline-offset: 0.2em;
+    transition: color 0.3s ease, text-decoration-color 0.3s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: $orange-dark;
+      text-decoration-color: currentColor;
+    }
+  }
+
+  // Date de mise à jour (dernier paragraphe, en italique)
+  > p:last-child:has(> em:only-child) {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid $line;
+    color: $muted;
+    font-size: 0.875rem;
+
+    em {
+      font-style: normal;
+    }
+  }
+}
+
+// --- Tablette et mobile : sommaire repliable au-dessus du texte --------------
+@media (max-width: 991px) {
+  .juridique-content[data-legal-toc] {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.5rem;
+
+    // Une seule colonne : sommaire au-dessus, texte en dessous, pleine largeur
+    > .legal-toc {
+      grid-area: 1 / 1 / 2 / 2 !important;
+    }
+
+    > :not(.legal-toc) {
+      grid-area: 2 / 1 / 3 / 2 !important;
+    }
+  }
+
+  .legal-toc {
+    position: relative;
+    top: 0;
+    width: 100%;
+    justify-self: stretch;
+  }
+
+  // Même bloc que le « Sommaire » des articles (style Webflow) ; on garde
+  // le contour Webflow et on ajoute le survol
+  .legal-toc_toggle.content27_sidebar-heading {
+    margin-bottom: 0;
+    border: 1px solid #a3a3a3;
+    border-radius: 0.63rem;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+
+    .heading-style-h5 {
+      font-size: 1rem;
+    }
+
+    &:hover {
+      border-color: $navy;
+    }
+  }
+
+  .legal-toc_icon {
+    transition: transform 0.4s $ease-out;
+  }
+
+  .legal-toc.is-open .legal-toc_icon {
+    transform: rotate(180deg);
+  }
+
+  // Repli : la hauteur passe de 0 à auto (grille 0fr -> 1fr)
+  .legal-toc_panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.45s $ease-out;
+
+    > .legal-toc_list {
+      min-height: 0;
+      overflow: hidden;
+    }
+  }
+
+  .legal-toc.is-open .legal-toc_panel {
+    grid-template-rows: 1fr;
+  }
+
+  .legal-toc_list {
+    gap: 1rem;
+    padding: 0 1rem;
+  }
+
+  .legal-toc.is-open .legal-toc_list {
+    padding-top: 1.25rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .legal-toc.is-instant .legal-toc_panel,
+  .legal-toc.is-instant .legal-toc_icon {
+    transition: none;
+  }
+
+  .rich-text-juridique {
+    max-width: none;
+
+    h2 {
+      margin-top: 2.5rem;
+      padding-top: 2.5rem;
+      font-size: 1.375rem;
+      scroll-margin-top: 6rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .legal-toc_panel,
+  .legal-toc_icon,
+  .return-juridique .w-embed {
+    transition: none;
+  }
+}

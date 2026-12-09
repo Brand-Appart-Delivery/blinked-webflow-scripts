@@ -66,6 +66,15 @@ Ce qui reste hors site :
 - Les pages sont en **brouillon** : à publier quand le contenu est validé, puis rediriger
   (301) les anciennes URL `/services/...`.
 
+## Mots mis en avant dans le H1 (9/12/2026)
+
+Comme le hero des cas d'études (maquette Figma 3109-13058) : 1 à 3 mots du titre en italique
+dégradé (Newsreader, `.hero_title-accent`). Champ CMS **« Hero / Titre : mots mis en avant »**
+(`hero-titre-mots-mis-en-avant`, groupe « 1. Hero ») → prop « Titre : mots mis en avant » du composant
+Sous-service - Hero → attribut `data-title-accent` du H1 → `content/title-accent.js` entoure ces
+mots d'un span. Le texte doit figurer tel quel dans le H1 ; vide = pas de mise en avant.
+Rempli sur les 16 fiches (sauvegarde : `backups/cms-backup-2026-12-09-sous-services-avant-accent-titre.json`).
+
 ## Méga-menu « Nos services » (7/12/2026)
 
 - Le composant **Nav** a un slot **« Mega menu »** dans son menu déroulant (`.navbar9_dropdown`).

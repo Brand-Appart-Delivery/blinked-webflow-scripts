@@ -187,11 +187,16 @@
     }
   }
 
-  // Mobile : chaque colonne devient une carte, la colonne Blinked reste sombre
+  // Mobile : chaque colonne devient une carte, la colonne Blinked reste sombre.
+  // Un peu d'air sous la dernière ligne (elle touchait le bas de la carte).
   @media (max-width: 767px) {
     .ss_cmp_col.is-blinked {
       border-color: #1a2250;
       background-color: #1a2250;
+    }
+
+    .ss_cmp_col:not(.is-keys) {
+      padding-bottom: 1rem;
     }
   }
 }

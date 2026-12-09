@@ -1,0 +1,15 @@
+// Section « Chiffres clés » (qui sommes-nous : .section_processus).
+//
+// Le halo orange en bas à droite est un SVG flou (.processus_bottom_bg).
+// Placé en ligne, le SVG laissait un vide sous lui (comme sous une image) :
+// le halo s'arrêtait quelques px au-dessus du bas de la section. Webflow
+// compensait avec bottom: -0.4rem, pas assez. On le colle pile au bas.
+.processus_bottom_bg {
+  bottom: 0;
+  line-height: 0;
+  pointer-events: none;
+
+  svg {
+    display: block;
+  }
+}

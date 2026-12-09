@@ -49,6 +49,7 @@ Lexique · Contact · Legal ×3  Réalisations /case-studie/ (1 publié) Témoig
 | animations/cards-reveal | cartes services, chiffres, case studies… | home, services, réalisations, blog |
 | animations/image-reveal | `.image-mask .image-reveal` | home |
 | animations/footer-logo | `.footer_logo_img` | toutes |
+| components/footer-legal | `.footer_newsletter-legal` : « politique de confidentialité » devient un lien (adresse reprise de `.footer_info_links`) | toutes |
 | sections/testimonials-sticky | `.section_avis` | home |
 
 ## Reste à migrer (code inline Webflow → repo)
@@ -63,7 +64,9 @@ Copie exacte dans `webflow-structure.md` §7 et `backups/webflow-inline-code-202
    DOMContentLoaded, classe `is-dom-ready`) ; à retirer si le script passe dans le bundle.
 3. **Intro home** (nav + logos) — `.logo3_item` n'existe pas comme style, la cible est vide.
 4. **Lexique** — lettres Finsweet (regex qui range les accents sous « # »), course avec fs-list.
-5. **CSS global** — taille de police fluide, font-smoothing (seulement sur 18 pages), boutons
+5. **CSS global** — taille de police fluide (surchargée sous 992px par `_fluid.scss` + head
+   code : 1rem = 15px sur mobile ; au-dessus, saut 13,5 → 15px à 1441px puis décroissance
+   jusqu'à 1920px, à corriger dans l'embed), font-smoothing (seulement sur 18 pages), boutons
    `button_7`, couleurs témoignages, blog, select → partiels SCSS.
 6. Supprimer `gsap.registerPlugin(ScrollTrigger, InertiaPlugin, SplitText)` inline (fait par core).
 

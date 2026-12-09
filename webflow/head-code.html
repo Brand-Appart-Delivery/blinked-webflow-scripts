@@ -8,6 +8,15 @@
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
 
+  /* Page masquée tant que main.css n'est pas chargé et que main.js n'a pas
+     fini sa mise en place (classe bl-wait, script plus bas) : sinon on voit
+     une frame la mise en page Webflow seule, puis tout se replace (flash).
+     Filet : la page s'affiche au bout de 3 s quoi qu'il arrive. */
+  html.bl-wait body {
+    opacity: 0;
+    animation: blinked-cloak 0s 3s forwards;
+  }
+
   [data-cases-filters]:not(.is-ready),
   [data-title-accent]:not([data-title-accent-ready]) {
     opacity: 0;
@@ -83,7 +92,13 @@
   .bg_gradient_hero:has(> [data-svc-hero]) > .section_logo3 {
     margin-top: auto;
   }
+  /* Taille de base sous 992px : 15px sur mobile, 13,4px à 991px (le CSS
+     inline Webflow la faisait tomber à ~11,6px). Même règle dans main.css
+     (src/styles/_fluid.scss) ; ici pour éviter un saut au chargement. */
   @media screen and (max-width: 991px) {
+    html:root {
+      font-size: clamp(0.8375rem, 1.0025rem - 0.2662vw, 0.9375rem);
+    }
     .section_hero:has(.svc_hero_curve) {
       padding-bottom: 0;
     }
@@ -91,7 +106,7 @@
       grid-template-columns: 1fr;
     }
     .main-wrapper .svc_hero_title {
-      font-size: 3rem;
+      font-size: clamp(2.4rem, 1.678rem + 2.776vw, 3.731rem);
     }
     .main-wrapper .svc_hero_curve {
       display: none;
@@ -106,9 +121,6 @@
     }
   }
   @media screen and (max-width: 767px) {
-    .main-wrapper .svc_hero_title {
-      font-size: 2.5rem;
-    }
     .main-wrapper .svc_hero_card {
       display: none;
     }
@@ -170,6 +182,19 @@
 />
 
 <script>
+  // Flash au chargement (voir html.bl-wait plus haut) : la page s'affiche
+  // quand le CSS est chargé (lien main.css plus bas) ET que main.js a fini
+  // ses init (src/index.js appelle __blinkedReady('js')).
+  (function () {
+    var html = document.documentElement;
+    var waiting = { css: true, js: true };
+    html.classList.add('bl-wait');
+    window.__blinkedReady = function (what) {
+      waiting[what] = false;
+      if (!waiting.css && !waiting.js) html.classList.remove('bl-wait');
+    };
+  })();
+
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   // Titres h1/h2 (voir la règle .is-dom-ready plus haut). Ce listener est
@@ -229,6 +254,7 @@
       // crossorigin : main.css lisible par le JS (core/touch-hover.js)
       link.crossOrigin = 'anonymous';
       link.href = o.base + '/main.css';
+      link.onload = link.onerror = function () { window.__blinkedReady('css'); };
       document.head.appendChild(link);
       console.log('[Blinked] CSS :', link.href);
       if (o.dev) {

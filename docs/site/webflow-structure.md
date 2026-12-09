@@ -111,6 +111,8 @@ Squelette commun à presque toutes les pages (Client-First) : `body > .page-wrap
    4. `section.section_chiffres-cles`. C'est une instance **détachée** de « Section - Chiffres clés » (même id d'élément `a542b311-…`) : la section contient aussi l'image `.chiffres_cle_bg_abs` et l'embed `.chiffres-cle_bg_bottom`.
    5. `section.section_case-study` **masquée** (1/12/2026, ancien carrousel swiper `.is-cs` gardé de côté)
    6. composant **Section - Cases slider** (props Tagline « Case Studies », Titre « Nos succès : la performance en action », Texte surchargés ; slot « Cartes » = Collection List Réalisations recréée sur la page, mêmes liaisons que le template Services)
+
+> **Composant « Section - Cases slider » : variante « Sombre »** (9/12/2026, id `8a50fdb5-b317-3bd4-010f-c6f866f1d0d8`, maquette Figma 2896-1047). Fond bleu nuit, titre blanc, étiquette `#300e07`, flèches en contour. Les styles sont posés dans la variante Webflow ; les flèches sont aussi forcées dans `_cslider.scss`, ciblées par la classe `w-variant-8a50…` que Webflow pose sur la section. Seule l'instance du **template Réalisations** l'utilise, avec les textes « D’autres succès » / « Ils nous font aussi confiance » / « Tourisme, retail, assurance… ». Home et Sous-services restent en `Base`.
    7. `section.section_avis`
    8. `section.section_blog`
    9. composant **Section - Groupe**
@@ -187,7 +189,7 @@ Structure différente des autres pages : pas de Global Styles, pas de page-wrapp
 |---|---|---|---|---|
 | Global Styles | — | 19 | aucune | — (styles et embed globaux) |
 | Nav | Component | 17 | Variant (`base` = transparente sur le hero, `1d1b6dd0…` = claire), Text…Text 6 (libellés du menu : L'agence, Nos services, Cases studies, Blog, Lexique, FAQ) | — |
-| Footer | Component | 18 | Link, Title, Link 2…Link 10 (Qui sommes-nous, Réalisations, Blog, Lexique, `#`, jaws.group, CGV, Mentions, Services), Image, Image 2, CTA Circular/(Variant, Link, Image) | **CTA Circular**, formulaire **Newsletter** |
+| Footer | Component | 18 | Link, Title, Link 2…Link 10 (Qui sommes-nous, Réalisations, Blog, Lexique, `#`, jaws.group, CGV, Mentions, Services), Image, Image 2, CTA Circular/(Variant, Link, Image) ; liens Lexique, FAQ et Prendre rendez-vous retirés des colonnes Ressources / L'agence le 9/12/2026 | **CTA Circular**, formulaire **Newsletter** |
 | Footer + CTA | Section | 15 | Section CTA/(Title, Text, Visibility, Button/Variant, Link, Text) · Footer/(Title, Link…Link 10, Image, Image 2, CTA Circular/…) | **Section CTA** + **Footer** |
 | Section CTA | Section | 15 | Title, Text, Visibility (bool), Button/(Variant, Link, Text) | **Button** |
 | Button | Buttons | 17 | Variant, Link (Contact par défaut), Text, Classes (string) | — |

@@ -16,6 +16,7 @@ import { initCaseStudy } from "./content/case-study.js";
 import { initSousService } from "./content/sous-service.js";
 import { initBento } from "./components/bento.js";
 import { initSliders } from "./components/sliders.js";
+import { initSvcSlider } from "./components/svc-slider.js";
 import { initMagnetic } from "./components/magnetic.js";
 import { initCasesFilter } from "./components/cases-filter.js";
 import { initCasesSlider } from "./components/cases-slider.js";
@@ -25,6 +26,10 @@ import { initNavDropdown } from "./components/nav-dropdown.js";
 import { initNavScroll } from "./components/nav-scroll.js";
 import { initLogoMarquee } from "./components/logo-marquee.js";
 import { initAccordion } from "./components/accordion.js";
+import { initCheckbox } from "./components/checkbox.js";
+import { initFooterLegal } from "./components/footer-legal.js";
+import { initCustomSelect } from "./components/custom-select.js";
+import { initLegalToc } from "./components/legal-toc.js";
 import { initCardsReveal } from "./animations/cards-reveal.js";
 import { initImageReveal } from "./animations/image-reveal.js";
 import { initParallax, initStoryParallax } from "./animations/parallax.js";
@@ -45,6 +50,7 @@ onReady(() => {
 
   // Composants
   initSliders();
+  initSvcSlider(); // Expertises / Pourquoi en slider sous 992px
   initMagnetic();
   initNavDropdown();
   initNavScroll();
@@ -54,6 +60,9 @@ onReady(() => {
   initVideoPlayer();
   initGallery();
   initAccordion();
+  initCheckbox();
+  initCustomSelect(); // filtre catégories du blog
+  initLegalToc(); // sommaire des pages légales
 
   // Animations et sections (en dernier)
   initCardsReveal();
@@ -61,9 +70,14 @@ onReady(() => {
   initParallax();
   initStoryParallax();
   initRowsReveal();
+  initFooterLegal();
   initFooterLogo();
   initHomeCases();
   initTestimonialsSticky();
+
+  // Mise en place terminée : la page peut s'afficher (anti-flash du head
+  // code Webflow, webflow/head-code.html)
+  window.__blinkedReady?.("js");
 });
 
 console.log(`%c[Blinked] main.js — build ${__BUILD_DATE__}`, "color:#7dd3fc");

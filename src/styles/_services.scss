@@ -54,6 +54,39 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   }
 }
 
+// Boutons du hero : même hauteur. Le bouton flèche (.button_7) a un padding
+// en px (CSS collé dans Webflow), le contour une hauteur en rem (3.5rem) :
+// l'écart variait avec la taille de police fluide. Le contour prend le même
+// padding (15px + 1px de bordure) et, côte à côte, les deux s'étirent à la
+// hauteur du plus grand.
+.svc_hero_buttons {
+  align-items: stretch;
+
+  .svc_button_outline {
+    height: auto;
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+}
+
+// Sous-titre des en-têtes centrés : même taille partout que celui du
+// Comparatif (classe Webflow is-medium, 1.125rem). Les autres composants
+// (Expertises, Pourquoi, Vidéo) utilisaient la taille de base (1rem).
+.svc_center_head .svc_text {
+  font-size: 1.125rem;
+  text-wrap: balance; // lignes équilibrées, pas de mot seul en fin de texte
+}
+
+// Titre des en-têtes centrés (tablette, mobile) : largeur limitée et lignes
+// équilibrées, comme le titre du carrousel de cas clients. Un titre long
+// passe à la ligne au lieu de traverser tout l'écran.
+@media (max-width: 991px) {
+  .svc_center_head .svc_h2 {
+    max-width: 16em;
+    text-wrap: balance;
+  }
+}
+
 // Info de la carte vide : masquée
 .svc_info:has(.svc_info_value.w-dyn-bind-empty) {
   display: none;
@@ -238,6 +271,125 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   transform: scale(1.02);
 }
 
+// --- Expertises / Pourquoi en slider sous 992px (components/svc-slider.js) ----
+// Le JS entoure la grille d'un .svc_swiper et ajoute les classes Swiper.
+// Cartes de même largeur (la suivante dépasse à droite pour inviter à
+// glisser) et de même hauteur (la plus haute). Les voisines vont jusqu'aux
+// bords de l'écran.
+// Carte en cours centrée, voisines visibles de chaque côté. Dessous : deux
+// flèches rondes centrées (celles du carrousel de cas clients).
+.svc_swiper_nav {
+  display: none;
+}
+
+@media (max-width: 991px) {
+  // Espace en-tête → cartes : 3rem, moins que le padding de la section.
+  // Expertises cumulait le gap de .base_component (3rem) et la marge de la
+  // grille (4rem) ; Pourquoi n'a que la marge.
+  .main-wrapper [data-svc-expertises] .svc_exp_grid {
+    margin-top: 0;
+  }
+
+  .main-wrapper [data-svc-benefits] .svc_benefits {
+    margin-top: 3rem;
+  }
+
+  // Les cartes voisines dépassent du conteneur jusqu'aux bords de l'écran :
+  // le slider ne coupe rien, c'est la section qui coupe ce qui sort (clip :
+  // pas de scroll de côté, sans créer de zone de défilement).
+  [data-svc-expertises],
+  [data-svc-benefits] {
+    overflow-x: clip;
+  }
+
+  .main-wrapper .svc_swiper.swiper {
+    overflow: visible;
+  }
+
+  // La grille Webflow devient la piste Swiper
+  // (garde la marge du haut de la grille : espace sous l'en-tête)
+  .main-wrapper .svc_swiper .swiper-wrapper {
+    display: flex;
+    gap: 0;
+    grid-template-columns: none;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  // display:flex : la feuille Swiper met les slides en display:block, ce qui
+  // écrasait la mise en page des cartes Webflow (colonne + espacements).
+  .main-wrapper .svc_swiper .swiper-slide {
+    display: flex;
+    flex: none;
+    width: 82%;
+    height: auto;
+    margin: 0;
+  }
+
+  @media (min-width: 768px) {
+    .main-wrapper .svc_swiper .swiper-slide {
+      width: 44%;
+    }
+  }
+
+  // Flèches : classes Webflow du carrousel de cas clients (.cslider_nav,
+  // .cslider_arrow) ; ici seulement l'affichage et l'état désactivé
+  .svc_swiper_nav {
+    display: flex;
+  }
+
+  .svc_swiper_arrow {
+    flex: none;
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
+
+    svg {
+      display: block;
+    }
+
+    &:active {
+      transform: scale(0.92);
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid $orange;
+      outline-offset: 0.125rem;
+    }
+
+    &.swiper-button-disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+  }
+
+  // Sur fond sombre (Expertises, .svc_dark) : cercles en contour fin, flèche
+  // blanche, fond transparent (au lieu des pastilles blanches).
+  .svc_dark .svc_swiper_arrow {
+    width: 3.25rem;
+    height: 3.25rem;
+    color: #ffffff;
+    background-color: transparent;
+    border-color: rgba(255, 255, 255, 0.24);
+
+    &:active {
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    &.swiper-button-disabled {
+      opacity: 1;
+      color: rgba(255, 255, 255, 0.35);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+  }
+
+  // Toutes les cartes tiennent à l'écran (Swiper verrouille) : pas de flèches
+  .svc_swiper_nav:has(.swiper-button-lock) {
+    display: none;
+  }
+}
+
 // --- Tablette -------------------------------------------------------------------
 // Les règles du hero (.svc_hero, .svc_hero_title, .svc_hero_curve) sont aussi
 // dans le head code Webflow : sinon le hero mobile se recompose au load.
@@ -246,9 +398,6 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     grid-template-columns: 1fr;
   }
 
-  .main-wrapper .svc_hero_title {
-    font-size: 3rem;
-  }
 
   .main-wrapper .svc_hero_curve {
     display: none;
@@ -293,16 +442,8 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 // --- Mobile ---------------------------------------------------------------------
+// Tailles des titres et espacements : voir _fluid.scss (clamp).
 @media (max-width: 767px) {
-  .main-wrapper .svc_pad {
-    padding-top: 5rem;
-    padding-bottom: 5rem;
-  }
-
-  .main-wrapper .svc_hero_title {
-    font-size: 2.5rem;
-  }
-
   // Hero mobile (maquette Figma 2896-3650) : sans la carte de droite, avis
   // en colonne. Même règles dans le head code Webflow, sinon le hero se
   // recompose au load.
@@ -313,10 +454,6 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   .main-wrapper .svc_rating {
     flex-direction: column;
     row-gap: 0.5rem;
-  }
-
-  .main-wrapper .svc_h2 {
-    font-size: 2.25rem;
   }
 
   .main-wrapper .svc_exp_grid {
@@ -332,10 +469,6 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     grid-template-columns: 1fr;
   }
 
-  .main-wrapper .svc_point_num {
-    font-size: 2.5rem;
-  }
-
   .main-wrapper .svc_infos {
     flex-wrap: wrap;
   }
@@ -348,7 +481,7 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   .main-wrapper .svc_hero_buttons {
     flex-direction: row;
     justify-content: center;
-    align-items: center;
+    align-items: stretch;
     align-self: auto;
   }
 }
