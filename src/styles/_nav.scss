@@ -224,6 +224,216 @@ body:has([data-dark-hero]) .navbar9_component:not(.nav-is-light) .navbar9_logo.i
   display: none;
 }
 
+// --- Menu mobile / tablette (≤ 991px) : plein écran ---------------------------
+// Webflow déplace .navbar9_menu dans .w-nav-overlay et lui pose
+// [data-nav-menu-open] tant qu'il est ouvert. Ici, à la place du panneau
+// Relume flottant :
+//   - barre de nav blanche, logo couleur, page figée derrière ;
+//   - panneau blanc plein écran qui défile seul ;
+//   - grands liens séparés par des lignes ;
+//   - « Nos services » en accordéon compact : titre de chaque service (lien
+//     vers sa fiche) puis ses sous-services, page en cours en orange ;
+//   - bouton « Prendre rendez-vous » collé en bas, texte centré.
+$menu-line: #eef1f2;
+$menu-text: #0d1226;
+$menu-muted: #4a5568;
+$orange: #f14624;
+
+@media (max-width: 991px) {
+  html:has(.navbar9_component [data-nav-menu-open]) {
+    overflow: hidden;
+  }
+
+  .navbar9_component:has([data-nav-menu-open]) {
+    background-color: #ffffff !important;
+
+    // Logo couleur (comme la nav blanche au scroll)
+    .navbar9_logo.is-dark {
+      display: none !important;
+    }
+
+    .navbar9_logo.is-light {
+      display: flex !important;
+      opacity: 1;
+    }
+
+    // Bouton croix : pastille grise sur fond blanc
+    .menu-icon5 {
+      background-color: $menu-line;
+    }
+  }
+
+  // Empilement dans la barre : panneau (1) < fond blanc de la barre (2) <
+  // logo et bouton (3). Le panneau défile ainsi sous une barre opaque.
+  .navbar9_component:has([data-nav-menu-open])::before {
+    content: "";
+    // display:table vient du clearfix Webflow (.w-nav::before) : taille nulle
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background-color: #ffffff;
+  }
+
+  .navbar9_container {
+    position: relative;
+    z-index: 3;
+  }
+
+  .navbar9_component .w-nav-overlay {
+    z-index: 1;
+    overflow: visible;
+  }
+
+  .navbar9_menu[data-nav-menu-open] {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    border-radius: 0;
+    // Haut : hauteur de la barre de nav ; côtés : mêmes 5 % que la barre
+    padding: 6rem 5% 0;
+    // Webflow force display:block !important sur le menu ouvert
+    display: flex !important;
+    flex-direction: column;
+    // flex-end (Webflow, ordinateur) ferait déborder le contenu vers le haut
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    background-color: #ffffff;
+  }
+
+  .navbar9_menu-left {
+    flex: none;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+  }
+
+  // Liens de premier niveau
+  .navbar9_menu-left > .navbar9_link,
+  .navbar9_menu-left .navbar9_dropdown-toggle {
+    width: 100%;
+    min-height: 4rem;
+    padding: 1.125rem 0;
+    border-bottom: 1px solid $menu-line;
+    color: $menu-text;
+    font-size: 1.625rem;
+    line-height: 1.3;
+  }
+
+  .navbar9_menu-left > .navbar9_link.w--current {
+    color: $orange;
+  }
+
+  // Chevron qui pivote à l'ouverture
+  .navbar9_dropdown-toggle .icon-chevron {
+    transition: transform 0.3s ease;
+  }
+
+  .navbar9_dropdown-toggle.w--open {
+    border-bottom-color: transparent;
+
+    .icon-chevron {
+      transform: rotate(180deg);
+    }
+  }
+
+  // Contenu de « Nos services »
+  .navbar9_dropdown.w--open {
+    border-bottom: 1px solid $menu-line;
+    padding-bottom: 0.75rem;
+  }
+
+  .mega_inner,
+  .mega_cols {
+    gap: 0;
+  }
+
+  .mega_col + .mega_col {
+    margin-top: 0.5rem;
+  }
+
+  // Titre de service : icône réduite, petites capitales, lien vers la fiche
+  .mega_col-title {
+    min-height: 2.75rem;
+    padding: 0.5rem 0;
+    column-gap: 0.75rem;
+    color: $menu-text;
+    font-size: 0.9375rem;
+
+    .services_card_icon.is-menu {
+      width: 2rem;
+      height: 2rem;
+      max-height: 2rem;
+      padding: 0.45rem;
+    }
+  }
+
+  // Sous-services : alignés sur le texte du titre, zones de tap de 44 px,
+  // flèche visible pour montrer que c'est cliquable
+  .mega_sublinks {
+    padding-left: 2.75rem;
+  }
+
+  .mega_sublink {
+    min-height: 2.75rem;
+    padding: 0.5rem 0;
+    color: $menu-muted;
+    font-size: 1.125rem;
+
+    &::after {
+      opacity: 0.35;
+      transform: none;
+    }
+
+    &.w--current {
+      color: $orange;
+      font-weight: 500;
+
+      &::after {
+        opacity: 1;
+      }
+    }
+  }
+
+  // Sur les écrans plus larges, sous-services sur 2 colonnes
+  @media (min-width: 480px) {
+    .mega_sublinks {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 1.5rem;
+    }
+  }
+
+  // Bouton en bas : poussé en bas si le menu est court, collé en bas de
+  // l'écran pendant le défilement sinon
+  .navbar9_menu-right {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    flex: none;
+    width: 100%;
+    margin-top: auto;
+    padding: 1.25rem 0 calc(1.25rem + env(safe-area-inset-bottom));
+    background-color: #ffffff;
+  }
+
+  .navbar9_menu-right .button_7,
+  .navbar9_menu-right .button_7:hover {
+    width: 100%;
+    justify-content: center;
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}
+
 // --- Mouvement réduit : ouverture / fermeture instantanées ------------------
 @media (prefers-reduced-motion: reduce) {
   .navbar9_dropdown.w-dropdown-list,
