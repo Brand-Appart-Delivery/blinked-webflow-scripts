@@ -395,14 +395,19 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 // STRUCTURE (template Services, section Expertises) :
 //   .expertise_grid (liste CMS du champ « Sous-services mega menu », triée par Ordre)
 //     .w-dyn-item > a[data-svc-card-link].expertise_card-link (lien vers la fiche)
-//       .expertise_block_grid > img (Icône) + h4 (Nom) + texte (Description brève)
-// La classe Webflow expertise_card-link porte la tuile (fond, bord, rayon, texte
-// blanc) pour qu'elle s'affiche avant main.css et dans le Designer.
+//       .expertise_block_grid > img (Icône 48 px) + .flex-v > h4 (Nom) + texte
+// La classe Webflow expertise_card-link porte la tuile (fond, rayon, padding,
+// texte blanc, sans bordure) pour qu'elle s'affiche avant main.css.
 // Ici : 3 tuiles par ligne, 2 en tablette, 1 en mobile (avec 5 sous-services la
-// 2e ligne est centrée), contenu calé en haut et pastille flèche en bas de
-// chaque tuile (::after) pour montrer qu'elle est cliquable. Au survol : bord
-// et pastille orange, flèche qui avance, icône agrandie.
+// 2e ligne est centrée), contenu aligné à gauche, pastille flèche (::after) en
+// haut à droite sur la ligne de l'icône pour montrer que la tuile est
+// cliquable. Au survol : tuile un peu plus claire, pastille orange, flèche qui
+// sort à droite et revient par la gauche (comme les boutons flèche du site),
+// icône agrandie.
 $card-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 5 24 14' fill='white'%3E%3Cpath d='M24.89 12.8H5.15a.85.85 0 1 1 0-1.7h19.74l-3.53-3.54a.83.83 0 0 1 .02-1.19.83.83 0 0 1 1.19 0l4.98 4.98a.85.85 0 0 1 0 1.2l-4.96 4.95a.84.84 0 0 1-1.19 0 .84.84 0 0 1 0-1.22l3.49-3.48Z'/%3E%3C/svg%3E");
+$card-padding-y: 2.5rem;
+$card-padding-x: 2rem;
+$card-icon: 3rem; // hauteur de l'icône = hauteur de la pastille
 
 .expertise_grid:has([data-svc-card-link]) {
   gap: 1.5rem;
@@ -423,45 +428,54 @@ $card-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 }
 
 [data-svc-card-link] {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   justify-content: flex-start;
-  row-gap: 2rem;
   width: 100%;
+  padding: $card-padding-y $card-padding-x;
+  border: 0;
   color: #fff;
   text-decoration: none;
-  transition: border-color 0.3s ease, background-color 0.3s ease;
+  transition: background-color 0.3s ease;
 
   .expertise_block_grid {
     max-width: none;
     width: 100%;
+    align-items: flex-start;
     justify-content: flex-start;
+    text-align: left;
+  }
+
+  .flex-v {
+    align-items: flex-start;
+    text-align: left;
   }
 
   .text-color-secondary {
-    text-wrap: balance;
+    text-wrap: pretty;
   }
 
   img {
     transition: transform 0.6s $ease-out;
   }
 
-  // Pastille flèche, toujours en bas de la tuile (alignée d'une tuile à l'autre)
+  // Pastille flèche en haut à droite, centrée sur la hauteur de l'icône
   &::after {
     content: "";
-    flex: none;
-    width: 4rem;
-    height: 2.75rem;
-    margin-top: auto;
+    position: absolute;
+    top: $card-padding-y;
+    right: $card-padding-x;
+    width: 4.25rem;
+    height: $card-icon;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.1) $card-arrow center / 1.25rem auto no-repeat;
-    transition: background-color 0.3s ease, background-position 0.3s $ease-out;
+    transition: background-color 0.3s ease;
   }
 
   &:hover,
   &:focus-visible {
-    border-color: rgba($orange, 0.5);
     background-color: rgba(255, 255, 255, 0.07);
 
     img {
@@ -470,7 +484,7 @@ $card-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 
     &::after {
       background-color: $orange;
-      background-position: calc(50% + 0.25rem) center;
+      animation: svc-card-arrow 0.6s cubic-bezier(0.23, 1, 0.32, 1);
     }
   }
 
@@ -493,7 +507,24 @@ $card-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 
     &:hover::after,
     &:focus-visible::after {
-      background-position: center;
+      animation: none;
     }
+  }
+}
+
+// Flèche de la pastille : sort par la droite, revient par la gauche (la
+// pastille coupe l'image de fond, pas besoin de jouer sur l'opacité).
+@keyframes svc-card-arrow {
+  0% {
+    background-position: 50% 50%;
+  }
+  45% {
+    background-position: calc(50% + 2.75rem) 50%;
+  }
+  46% {
+    background-position: calc(50% - 2.75rem) 50%;
+  }
+  100% {
+    background-position: 50% 50%;
   }
 }
