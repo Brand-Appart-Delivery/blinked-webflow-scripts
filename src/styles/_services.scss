@@ -394,19 +394,27 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 // --- Pages Services : cartes « Expertises » = sous-services ---------------------
 // STRUCTURE (template Services, section Expertises) :
 //   .expertise_grid (liste CMS du champ « Sous-services mega menu », triée par Ordre)
-//     .w-dyn-item > a[data-svc-card-link] (lien vers la fiche) > .expertise_block_grid
-//       img (champ Icône) + h4 (Nom) + texte (Description brève)
-// 3 cartes par ligne (5 ou 6 sous-services : lignes équilibrées), 2 en tablette,
-// 1 en mobile. Au survol : titre orange, icône agrandie, flèche qui glisse.
-$card-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 5 24 14'%3E%3Cpath d='M24.89 12.8H5.15a.85.85 0 1 1 0-1.7h19.74l-3.53-3.54a.83.83 0 0 1 .02-1.19.83.83 0 0 1 1.19 0l4.98 4.98a.85.85 0 0 1 0 1.2l-4.96 4.95a.84.84 0 0 1-1.19 0 .84.84 0 0 1 0-1.22l3.49-3.48Z'/%3E%3C/svg%3E");
+//     .w-dyn-item > a[data-svc-card-link].expertise_card-link (lien vers la fiche)
+//       .expertise_block_grid > img (Icône) + h4 (Nom) + texte (Description brève)
+// La classe Webflow expertise_card-link porte la tuile (fond, bord, rayon, texte
+// blanc) pour qu'elle s'affiche avant main.css et dans le Designer.
+// Ici : 3 tuiles par ligne, 2 en tablette, 1 en mobile (avec 5 sous-services la
+// 2e ligne est centrée), contenu calé en haut et pastille flèche en bas de
+// chaque tuile (::after) pour montrer qu'elle est cliquable. Au survol : bord
+// et pastille orange, flèche qui avance, icône agrandie.
+$card-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 5 24 14' fill='white'%3E%3Cpath d='M24.89 12.8H5.15a.85.85 0 1 1 0-1.7h19.74l-3.53-3.54a.83.83 0 0 1 .02-1.19.83.83 0 0 1 1.19 0l4.98 4.98a.85.85 0 0 1 0 1.2l-4.96 4.95a.84.84 0 0 1-1.19 0 .84.84 0 0 1 0-1.22l3.49-3.48Z'/%3E%3C/svg%3E");
+
+.expertise_grid:has([data-svc-card-link]) {
+  gap: 1.5rem;
+}
 
 .expertise_grid > .w-dyn-item:has([data-svc-card-link]) {
-  flex: 0 1 calc((100% - 4rem) / 3);
+  flex: 0 1 calc((100% - 3rem) / 3);
+  align-self: stretch;
   display: flex;
-  justify-content: center;
 
   @media (max-width: 991px) {
-    flex-basis: calc((100% - 2rem) / 2);
+    flex-basis: calc((100% - 1.5rem) / 2);
   }
 
   @media (max-width: 767px) {
@@ -416,66 +424,76 @@ $card-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 
 [data-svc-card-link] {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  row-gap: 2rem;
   width: 100%;
-  border-radius: 1rem;
-  color: inherit;
+  color: #fff;
   text-decoration: none;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+
+  .expertise_block_grid {
+    max-width: none;
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .text-color-secondary {
+    text-wrap: balance;
+  }
 
   img {
     transition: transform 0.6s $ease-out;
   }
 
-  h4 {
-    transition: color 0.3s ease;
-
-    // Flèche après le nom, visible au survol
-    &::after {
-      content: "";
-      display: inline-block;
-      width: 0.75em;
-      height: 0.6em;
-      margin-left: 0.375rem;
-      background-color: currentColor;
-      -webkit-mask: $card-arrow center / contain no-repeat;
-      mask: $card-arrow center / contain no-repeat;
-      opacity: 0;
-      transform: translateX(-0.375rem);
-      transition: opacity 0.3s ease, transform 0.3s ease;
-    }
+  // Pastille flèche, toujours en bas de la tuile (alignée d'une tuile à l'autre)
+  &::after {
+    content: "";
+    flex: none;
+    width: 4rem;
+    height: 2.75rem;
+    margin-top: auto;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1) $card-arrow center / 1.25rem auto no-repeat;
+    transition: background-color 0.3s ease, background-position 0.3s $ease-out;
   }
 
   &:hover,
   &:focus-visible {
+    border-color: rgba($orange, 0.5);
+    background-color: rgba(255, 255, 255, 0.07);
+
     img {
       transform: scale(1.08);
     }
 
-    h4 {
-      color: $orange;
-
-      &::after {
-        opacity: 1;
-        transform: translateX(0);
-      }
+    &::after {
+      background-color: $orange;
+      background-position: calc(50% + 0.25rem) center;
     }
   }
 
   &:focus-visible {
     outline: 0.125rem solid $orange;
-    outline-offset: 0.75rem;
+    outline-offset: 0.25rem;
   }
 
   @media (prefers-reduced-motion: reduce) {
+    &,
     img,
-    h4,
-    h4::after {
+    &::after {
       transition: none;
     }
 
     &:hover img,
     &:focus-visible img {
       transform: none;
+    }
+
+    &:hover::after,
+    &:focus-visible::after {
+      background-position: center;
     }
   }
 }

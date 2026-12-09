@@ -18,6 +18,24 @@
       opacity: 1;
     }
   }
+  /* Titres h1/h2 : le script inline « apparition des titres » (embed
+     global-styles) ne les cache qu'au DOMContentLoaded, donc après le
+     premier affichage : on les voyait une frame en place. On les cache
+     jusqu'à ce moment-là (classe posée par le script plus bas). */
+  html.w-mod-js:not(.is-dom-ready) h1,
+  html.w-mod-js:not(.is-dom-ready) h2 {
+    opacity: 0;
+    animation: blinked-cloak 0s 3s forwards;
+  }
+  /* Images et lignes animées par main.js (image-reveal, rows-reveal) :
+     cachées jusqu'à ce que le JS les prenne en charge. */
+  @media (prefers-reduced-motion: no-preference) {
+    html.w-mod-js .image-mask:not([data-image-reveal-ready]) .image-reveal,
+    html.w-mod-js [data-cs-block="plateformes"] .cs_platform:not([data-rows-ready]) {
+      opacity: 0;
+      animation: blinked-cloak 0s 3s forwards;
+    }
+  }
   [data-cs-figure]:not([data-cs-figure-ready]) {
     visibility: hidden;
     animation: blinked-cloak-v 0s 3s forwards;
@@ -142,6 +160,13 @@
 
 <script>
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+  // Titres h1/h2 (voir la règle .is-dom-ready plus haut). Ce listener est
+  // posé avant celui du script inline du body : il passe en premier, et
+  // l'animation démarre dans la même tâche, sans affichage entre les deux.
+  document.addEventListener('DOMContentLoaded', function () {
+    document.documentElement.classList.add('is-dom-ready');
+  });
 </script>
 
 <script>

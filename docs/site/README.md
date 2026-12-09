@@ -58,6 +58,8 @@ Copie exacte dans `webflow-structure.md` §7 et `backups/webflow-inline-code-202
    CSS au commentaire cassé (`* --- 1.`) : un seul module `components/navbar.js`. Piège : la
    `transition: all !important` sur `.navbar9_component` entre en conflit avec l'intro GSAP.
 2. **Apparition h1/h2** — opacité 0 pendant 2 s → retarde le LCP ; absente des articles.
+   Flash au chargement corrigé le 9/12/2026 dans le head code (h1/h2 cachés jusqu'au
+   DOMContentLoaded, classe `is-dom-ready`) ; à retirer si le script passe dans le bundle.
 3. **Intro home** (nav + logos) — `.logo3_item` n'existe pas comme style, la cible est vide.
 4. **Lexique** — lettres Finsweet (regex qui range les accents sous « # »), course avec fs-list.
 5. **CSS global** — taille de police fluide, font-smoothing (seulement sur 18 pages), boutons

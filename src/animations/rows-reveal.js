@@ -5,7 +5,9 @@
 //
 // STRUCTURE : liste des plateformes du cas client
 //   [data-cs-block="plateformes"] .cs_platform     lignes (composant « CS · Plateformes »)
-// Pour une autre liste : ajouter son sélecteur dans ROWS.
+// Pour une autre liste : ajouter son sélecteur dans ROWS, et dans le head code
+// Webflow (webflow/head-code.html), qui cache les lignes dès le premier
+// affichage tant que data-rows-ready n'est pas posé.
 
 import { hasGsap, hasScrollTrigger } from "../utils/env.js";
 import { prefersReducedMotion } from "../utils/motion.js";

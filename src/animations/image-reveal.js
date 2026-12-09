@@ -4,6 +4,9 @@
 // STRUCTURE (classes du site existant) :
 //   .image-mask              conteneur (déclencheur)
 //     .image-reveal          image : zoom arrière + fondu, une seule fois
+//
+// L'image est cachée dès le premier affichage par le head code Webflow
+// (webflow/head-code.html) tant que data-image-reveal-ready n'est pas posé.
 
 import { hasGsap, hasScrollTrigger } from "../utils/env.js";
 import { prefersReducedMotion } from "../utils/motion.js";

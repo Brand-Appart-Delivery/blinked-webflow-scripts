@@ -88,8 +88,12 @@ Ce qui reste hors site :
 La section « Expertises » du template Services ne lit plus la collection 🔒 Expertises Services :
 sa liste CMS lit le champ multi-référence `sous-services-mega-menu` de la fiche Service (le même que le
 méga-menu), triée par « Ordre ». Chaque carte est un lien vers la fiche sous-service
-(`a[data-svc-card-link]`, styles dans `_services.scss` : 3 cartes par ligne, survol titre orange +
-flèche + icône agrandie).
+(`a[data-svc-card-link]`, styles dans `_services.scss` : tuiles 3 par ligne, 2 en tablette, 1 en
+mobile ; pastille flèche en bas de chaque tuile pour montrer qu'elle est cliquable ; survol bordure
+et pastille orange, icône agrandie). Plus de bouton « Prendre rendez-vous » sous les cartes (retiré le
+9/12/2026). Le lien porte aussi la classe
+Webflow `expertise_card-link` (tuile + texte blanc) : sans elle, le `a { color }` du site affichait
+les titres en noir avant le chargement de main.css et dans le Designer.
 
 - Icône : champ `icone` (Image) des sous-services, rond orange 48 × 48 en SVG. 10 icônes reprises des
   Expertises Services, 6 dessinées pour l'occasion (Bing, ChatGPT, Leadgen, Stratégie Social Ads,

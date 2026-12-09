@@ -375,3 +375,10 @@ $duration: 0.65s;
     animation: none;
   }
 }
+
+// Titre de la section : largeur limitée (sur une seule ligne il traversait
+// tout l'écran), lignes équilibrées.
+.cslider_title {
+  max-width: 40rem;
+  text-wrap: balance;
+}
