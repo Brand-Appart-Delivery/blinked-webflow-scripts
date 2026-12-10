@@ -5,19 +5,20 @@
 //     Collection List Sous-services en mode « items sélectionnés »
 //     (.mega_feature-cms > .mega_feature-list > .mega_feature-item)
 //       a.mega_feature[data-mega-feature]        cadre (arrondi, bordure), lien vers la page de l'item
-//         .mega_feature-inner                    fond (dégradé navy + halos) et contenu, zoome au survol
+//         .mega_feature-inner                    contenu ; son fond (dégradé + halos) passe en ::before et zoome seul au survol
 //           .mega_feature-top > composant Tagline (variante Dark Orange)
 //           .mega_feature-body
 //             .mega_feature-title                champ « Nom »
 //             .mega_feature-line                 filet orange
 //             p.mega_feature-text                champ « Description brève »
-//           .mega_feature-cta                    texte « Découvrir… » (flèche ajoutée ici en ::after)
+//           .mega_feature-cta                    texte + bouton flèche du site
+//                                                (.button.button_7.is-only-arrow > .arr-2 + .arr-1)
 //
 // Couleurs, fond et typo sont dans les classes Webflow (rendu correct dans le
-// Designer). Ici : place à côté des colonnes, ondes décoratives, flèche du
-// lien, survol comme les cartes à image (contenu qui zoome, coins qui se
-// resserrent, flèche qui sort à droite et revient par la gauche), entrée dans
-// la cascade du méga-menu, mobile.
+// Designer). Ici : place à côté des colonnes, ondes décoratives, survol comme
+// les cartes à image (fond qui zoome, coins qui se resserrent, flèche qui
+// sort à droite et revient par la gauche), entrée dans la cascade du
+// méga-menu, mobile.
 
 @use "zoom" as *;
 @use "tokens" as *;
@@ -25,10 +26,8 @@
 $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 $arrow-ease: cubic-bezier(0.23, 1, 0.32, 1); // celle des boutons flèche
 $radius: 1.125rem; // arrondi posé dans Webflow sur .mega_feature
-$card-width: 256; // largeur de la carte (px) pour hover-zoom
+$card-width: 336; // largeur de la carte (px) pour hover-zoom
 
-// Flèche des boutons du site (même tracé que .button_7)
-$arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 5 24 14'%3E%3Cpath d='M24.89 12.8H5.15a.85.85 0 1 1 0-1.7h19.74l-3.53-3.54a.83.83 0 0 1 .02-1.19.83.83 0 0 1 1.19 0l4.98 4.98a.85.85 0 0 1 0 1.2l-4.96 4.95a.84.84 0 0 1-1.19 0 .84.84 0 0 1 0-1.22l3.49-3.48Z'/%3E%3C/svg%3E");
 
 .mega_feature {
   transition:
@@ -41,26 +40,44 @@ $arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBo
   }
 }
 
+// Intensité du halo orange, animable (dégradé non animable sinon)
+@property --mega-feature-halo {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+// Le fond (dégradé + halos, aussi posé dans Webflow pour le Designer) passe
+// dans un calque ::before : au survol, seul ce calque zoome, le contenu
+// (Tagline, textes, bouton) ne bouge pas.
 .mega_feature-inner {
   position: relative;
   isolation: isolate;
-  transform-origin: 50% 50%;
-  transition: transform 0.8s $arrow-ease;
+  background: none;
 
-  // Halo orange plus intense au survol (sous le contenu)
   &::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: radial-gradient(70% 60% at 100% 0%, rgba($orange, 0.45), rgba($orange, 0) 70%);
-    opacity: 0;
-    transition: opacity 0.5s ease;
+    background:
+      // halo orange qui s'intensifie au survol
+      radial-gradient(
+        70% 60% at 100% 0%,
+        rgba($orange, calc(0.45 * var(--mega-feature-halo))),
+        rgba($orange, 0) 70%
+      ),
+      radial-gradient(110% 80% at 100% 0%, rgba($orange, 0.55) 0%, rgba($orange, 0.12) 38%, rgba($orange, 0) 62%),
+      radial-gradient(90% 70% at 0% 100%, rgba(128, 148, 216, 0.28) 0%, rgba(128, 148, 216, 0) 60%),
+      linear-gradient(160deg, #1c2854 0%, $navy 70%);
+    transition:
+      transform 0.8s $arrow-ease,
+      --mega-feature-halo 0.5s ease;
     pointer-events: none;
   }
 
   // Ondes concentriques depuis le coin haut droit (canaux qui convergent),
-  // estompées vers le centre de la carte
+  // estompées vers le centre de la carte ; zooment avec le fond
   &::after {
     content: "";
     position: absolute;
@@ -77,6 +94,7 @@ $arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBo
     );
     -webkit-mask: radial-gradient(circle at center, #000 30%, transparent 70%);
     mask: radial-gradient(circle at center, #000 30%, transparent 70%);
+    transition: transform 0.8s $arrow-ease;
     pointer-events: none;
   }
 }
@@ -87,16 +105,10 @@ $arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBo
   transition: transform 0.6s $ease-out;
 }
 
-// Flèche après « Découvrir l'approche » : orange, elle sort par la droite et
-// revient par la gauche au survol de la carte (comme les boutons flèche)
-.mega_feature-cta::after {
-  content: "";
-  flex: none;
-  width: 1.375rem;
-  height: 0.8125rem;
-  background-color: $orange;
-  -webkit-mask: $arrow center / contain no-repeat;
-  mask: $arrow center / contain no-repeat;
+// Bouton flèche : la carte entière est le lien, le bouton (décoratif) réagit
+// au survol de la carte, comme sur les cartes Réalisations / Blog
+.mega_feature .button_7.is-only-arrow {
+  flex-shrink: 0;
 }
 
 .mega_feature:hover,
@@ -104,56 +116,45 @@ $arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBo
   border-radius: hover-radius($radius);
   border-color: rgba($orange, 0.3);
 
-  .mega_feature-inner {
+  .mega_feature-inner::before {
     transform: scale(hover-zoom($card-width));
-
-    &::before {
-      opacity: 1;
-    }
+    --mega-feature-halo: 1;
   }
 
-  .mega_feature-cta::after {
-    animation: mega-feature-arrow 0.6s $arrow-ease;
+  .mega_feature-inner::after {
+    transform: scale(hover-zoom($card-width));
+  }
+
+  .button_7.is-only-arrow .arr-1 {
+    transform: translate(150%, -50%);
+    opacity: 0;
+  }
+
+  .button_7.is-only-arrow .arr-2 {
+    transform: translate(-50%, -50%);
+    opacity: 1;
   }
 }
 
-@keyframes mega-feature-arrow {
-  0% {
-    transform: translateX(0);
-    opacity: 1;
-  }
-
-  45% {
-    transform: translateX(150%);
-    opacity: 0;
-  }
-
-  46% {
-    transform: translateX(-200%);
-    opacity: 0;
-  }
-
-  100% {
-    transform: translateX(0);
-    opacity: 1;
-  }
+.mega_feature:active .button_7.is-only-arrow {
+  transform: scale(0.92);
 }
 
 @media (min-width: 992px) {
   // Panneau avec la carte : il ne dépasse jamais l'écran, les colonnes se
-  // resserrent pour laisser la place à la carte (64rem + 16,5rem sinon)
+  // resserrent pour laisser la place à la carte (50rem + 21rem sinon)
   .mega_inner:has(.mega_feature-wrap) {
     max-width: calc(100vw - 2rem);
 
     .mega_services {
-      flex: 1 1 64rem;
+      flex: 1 1 50rem;
       width: auto;
       min-width: 0;
     }
   }
 
   .mega_feature-wrap {
-    width: clamp(14.5rem, 19vw, 16.5rem);
+    width: clamp(17rem, 24vw, 21rem);
   }
 
   // Le filet part court, s'allonge au survol
@@ -191,9 +192,15 @@ $arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBo
   .mega_feature:focus-visible {
     border-radius: $radius;
 
-    .mega_feature-inner {
+    .mega_feature-inner::before,
+    .mega_feature-inner::after {
       transform: none;
     }
+  }
+
+  .mega_feature .button_7.is-only-arrow {
+    width: 4.25rem;
+    height: 3rem;
   }
 }
 
@@ -201,18 +208,16 @@ $arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBo
 @media (prefers-reduced-motion: reduce) {
   .mega_feature,
   .mega_feature-wrap,
-  .mega_feature-inner,
   .mega_feature-inner::before,
+  .mega_feature-inner::after,
   .mega_feature-line {
     transition: none !important;
   }
 
-  .mega_feature:hover .mega_feature-inner,
-  .mega_feature:focus-visible .mega_feature-inner {
+  .mega_feature:hover .mega_feature-inner::before,
+  .mega_feature:hover .mega_feature-inner::after,
+  .mega_feature:focus-visible .mega_feature-inner::before,
+  .mega_feature:focus-visible .mega_feature-inner::after {
     transform: none;
-  }
-
-  .mega_feature-cta::after {
-    animation: none !important;
   }
 }
