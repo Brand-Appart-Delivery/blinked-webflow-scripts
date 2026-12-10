@@ -135,3 +135,30 @@ Sauvegardes : `backups/cms-backup-2026-12-09-sous-services-avant-reecriture.json
 Repères de longueur (caractères) : H1 ≤ 75, texte du hero ≤ 200, titres de section ≤ 70,
 intros ≤ 220, titres de carte ≤ 50, textes de carte ≤ 170, chiffre du bandeau ≤ 12 et sa légende ≤ 60,
 meta title ≤ 62, meta description ≤ 158. Pas de « — » ni de « – » en incise.
+
+## Approche omnicanale (10/12/2026)
+
+17ᵉ fiche Sous-services : « Approche omnicanale », slug `performance-omnicanale`
+(`6b1a93b10a194c829b2354d1`), **en brouillon**. Source : page Netlify `/performance-omnicanale/`,
+textes raccourcis selon les repères ci-dessus.
+
+- Sections : Intro (3 chiffres : 3 en 1, 5 k€/mois, 24 h) → Problème (3 cartes) → Expertises
+  « Nos leviers » (4 cartes : Search, Social, Programmatique, Pilotage ; 5 et 6 masquées) →
+  Comparatif « Leviers en silo vs orchestration Blinked » (6 lignes) → Angle « La coordination
+  concrète » → Pourquoi « Notre méthode » (5 principes, la méthode Netlify en comptait 6 :
+  reporting et attribution regroupés).
+- 5 FAQ (`performance-omnicanale-q1…q5`, prêtes à publier).
+- Visuels dessinés en SVG (même charte que `image-generator/presets.json`) puis rendus en WebP :
+  4 sombres 738 × 528 (`omnicanal-search…`, `-social…`, `-programmatique…`, `-pilotage…`),
+  5 clairs 642 × 522 (`omnicanal-signaux…`, `-message…`, `-frequence…`, `-reporting…`,
+  `-arbitrage…`), icône ronde `icon-approche-omnicanale.svg`.
+- Non repris : section SEO/SEA avec Arkée (lien externe, les props n'acceptent pas de lien),
+  vidéo et visuels « à intégrer », cartes de résultats « +XX % » et citations à compléter.
+- À faire : choisir le service parent / la place dans le méga-menu (aucun service ne couvre les
+  trois leviers ; la fiche Services « 360 » est un brouillon vide), puis passer la fiche en publiée.
+- Méga-menu : mise en avant par une **carte sombre** à côté des colonnes (liste CMS en mode items
+  sélectionnés), posée sur la Home le 10/12/2026 ; à recopier dans le méga-menu des autres pages.
+  Voir `webflow-structure.md` § 1.1 bis.
+- Piège API : pour vider une prop texte d'un composant du rich text, envoyer
+  `<wf-prop name="…" type="text"></wf-prop>` ; l'attribut `prop-…='[]'` lu dans les autres fiches,
+  renvoyé tel quel, est enregistré comme le texte « [] ».

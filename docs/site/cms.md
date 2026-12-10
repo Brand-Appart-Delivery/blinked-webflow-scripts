@@ -41,10 +41,18 @@ SEO des templates publiés (champs dynamiques) :
 |---|---|---|---|
 | Blog Posts | `seo-meta-title` | `seo-meta-desc` | `image-vignette` |
 | Réalisations | `seo-meta-title` | `seo-meta-desc` | `overlay` |
-| Services | `seo-meta-title` | `seo-meta-desc` | — |
+| Services | `seo-meta-title` | `seo-meta-desc` | `seo-image-de-partage` (champ créé le 2026-12-10, liaison à faire dans le Designer) |
+| Sous-services | `seo-meta-title` | `seo-meta-desc` | `seo-image-de-partage` |
 | Lexiques | `name` + `seo-metatitle` (concaténés) | `seo-metadescription` | — |
 | Agences locales | `seo-meta-title` | `seo-meta-desc` | — |
 | Secteurs | `seo-meta-title` | `seo-meta-desc` | — |
+
+Images OG Services / Sous-services (2026-12-10) : une image par fiche, générée depuis Figma
+(page « Favicon & OG », composants `OG · Service` et `OG · Sous-service`, instances dans la
+section « OG · Fiches (exports) », export JPG 1200 × 630 puis recompression ~80 % pour rester
+sous 300 Ko — limite WhatsApp). Nouvelle fiche : dupliquer une instance, changer le titre (et le
+fil d'Ariane / l'étiquette pour un service), exporter, puis renseigner `seo-image-de-partage`.
+Sauvegardes : `backups/cms-backup-2026-12-10-og-images-*.json`.
 
 ---
 
@@ -240,6 +248,7 @@ dont 3 sur l'Outbound marketing venues d'un autre site (fiches `69942cf9…`, `6
 | BLOC DATA / Description | `feature-bloc-2-description` | PlainText 1 ligne | |
 | SEO / Meta-title | `seo-meta-title` | PlainText 1 ligne | SEO |
 | SEO / Meta-desc | `seo-meta-desc` | PlainText 1 ligne | SEO |
+| SEO / Image de partage | `seo-image-de-partage` | Image | SEO — og:image / twitter:image, 1200 × 630 |
 | CTA / Titre | `cta-titre` | PlainText 1 ligne | |
 | CTA / Description | `cta-description` | PlainText 1 ligne | |
 | CTA / Texte bouton | `cta-texte-bouton` | PlainText 1 ligne | |

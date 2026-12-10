@@ -188,6 +188,34 @@ $mega-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
   }
 }
 
+// --- Point orange du lien de la page en cours -----------------------------
+// .dropdown-chevron (embed Webflow, masqué par défaut) dans chaque
+// .navbar9_link. Webflow pose w--current sur le lien de la page : on
+// l'affiche ici (le script inline « page active » des pages le fait aussi).
+// Apparition en « pop » une fois la page affichée (fin de html.bl-wait,
+// head code), sinon l'animation se jouerait page encore masquée.
+.navbar9_link.w--current .dropdown-chevron {
+  display: flex;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.bl-wait) .navbar9_link.w--current .dropdown-chevron {
+    animation: nav-dot-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s both;
+  }
+}
+
+@keyframes nav-dot-in {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 // --- Séparateur Blog | Prendre rendez-vous --------------------------------
 // Nav sombre : blanc translucide (Webflow). Nav claire : gris (variante
 // Webflow). Nav devenue blanche au scroll (.nav-is-light, script inline) :

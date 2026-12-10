@@ -13,6 +13,7 @@
 //   [data-svc-video]       vidéo, masquée si le champ vidéo est vide
 //   [data-svc-benefits]    3 cartes .svc_benefit
 
+@use "zoom" as *;
 @use "tokens" as *;
 
 $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -146,11 +147,14 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .svc_exp_illu {
-  transition: transform 0.8s $ease-out;
+  transition:
+    transform 0.8s $ease-out,
+    border-radius 0.8s $ease-out;
 }
 
 .svc_exp_card:hover .svc_exp_illu {
   transform: scale(1.02);
+  border-radius: hover-radius(1.5rem); // arrondi posé dans Webflow
 }
 
 // Halo orange en haut à droite : élément .svc_glow dans Webflow (la section
@@ -264,11 +268,14 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
 // Même hover que les illustrations Expertises : léger zoom au survol de la carte
 .svc_benefit_img {
-  transition: transform 0.8s $ease-out;
+  transition:
+    transform 0.8s $ease-out,
+    border-radius 0.8s $ease-out;
 }
 
 .svc_benefits > :hover .svc_benefit_img {
   transform: scale(1.02);
+  border-radius: hover-radius(1rem); // arrondi posé dans Webflow
 }
 
 // --- Expertises / Pourquoi en slider sous 992px (components/svc-slider.js) ----

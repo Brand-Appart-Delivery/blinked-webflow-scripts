@@ -75,9 +75,20 @@
 }
 
 // Survol : flèche qui part à droite / revient par la gauche (comme les
-// boutons flèche du site) et léger zoom de l'image.
+// boutons flèche du site), léger zoom de l'image et coins un peu moins
+// arrondis (même durée que le zoom, posé dans Webflow sur l'image).
+.cases_card {
+  transition: border-radius 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
 .cases_card:hover,
 .cases_card:focus-within {
+  border-radius: hover-radius(1.5rem);
+
+  &.is-menu {
+    border-radius: hover-radius(1rem); // carte du méga-menu
+  }
+
   .footer_submit-arrow {
     transform: translate(150%, -50%);
     opacity: 0;
@@ -99,6 +110,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .cases_card,
   .cases_card-image {
     transition: none;
   }

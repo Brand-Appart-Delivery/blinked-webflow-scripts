@@ -21,6 +21,18 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   border-radius: 1.5rem;
 }
 
+// Au survol l'arrondi du cadre se resserre : l'image reprend celui du cadre
+// (inherit), sinon ses propres coins arrondis ressortiraient.
+.blog-list_image-wrapper,
+.blog34_image-wrapper {
+  transition: border-radius 1.2s $ease-out;
+}
+
+.blog-list_image-wrapper .blog-list_image,
+.blog34_image-wrapper .blog34_image {
+  border-radius: inherit;
+}
+
 .blog-list_image,
 .blog34_image {
   transition: transform 1.2s $ease-out;
@@ -47,6 +59,16 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 .blog34_item-link:hover .blog34_image,
 .blog34_item-link:focus-visible .blog34_image {
   transform: scale(hover-zoom(343)); // carte blog de la home
+}
+
+.blog-list_item-link:hover .blog-list_image-wrapper,
+.blog-list_item-link:focus-visible .blog-list_image-wrapper {
+  border-radius: hover-radius(1rem);
+}
+
+.blog34_item-link:hover .blog34_image-wrapper,
+.blog34_item-link:focus-visible .blog34_image-wrapper {
+  border-radius: hover-radius(1.5rem);
 }
 
 // --- Recherche : teinte de focus sur toute la pilule (loupe comprise) -------
@@ -86,6 +108,8 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 @media (prefers-reduced-motion: reduce) {
   .blog-list_image,
   .blog34_image,
+  .blog-list_image-wrapper,
+  .blog34_image-wrapper,
   .breadcrumb-article_blog .link-blog {
     transition: none;
   }

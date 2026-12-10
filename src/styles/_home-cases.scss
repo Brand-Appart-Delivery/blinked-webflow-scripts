@@ -17,7 +17,9 @@ $dark: rgba(13, 18, 38, 1);
 $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
 .home-case {
-  transition: transform 0.6s $ease-out;
+  transition:
+    transform 0.6s $ease-out,
+    border-radius 1.2s $ease-out; // même durée que le zoom de la photo
 }
 
 // Survol : léger zoom de la photo
@@ -67,6 +69,8 @@ $arrow-ease: cubic-bezier(0.23, 1, 0.32, 1);
 
 .home-case:hover,
 .home-case:focus-visible {
+  border-radius: hover-radius(1.5rem);
+
   .home-case_image,
   .home-case_image-reverse {
     transform: scale(hover-zoom(1280)); // carte pleine largeur
@@ -203,6 +207,7 @@ $arrow-ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .home-case,
   .home-case_image,
   .home-case_image-reverse,
   .home-case_arrow {

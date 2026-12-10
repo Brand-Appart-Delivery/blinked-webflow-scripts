@@ -53,7 +53,8 @@ $duration: 0.65s;
   padding: 0;
   transition:
     width $duration $ease,
-    transform $duration $ease;
+    transform $duration $ease,
+    border-radius 0.8s cubic-bezier(0.16, 1, 0.3, 1); // comme le zoom de l'image
 
   &.is-active {
     width: var(--cs-big);
@@ -71,15 +72,24 @@ $duration: 0.65s;
   transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+[data-cslider] .cslider_card.is-active:hover {
+  border-radius: hover-radius(1.5rem);
+}
+
 [data-cslider] .cslider_card.is-active:hover .cslider_image {
   transform: scale(hover-zoom(560)); // carte active du carrousel
 }
 
 // Survol des cartes fermées (souris seulement) : zoom de l'image dans le
-// même ratio que la carte active, cartouche logo qui grossit un peu.
+// même ratio que la carte active, coins moins arrondis, cartouche logo qui
+// grossit un peu.
 @media (hover: hover) and (pointer: fine) {
   [data-cslider] .cslider_card:not(.is-active) {
     cursor: pointer;
+  }
+
+  [data-cslider] .cslider_card:not(.is-active):hover {
+    border-radius: hover-radius(1.5rem);
   }
 
   [data-cslider] .cslider_card:not(.is-active):hover .cslider_image {

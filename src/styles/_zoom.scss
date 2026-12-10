@@ -2,11 +2,19 @@
 // Un même scale() agrandit beaucoup plus une grande carte qu'une petite
 // (1.04 = +14 px sur 350 px, mais +51 px sur 1280 px). On vise donc le même
 // agrandissement en pixels partout : scale = 1 + $grow / largeur de la carte.
+//
+// En même temps que le zoom, l'arrondi des coins se resserre un peu
+// (hover-radius) : 1.5rem → 1rem, 1rem → 0.67rem.
 
 @use "sass:math";
 
 $grow: 14; // px gagnés en largeur au survol, identique pour toutes les cartes
+$radius-ratio: math.div(2, 3); // arrondi au survol = arrondi au repos × ratio
 
 @function hover-zoom($card-width) {
   @return 1 + math.div($grow, $card-width);
+}
+
+@function hover-radius($radius) {
+  @return $radius * $radius-ratio;
 }

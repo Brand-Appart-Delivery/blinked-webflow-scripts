@@ -21,7 +21,7 @@ Légende des statuts : **Publiée** = `draft:false` et publiable · **Brouillon*
 | Services | `/services` | `697b459098e7daa6c0ee89bc` | Publiée (modifiée le 17/11/2026) | Vue d'ensemble des services (SEA, SMA, Display) |
 | Qui sommes-nous | `/qui-sommes-nous` | `6989c7d23794657899686d94` | Publiée | Page agence : équipe, processus, groupe Jaws |
 | Réalisations | `/realisations` | `697b7e86362eefc32b389ab9` | Publiée | Liste des cas clients. Depuis le 2026-12-10 : barre recherche + liste des secteurs (classes du Blog, `form[data-cases-filters]`, `components/cases-filter.js`) à la place des onglets ; étiquette « Nos résultats » |
-| Blog | `/blog` | `6979ce915767387cd0f9aa27` | Publiée | Liste des articles (recherche Finsweet List) |
+| Blog | `/blog` | `6979ce915767387cd0f9aa27` | Publiée | Liste des articles (recherche Finsweet List). Hero aligné le 2026-12-10 sur `/realisations` (classes `cases_header`, `cases_eyebrow`, `cases_title`, `cases_intro` ; marges de `padding-section-hero_blog` / `padding-section-blog` calées sur `cases_section`) |
 | Lexique | `/lexique` | `6979ce915767387cd0f9aa31` | Publiée | Glossaire filtrable par lettre |
 | Contact | `/contact` | `6979ce915767387cd0f9aa35` | Publiée | Formulaire de contact |
 | 404 | `/404` | `6979ce915767387cd0f9aa29` | Publiée (page utilitaire) | Page « non trouvée » |
@@ -67,6 +67,19 @@ construites avec les composants « Sous-service - … », voir `sous-services.md
 Méga-menu « Nos services » (composant Nav) : `.mega_services > .mega_cols > .mega_col × 3`,
 chaque colonne = `.mega_col-title` (pastille `.services_card_icon.is-menu` avec SVG intégré `.mega_icon` + titre en capitales SEA / Social / Programmatique, lien vers la page parente) + `.mega_sublinks > .mega_sublink` (sous-services),
 tous liés en mode « page ». La carte cas client K-Way et le lien « Tous nos cas d'étude » ont été retirés (1/12/2026).
+
+**Carte mise en avant** (10/12/2026, Home seulement pour l'instant) : `.mega_feature-wrap`, à côté de
+`.mega_services` dans `.mega_inner` (nom Navigator « Carte mise en avant (liste CMS sélectionnée) »).
+Liste CMS 🌐 Sous-services en mode **items sélectionnés** (Approche omnicanale) → lien
+`a.mega_feature[data-mega-feature]` (cadre) vers la page de l'item > `.mega_feature-inner` (fond + contenu,
+zoome au survol) : composant **Tagline** variante Dark Orange (« Nouvelle approche »), titre = Nom,
+texte = Description brève, « Découvrir l'approche » suivi de la flèche fine du site (ajoutée en CSS, animée
+au survol de la carte). Largeur 16,5rem (14,5 à 16,5rem selon l'écran).
+Changer l'item : réglages de la Collection List → Items sélectionnés. Pas de composant : Webflow refuse
+de transformer en composant un élément qui contient une liste CMS liée. Pour les autres pages, copier-coller
+le bloc dans leur méga-menu, au même endroit (la sélection est propre à chaque copie).
+Styles de base dans les classes Webflow `mega_feature*`, finitions (ondes, survol, cascade d'ouverture,
+place à côté des colonnes, mobile) dans `src/styles/_mega-feature.scss`.
 
 ### 1.2 Templates CMS
 
