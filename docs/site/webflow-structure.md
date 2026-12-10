@@ -76,7 +76,9 @@ fond est porté par `::before` et zoome seul au survol) : composant **Tagline** 
 texte = Description brève, « Découvrir l'approche » + bouton flèche du site `.button.button_7.is-only-arrow`
 (`.arr-2` + `.arr-1`, animé au survol de la carte). Largeur 21rem (17 à 21rem selon l'écran).
 Piège API (MCP) : le lien « page de l'item » doit être posé avec `static_link { mode: "collectionPage" }` ;
-en `static_json` il est accepté et relu à l'identique, mais publié en `href="#"`.
+en `static_json` il est accepté et relu à l'identique, mais publié en `href="#"`. Sur les copies faites par
+l'API (10/12/2026), même `static_link` donnait `#` : le lien se règle dans le Designer (Link settings →
+page de collection → Current).
 Changer l'item : réglages de la Collection List → Items sélectionnés. Pas de composant : Webflow refuse
 de transformer en composant un élément qui contient une liste CMS liée. Le bloc est donc dupliqué sur chaque
 page (Home, Services, Réalisations, Qui sommes-nous, Contact, Blog, pages légales, templates Services /
