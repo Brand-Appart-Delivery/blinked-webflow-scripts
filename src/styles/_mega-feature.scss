@@ -71,7 +71,7 @@ $card-width: 336; // largeur de la carte (px) pour hover-zoom
       radial-gradient(90% 70% at 0% 100%, rgba(128, 148, 216, 0.28) 0%, rgba(128, 148, 216, 0) 60%),
       linear-gradient(160deg, #1c2854 0%, $navy 70%);
     transition:
-      transform 0.8s $arrow-ease,
+      transform 0.9s $arrow-ease,
       --mega-feature-halo 0.5s ease;
     pointer-events: none;
   }
@@ -94,7 +94,7 @@ $card-width: 336; // largeur de la carte (px) pour hover-zoom
     );
     -webkit-mask: radial-gradient(circle at center, #000 30%, transparent 70%);
     mask: radial-gradient(circle at center, #000 30%, transparent 70%);
-    transition: transform 0.8s $arrow-ease;
+    transition: transform 0.9s $arrow-ease;
     pointer-events: none;
   }
 }
@@ -106,9 +106,18 @@ $card-width: 336; // largeur de la carte (px) pour hover-zoom
 }
 
 // Bouton flèche : la carte entière est le lien, le bouton (décoratif) réagit
-// au survol de la carte, comme sur les cartes Réalisations / Blog
-.mega_feature .button_7.is-only-arrow {
+// au survol de la carte, comme sur les cartes Réalisations / Blog.
+// Un peu plus petit que le bouton du site (5 × 3,5rem). Sélecteurs en
+// .button.button_7 : le CSS du bouton (_webflow-inline) est importé en dernier.
+.mega_feature .button.button_7.is-only-arrow {
   flex-shrink: 0;
+  width: 4.25rem;
+  height: 3rem;
+
+  svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
 }
 
 .mega_feature:hover,
@@ -167,21 +176,57 @@ $card-width: 336; // largeur de la carte (px) pour hover-zoom
     transform: none;
   }
 
-  // Entrée dans la cascade du méga-menu, après les 3 colonnes
-  .mega_feature-wrap {
-    opacity: 0;
-    transform: translateY(0.5rem);
-    transition:
-      opacity 0.2s ease,
-      transform 0.2s ease;
+  // Ouverture du méga-menu : la carte est là avec le panneau (pas d'arrivée
+  // en retard). Son fond se pose en dézoomant, puis le contenu arrive en
+  // cascade avec les colonnes : Tagline, titre, filet qui se trace, texte,
+  // bouton. Fermeture : tout repart d'un coup avec le panneau.
+  $reveal: (
+    ".mega_feature-top": 0.12s,
+    ".mega_feature-title": 0.17s,
+    ".mega_feature-text": 0.24s,
+    ".mega_feature-cta": 0.3s,
+  );
+
+  .navbar9_dropdown:not(.w--open) {
+    .mega_feature-inner::before,
+    .mega_feature-inner::after {
+      transform: scale(1.12);
+    }
+
+    @each $el, $delay in $reveal {
+      #{$el} {
+        opacity: 0;
+        transform: translateY(0.625rem);
+      }
+    }
+
+    .mega_feature-line {
+      transform: scaleX(0);
+    }
   }
 
-  .w--open .mega_feature-wrap {
-    opacity: 1;
-    transform: none;
-    transition:
-      opacity 0.5s ease 0.28s,
-      transform 0.7s $ease-out 0.28s;
+  @each $el, $delay in $reveal {
+    .navbar9_dropdown #{$el} {
+      transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    .navbar9_dropdown.w--open #{$el} {
+      transition:
+        opacity 0.5s ease $delay,
+        transform 0.8s $ease-out $delay;
+    }
+  }
+
+  .navbar9_dropdown.w--open .mega_feature-line {
+    transition: transform 0.9s $ease-out 0.22s;
+  }
+
+  // Au survol, le filet répond tout de suite (pas de délai d'ouverture)
+  .navbar9_dropdown.w--open .mega_feature:hover .mega_feature-line,
+  .navbar9_dropdown.w--open .mega_feature:focus-visible .mega_feature-line {
+    transition-delay: 0s;
   }
 }
 
@@ -198,20 +243,39 @@ $card-width: 336; // largeur de la carte (px) pour hover-zoom
     }
   }
 
-  .mega_feature .button_7.is-only-arrow {
-    width: 4.25rem;
-    height: 3rem;
+  .mega_feature .button.button_7.is-only-arrow {
+    width: 4rem;
+    height: 2.75rem;
   }
 }
 
 // --- Mouvement réduit : pas d'animation ------------------------------------
 @media (prefers-reduced-motion: reduce) {
   .mega_feature,
-  .mega_feature-wrap,
   .mega_feature-inner::before,
   .mega_feature-inner::after,
-  .mega_feature-line {
+  .mega_feature-line,
+  .mega_feature-top,
+  .mega_feature-title,
+  .mega_feature-text,
+  .mega_feature-cta {
     transition: none !important;
+  }
+
+  .navbar9_dropdown:not(.w--open) {
+    .mega_feature-inner::before,
+    .mega_feature-inner::after,
+    .mega_feature-top,
+    .mega_feature-title,
+    .mega_feature-text,
+    .mega_feature-cta {
+      opacity: 1;
+      transform: none;
+    }
+
+    .mega_feature-line {
+      transform: scaleX(0.55);
+    }
   }
 
   .mega_feature:hover .mega_feature-inner::before,

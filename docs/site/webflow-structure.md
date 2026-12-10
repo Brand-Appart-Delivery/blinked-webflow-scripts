@@ -68,18 +68,20 @@ Méga-menu « Nos services » (composant Nav) : `.mega_services > .mega_cols > .
 chaque colonne = `.mega_col-title` (pastille `.services_card_icon.is-menu` avec SVG intégré `.mega_icon`, masquée sur ordinateur depuis le 10/12/2026 et visible sous 992px, + titre en capitales SEA / Social / Programmatique, lien vers la page parente) + `.mega_sublinks > .mega_sublink` (sous-services),
 tous liés en mode « page ». Sur ordinateur : `.mega_services` 50rem, sous-services alignés sur le titre (padding 0). La carte cas client K-Way et le lien « Tous nos cas d'étude » ont été retirés (1/12/2026).
 
-**Carte mise en avant** (10/12/2026, Home seulement pour l'instant) : `.mega_feature-wrap`, à côté de
+**Carte mise en avant** (10/12/2026, sur toutes les pages qui ont le méga-menu ; pas la 404) : `.mega_feature-wrap`, à côté de
 `.mega_services` dans `.mega_inner` (nom Navigator « Carte mise en avant (liste CMS sélectionnée) »).
 Liste CMS 🌐 Sous-services en mode **items sélectionnés** (Approche omnicanale) → lien
-`a.mega_feature[data-mega-feature]` (cadre) vers la page de l'item > `.mega_feature-inner` (fond + contenu,
-zoome au survol) : composant **Tagline** variante Dark Orange (« Nouvelle approche »), titre = Nom,
+`a.mega_feature[data-mega-feature]` (cadre) vers la page de l'item > `.mega_feature-inner` (contenu ; son
+fond est porté par `::before` et zoome seul au survol) : composant **Tagline** variante Dark Orange (« Nouvelle approche »), titre = Nom,
 texte = Description brève, « Découvrir l'approche » + bouton flèche du site `.button.button_7.is-only-arrow`
 (`.arr-2` + `.arr-1`, animé au survol de la carte). Largeur 21rem (17 à 21rem selon l'écran).
 Piège API (MCP) : le lien « page de l'item » doit être posé avec `static_link { mode: "collectionPage" }` ;
 en `static_json` il est accepté et relu à l'identique, mais publié en `href="#"`.
 Changer l'item : réglages de la Collection List → Items sélectionnés. Pas de composant : Webflow refuse
-de transformer en composant un élément qui contient une liste CMS liée. Pour les autres pages, copier-coller
-le bloc dans leur méga-menu, au même endroit (la sélection est propre à chaque copie).
+de transformer en composant un élément qui contient une liste CMS liée. Le bloc est donc dupliqué sur chaque
+page (Home, Services, Réalisations, Qui sommes-nous, Contact, Blog, pages légales, templates Services /
+Sous-services / Réalisations / Blog Posts) : changer l'item ou le texte de la Tagline = le refaire sur chaque
+page (la sélection est propre à chaque copie). Nouvelle page : copier-coller le bloc depuis la Home.
 Styles de base dans les classes Webflow `mega_feature*`, finitions (ondes, survol, cascade d'ouverture,
 place à côté des colonnes, mobile) dans `src/styles/_mega-feature.scss`.
 
