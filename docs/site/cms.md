@@ -207,6 +207,14 @@ Items : Saas, Startup, « SMA Opitmisation » (faute de frappe, et c'est un levi
 
 ### 3.8 🌐 Services — `services` (`697b2af92401518c369002df`)
 
+2026-12-10 : champ **`faq`** (MultiRef → FAQs, groupe « 7. FAQ » ; le groupe CTA devient
+« 8. CTA final ») rempli pour SEA (6), SMA (6) et Programmatique (5) avec des fiches FAQs
+existantes (celles des sous-services). Le template Services affiche cette multi-réf (section FAQ
+détachée du composant). Avant, les 4 pages Services montraient les 7 plus anciennes fiches FAQs,
+dont 3 sur l'Outbound marketing venues d'un autre site (fiches `69942cf9…`, `69942d08…`,
+`69942d19…`, toujours en base mais affichées nulle part). Sauvegarde :
+`backups/cms-backup-2026-12-10-faq-services.json`.
+
 | Nom affiché | Slug | Type | R |
 |---|---|---|---|
 | Nom du service | `name` | PlainText | R |

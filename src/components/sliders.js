@@ -1,10 +1,14 @@
 // src/components/sliders.js — carrousels Swiper du site.
-// Repris de Slater « Swiper ». Swiper est chargé par Webflow (head).
+// Repris de Slater « Swiper ». Swiper est chargé à la demande (utils/swiper.js),
+// seulement si la page a un slider.
 //
 // Classes du site existant :
 //   .swiper.is-equipe        équipe : 1 / 2 / 4 slides, effet zigzag vertical
 //   .swiper.is-cs            études de cas : slider sous 992px, désactivé au-dessus
 //   .swiper_arrow.is-prev / .is-next (+ .is-cs pour les études de cas)
+
+import { loadSwiper } from "../utils/swiper.js";
+import { requestScrollRefresh } from "../utils/scroll-refresh.js";
 
 const ZIGZAG_OFFSET = 50; // px : décalage vers le bas des slides éloignées
 
@@ -72,7 +76,13 @@ function initCaseStudies(root) {
 }
 
 export function initSliders(root = document) {
-  if (typeof window.Swiper === "undefined") return;
-  initEquipe(root);
-  initCaseStudies(root);
+  const SLIDERS = ".swiper.is-equipe:not([data-slider-ready]), .swiper.is-cs:not([data-slider-ready])";
+  if (!root.querySelector(SLIDERS)) return;
+  loadSwiper()
+    .then(() => {
+      initEquipe(root);
+      initCaseStudies(root);
+      requestScrollRefresh(); // le slider change la hauteur de sa section
+    })
+    .catch((e) => console.warn("[Blinked]", e.message));
 }

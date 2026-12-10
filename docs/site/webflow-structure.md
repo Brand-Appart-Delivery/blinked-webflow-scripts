@@ -197,7 +197,7 @@ Structure différente des autres pages : pas de Global Styles, pas de page-wrapp
 | CTA Circular | Buttons | 1 (+ celle du Footer) | Variant, Link, Image | — |
 | Tagline | Widget | 24 | Variant, Text (« 4.9 sur Google » par défaut) | — |
 | Logos | Component | 2 | aucune | — (logos en dur, utilisé sur Home et Services) |
-| FAQ | Section | 2 | Title, Text, Tagline/(Variant, Text) | **Tagline** |
+| FAQ | Section | 1 | Title, Text, Tagline/(Variant, Text) ; liste FAQs en mode « curated » (6 fiches) depuis le 10/12/2026. Seule instance : `/services` ; sur le template Services la section est détachée et lit la multi-réf `faq` de la fiche | **Tagline** |
 | Section - Confiance | Section | 4 | Variant, Image…Image 9 (logos), Title, Tagline/…, Button Arrow/… | **Tagline**, **Button Arrow** |
 | Section - Groupe | — | 2 | Title, Text, Image, Groupe block 1…5 (Image, Text, Link) | **Groupe block** ×5 |
 | Groupe block | — | 10 | Link, Image, Text | — |

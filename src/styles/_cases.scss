@@ -3,6 +3,7 @@
 // séparateurs du filtre, animations au survol).
 
 @use "zoom" as *;
+@use "tokens" as *;
 
 // --- Filtre ---------------------------------------------------------------
 
@@ -97,7 +98,7 @@
 }
 
 .cases_card-link:focus-visible {
-  outline: 0.125rem solid #f14624;
+  outline: 0.125rem solid $orange;
   outline-offset: 0.25rem;
 }
 

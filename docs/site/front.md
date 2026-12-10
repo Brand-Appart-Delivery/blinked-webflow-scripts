@@ -225,6 +225,7 @@ Bilan par page :
 - **InertiaPlugin + SplitText** (105 pages) : seulement enregistrés.
 - **Finsweet v1 socialshare** (86 articles) : aucun attribut.
 - **Swiper** JS + CSS bloquants sur 105 pages pour 2 pages utiles : le charger en `defer`, ou seulement sur la home et qui-sommes-nous.
+  → Fait le 2026-12-10 : `src/utils/swiper.js` le charge à la demande (qui-sommes-nous, sliders mobiles des sous-services). Les 2 lignes du head sont à retirer dans Webflow après le deploy.
 - **Flowappz social-share** sur 19 pages sans boutons de partage.
 - **Finsweet v2 en double** sur `/blog`, `/lexique`, `/lexiques/test` (code de page plus code de site ; le navigateur ne l'exécute qu'une fois, mais c'est du bruit).
 - `fs-list` initialisé sur les 86 articles sans filtre ; `fs-scrolldisable-element` orphelin (module non chargé) ; `data-parallax` orphelin ; IX `timeline5_circle` orpheline ; ≈245 classes CSS mortes.

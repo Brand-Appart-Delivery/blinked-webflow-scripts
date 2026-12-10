@@ -12,10 +12,12 @@
 // Carte en cours centrée (dès la première), voisines visibles de chaque côté.
 // Toutes les cartes ont la même largeur et la même hauteur (_services.scss).
 // Les cartes masquées (display:none) ne deviennent pas des slides.
-// Swiper est chargé par Webflow (head).
+// Swiper est chargé à la demande (utils/swiper.js), seulement sous 992px.
 
 import { prefersReducedMotion } from "../utils/motion.js";
 import { t } from "../utils/i18n.js";
+import { loadSwiper } from "../utils/swiper.js";
+import { requestScrollRefresh } from "../utils/scroll-refresh.js";
 
 const GRIDS = "[data-svc-expertises] .svc_exp_grid, [data-svc-benefits] .svc_benefits";
 const MOBILE = "(max-width: 991px)";
@@ -86,13 +88,22 @@ function setup(grid, media) {
     cards.forEach((card) => card.classList.remove("swiper-slide"));
   };
 
-  const update = () => (media.matches ? enable() : disable());
+  // Swiper n'est chargé que sous 992px (au-dessus, la grille Webflow suffit)
+  const update = () => {
+    if (!media.matches) return disable();
+    loadSwiper()
+      .then(() => {
+        if (!media.matches || swiper) return;
+        enable();
+        requestScrollRefresh(); // la grille devient un slider : hauteur modifiée
+      })
+      .catch((e) => console.warn("[Blinked]", e.message));
+  };
   update();
   media.addEventListener("change", update);
 }
 
 export function initSvcSlider(root = document) {
-  if (typeof window.Swiper === "undefined") return;
   const media = window.matchMedia(MOBILE);
   root.querySelectorAll(GRIDS).forEach((grid) => {
     if (!grid.hasAttribute("data-svc-slider-ready")) setup(grid, media);

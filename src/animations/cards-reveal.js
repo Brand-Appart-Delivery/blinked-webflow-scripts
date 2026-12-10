@@ -23,6 +23,7 @@ const SELECTORS = [
   ".processus_layout_card",
   "[data-cases-card]", // cartes de la page Réalisations (pas celle du méga-menu)
   "[data-svc-problem] .svc_problem", // cartes à icône des sections « Problème » (sous-services)
+  "[data-ss-steps] .ss_step", // cartes numérotées des sections « Étapes » (sous-services)
 ];
 
 export function initCardsReveal(root = document) {

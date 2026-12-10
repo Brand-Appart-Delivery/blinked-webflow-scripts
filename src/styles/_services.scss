@@ -13,8 +13,8 @@
 //   [data-svc-video]       vidéo, masquée si le champ vidéo est vide
 //   [data-svc-benefits]    3 cartes .svc_benefit
 
-$orange: #f14624;
-$navy: #0e1225;
+@use "tokens" as *;
+
 $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
 // --- Hero ---------------------------------------------------------------------
@@ -117,7 +117,7 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .main-wrapper .svc_point_num {
-  color: #f14624;
+  color: $orange;
   font-size: 3rem;
   font-weight: 400;
   line-height: 1.1;

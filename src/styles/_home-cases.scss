@@ -11,6 +11,7 @@
 //   - survol, description limitée à 2 lignes, version mobile.
 
 @use "zoom" as *;
+@use "tokens" as *;
 
 $dark: rgba(13, 18, 38, 1);
 $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -73,7 +74,7 @@ $arrow-ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .home-case:focus-visible {
-  outline: 0.125rem solid #f14624;
+  outline: 0.125rem solid $orange;
   outline-offset: 0.25rem;
 }
 

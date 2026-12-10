@@ -154,7 +154,8 @@
     html.w-mod-js .groupe_grid_block,
     html.w-mod-js .processus_layout_card,
     html.w-mod-js [data-cases-card],
-    html.w-mod-js [data-svc-problem] .svc_problem {
+    html.w-mod-js [data-svc-problem] .svc_problem,
+    html.w-mod-js [data-ss-steps] .ss_step {
       opacity: 0;
       transform: translateY(30px);
     }
@@ -216,7 +217,14 @@
 
     const PROJECT = 'blinked';
     const REPO = 'Brand-Appart-Delivery/blinked-webflow-scripts';
-    const DEV_ORIGINS = ['http://localhost:3000', 'https://dev.michelaxel.fr'];
+    // Serveur de dev : on passe par le tunnel (adresse publique). Tester
+    // localhost depuis le staging déclenche la demande « accès au réseau
+    // local » de Chrome, et la page attend la réponse : localhost seulement
+    // si la page est elle-même en local, ou sur demande
+    // (console : localStorage.setItem('blinked-dev-local', '1')).
+    const DEV_TUNNEL = 'https://dev.michelaxel.fr';
+    const DEV_LOCAL = 'http://localhost:3000';
+    const DEV_TIMEOUT = 1200; // ms par serveur testé
     const VERSION_URL = 'https://raw.githubusercontent.com/' + REPO + '/main/version.json';
     const CDN = 'https://cdn.jsdelivr.net/gh/' + REPO + '@';
 
@@ -233,15 +241,29 @@
         .finally(function () { clearTimeout(timer); });
     }
 
+    function devOrigins() {
+      const isLocalPage = host === 'localhost' || host === '127.0.0.1';
+      let localAsked = false;
+      try { localAsked = localStorage.getItem('blinked-dev-local') === '1'; } catch (e) {}
+      if (isLocalPage) return [DEV_LOCAL, DEV_TUNNEL];
+      return localAsked ? [DEV_TUNNEL, DEV_LOCAL] : [DEV_TUNNEL];
+    }
+
     async function findDevOrigin() {
       if (FORCE_PROD || !isStaging) return null;
-      for (const origin of DEV_ORIGINS) {
+      for (const origin of devOrigins()) {
+        // Délai max : un serveur qui ne répond pas ne bloque pas la page
+        const ctrl = new AbortController();
+        const timer = setTimeout(function () { ctrl.abort(); }, DEV_TIMEOUT);
         try {
-          const r = await fetch(origin + '/package.json', { cache: 'no-store' });
+          const r = await fetch(origin + '/package.json', { cache: 'no-store', signal: ctrl.signal });
           const pkg = r.ok ? await r.json() : null;
           if (pkg && pkg.name === PROJECT) return origin;
           console.warn('[Blinked] Serveur de dev ignoré (' + origin + ') : projet ' + (pkg && pkg.name));
-        } catch (e) {}
+        } catch (e) {
+        } finally {
+          clearTimeout(timer);
+        }
       }
       return null;
     }
@@ -273,8 +295,9 @@
   })();
 </script>
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
-<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+<!-- Swiper : plus chargé ici, main.js le charge seulement sur les pages qui
+     ont un slider (src/utils/swiper.js). Retirer ces lignes de Webflow
+     APRÈS le deploy de main.js qui contient ce chargement. -->
 
 <script async type="module" src="https://cdn.jsdelivr.net/npm/@finsweet/attributes@2/attributes.js" fs-list></script>
 

@@ -1,0 +1,250 @@
+// src/styles/_webflow-inline.scss — CSS repris tel quel du code inline Webflow.
+// Il était collé dans des embeds (répété sur chaque page) ; ici il est chargé
+// une fois avec main.css. Importé en dernier dans main.scss : même ordre que
+// l'embed (après les styles Webflow et main.css).
+// Tant que l'embed existe encore dans Webflow, les règles sont en double : sans effet.
+
+// --- Boutons flèche .button_7 (embed du composant bouton, toutes les pages) ---
+.button_7 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  /* On définit un padding de base équilibré */
+  padding: 16px 24px; 
+  transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  overflow: hidden;
+  cursor: pointer;
+  border: none; /* Optionnel selon ton bouton */
+  background: #212121; /* Optionnel */
+  color: #fff;
+}
+
+.button_7 .button-text {
+  position: relative;
+  z-index: 1;
+  transform: translateX(0);
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* --- LE FIX EST ICI --- */
+
+.button_7:hover {
+  /* On augmente le padding à droite pour compenser le mouvement du texte */
+  padding-right: 40px; 
+  /* Optionnel : on peut aussi réduire un peu le padding-left si on veut que le bouton garde la même taille, 
+     mais augmenter le padding global est souvent plus fluide visuellement. */
+}
+
+.button_7:hover .button-text {
+  /* Le texte bouge de 12px, donc le padding-right de 40px (soit +16px) 
+     laisse respirer l'ensemble. */
+  transform: translateX(0px); 
+}
+
+/* ---------------------- */
+
+.button_7 svg {
+  position: absolute;
+  z-index: 9;
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  fill: currentColor;
+}
+
+/* Gestion des flèches */
+.button_7 .arr-1 { right: 1.5rem; opacity: 1; } /* Position repos si besoin */
+.button_7 .arr-2 { left: -25%; opacity: 0; }
+
+.button_7:hover .arr-1 {
+  right: -25%;
+  opacity: 0;
+}
+
+.button_7:hover .arr-2 {
+  left: 1rem;
+  opacity: 1;
+}
+
+// --- Avis clients (code de la page Home) : classes présentes seulement sur la home ---
+/* --- 1. BASE COMMUNE (Toutes résolutions) --- */
+.avis_wrapper_cards .w-dyn-item {
+  width: 100%;
+}
+
+.temoignages_block {
+  padding: 2.5rem;
+  border-radius: 1.25rem;
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* --- 2. LOGIQUE DES COULEURS (Actives partout) --- */
+
+/* STYLE CARTE BLANCHE (Par défaut) */
+.avis_wrapper_collection_grid .w-dyn-item .temoignages_block {
+  background-color: #ffffff;
+  color: #0f1415;
+}
+.avis_wrapper_collection_grid .w-dyn-item .icon_embed_stars { color: #F14624; }
+.avis_wrapper_collection_grid .w-dyn-item .temoignages_icon { color: #FCDAD3; }
+
+/* STYLE CARTE ORANGE (Sélecteurs ciblés) */
+/* On regroupe tous les items qui doivent être orange pour éviter la répétition */
+.avis_wrapper_collection_grid.is-1 .w-dyn-item:nth-child(2) .temoignages_block,
+.avis_wrapper_collection_grid.is-2 .w-dyn-item:nth-child(1) .temoignages_block,
+.avis_wrapper_collection_grid.is-3 .w-dyn-item:nth-child(2) .temoignages_block,
+.is-orange-item .temoignages_block {
+  background-color: #F14624 !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+.avis_wrapper_collection_grid.is-1 .w-dyn-item:nth-child(2) .icon_embed_stars,
+.avis_wrapper_collection_grid.is-2 .w-dyn-item:nth-child(1) .icon_embed_stars,
+.avis_wrapper_collection_grid.is-3 .w-dyn-item:nth-child(2) .icon_embed_stars,
+.is-orange-item .icon_embed_stars { color: #ffffff !important; }
+
+.avis_wrapper_collection_grid.is-1 .w-dyn-item:nth-child(2) .temoignages_icon,
+.avis_wrapper_collection_grid.is-2 .w-dyn-item:nth-child(1) .temoignages_icon,
+.avis_wrapper_collection_grid.is-3 .w-dyn-item:nth-child(2) .temoignages_icon,
+.is-orange-item .temoignages_icon { color: #F46B50 !important; }
+
+
+/* --- 3. DESKTOP ONLY (Positionnement et Tailles fixes) --- */
+@media screen and (min-width: 992px) {
+  .avis_wrapper_cards .w-dyn-item {
+    max-width: 25.6875rem; /* 411px */
+  }
+
+  /* COLONNE 1 */
+  .avis_wrapper_collection_grid.is-1 .w-dyn-item:nth-child(2) { margin-top: 6.353rem; }
+
+  /* COLONNE 2 */
+  .avis_wrapper_collection_grid.is-2 .w-dyn-item:nth-child(1) { margin-left: 6.812rem; }
+  .avis_wrapper_collection_grid.is-2 .w-dyn-item:nth-child(2) { 
+    margin-top: 10.75rem; 
+    max-width: 39.25rem; /* 628px */
+  }
+
+  /* COLONNE 3 */
+  .avis_wrapper_collection_grid.is-3 .w-dyn-item:nth-child(1) { margin-top: 1rem; }
+  .avis_wrapper_collection_grid.is-3 .w-dyn-item:nth-child(2) { margin-top: 12.875rem; }
+}
+
+/* --- 4. RESPONSIVE MOBILE --- */
+@media screen and (max-width: 991px) {
+  .avis_wrapper_cards { 
+    grid-template-columns: 1fr; 
+    gap: 1.5rem; /* Ajoute un espace entre les cartes sur mobile */
+  }
+}
+
+// --- Bouton flèche seule .is-only-arrow (code de la page Home) ---
+// Reprise telle quelle, sans « background: #F14624); » (invalide, déjà ignorée
+// par le navigateur).
+/* Sélecteur spécifique pour la version icône seule */
+.button.button_7.is-only-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  /* On définit une taille fixe pour un rendu carré parfait */
+  width: 5rem; 
+  height: 3.5rem;
+  padding: 0; /* Pas de padding nécessaire ici car on centre l'icône */
+  transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  overflow: hidden;
+  cursor: pointer;
+  border: none;
+  color: #fff;
+  border-radius: 999px; /* Optionnel */
+}
+
+/* Style commun des SVGs */
+.button.button_7.is-only-arrow svg {
+  position: absolute;
+  width: 1.5rem; /* Ta taille de référence */
+  height: 1.5rem;
+  z-index: 9;
+  transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  fill: currentColor;
+  /* Centrage parfait par défaut */
+  top: 50%;
+  left: 50%;
+}
+
+/* --- LOGIQUE DE MOUVEMENT --- */
+
+/* Icône 1 : Au centre au repos, sort par la droite au hover */
+.button.button_7.is-only-arrow .arr-1 {
+  transform: translate(-50%, -50%);
+  opacity: 1;
+}
+
+.button.button_7.is-only-arrow:hover .arr-1 {
+  transform: translate(150%, -50%); /* Se déplace vers la droite */
+  opacity: 0;
+}
+
+/* Icône 2 : Cachée à gauche au repos, arrive au centre au hover */
+.button.button_7.is-only-arrow .arr-2 {
+  transform: translate(-250%, -50%); /* Cachée loin à gauche */
+  opacity: 0;
+}
+
+.button.button_7.is-only-arrow:hover .arr-2 {
+  transform: translate(-50%, -50%); /* Arrive au centre exact */
+  opacity: 1;
+}
+
+.button.button_7.is-only-arrow:active {
+  transform: scale(0.92);
+}
+
+// --- Page Blog : premier article sur 2 colonnes ---
+// Limité à .section_blog-list (page Blog) : les articles ont aussi des
+// .blog-list_item (« Nos derniers articles »), que l'embed ne touchait pas.
+.section_blog-list .blog-list_item:first-child {
+  grid-column: span 2;
+}
+
+/* Responsive : à partir de 568px et moins, il reprend une seule colonne */
+@media screen and (max-width: 568px) {
+  .section_blog-list .blog-list_item:first-child {
+    grid-column: span 1;
+  }
+}
+
+// --- Page Blog : select des filtres (flèche personnalisée) ---
+/* On enlève l’apparence native du select */
+.form_input.is-select-input {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-color: white;
+  padding-right: 2rem; /* Laisser de la place pour la flèche personnalisée */
+  border: 1px solid #ccc; /* Par exemple, pour voir le select */
+}
+
+/* Le pseudo-élément sera appliqué sur le wrapper et non sur le select directement */
+.select-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+/* Flèche personnalisée sur le wrapper */
+.select-wrapper::after {
+  content: '';
+  position: absolute;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0.6rem;
+  height: 0.35rem;
+ background-image: url("data:image/svg+xml;utf8,<svg width=%22100%%22 height=%22100%%22 viewBox=%220 0 10 6%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22><path d=%22M1 0.99991L5.00003 4.99988L9 0.999878%22 stroke=%22%23475669%22 stroke-width=%221.5%22 stroke-miterlimit=%2216%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>");
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}

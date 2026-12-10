@@ -5,6 +5,7 @@
 //   .breadcrumb-article_blog .link-blog   fil d'Ariane des articles
 
 @use "zoom" as *;
+@use "tokens" as *;
 
 $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -70,8 +71,16 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   &:hover,
   &:focus-visible {
-    color: #f14624;
+    color: $orange;
   }
+}
+
+// --- Cartes : point entre l'auteur et la date (comme .blog34_puce de l'accueil)
+// L'écart du conteneur est de 1rem : le point le ramène à 0,5rem de chaque côté.
+.blog-list_meta-wrapper > .blog-list_infos:not(.w-dyn-bind-empty) + .blog-list_infos:not(.w-dyn-bind-empty)::before {
+  content: "•";
+  margin: 0 0.5rem 0 -0.5rem;
+  color: $gris-60;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -91,24 +100,33 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 // Les tableaux arrivent du CMS avec des styles inline (fond noir, bordures
 // grises) : on les remplace ici, d'où les !important. Rien à changer côté CMS.
 // En-tête bleu nuit, lignes séparées par un filet, coins arrondis ; sur
-// mobile le tableau défile horizontalement au lieu de déborder.
+// mobile le tableau défile horizontalement, d'un bord à l'autre de l'écran.
 
-$navy: #0d1226;
 $line: rgba(13, 18, 38, 0.08);
+
+// Colonnes de l'article (texte, sommaire) : sans min-width 0, la largeur
+// minimale du tableau élargit toute la colonne et la page déborde en mobile
+.content_component > * {
+  min-width: 0;
+}
 
 .w-richtext .w-embed:has(> table) {
   overflow-x: auto;
   margin: 2rem 0;
-  border: 1px solid $line;
-  border-radius: 1rem;
   -webkit-overflow-scrolling: touch;
 }
 
+// Bordure et coins arrondis sur le tableau lui-même (et non sur la zone qui
+// défile) : en mobile la zone de défilement va jusqu'au bord de l'écran
 .w-richtext table {
   width: 100% !important;
   min-width: 32rem;
   margin: 0 !important;
-  border-collapse: collapse !important;
+  overflow: hidden;
+  border: 1px solid $line !important;
+  border-radius: 1rem;
+  border-collapse: separate !important;
+  border-spacing: 0;
   font-size: 0.9375rem !important;
   line-height: 1.5;
 
@@ -121,7 +139,7 @@ $line: rgba(13, 18, 38, 0.08);
   }
 
   th {
-    background: $navy !important;
+    background: $navy-texte !important;
     color: #fff !important;
     font-weight: 500 !important;
   }
@@ -133,7 +151,7 @@ $line: rgba(13, 18, 38, 0.08);
 
   // Première colonne : le libellé de la ligne
   td:first-child {
-    color: $navy;
+    color: $navy-texte;
     font-weight: 500;
   }
 
@@ -143,6 +161,18 @@ $line: rgba(13, 18, 38, 0.08);
 }
 
 @media (max-width: 767px) {
+  // Le tableau défile jusqu'au bord de l'écran (coupure nette par la page),
+  // tout en restant aligné sur le texte au repos
+  .w-richtext .w-embed:has(> table) {
+    margin-inline: calc(50% - 50vw);
+    padding-inline: calc(50vw - 50%);
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
   .w-richtext table {
     font-size: 0.875rem !important;
 
@@ -151,4 +181,21 @@ $line: rgba(13, 18, 38, 0.08);
       padding: 0.875rem 1rem !important;
     }
   }
+}
+
+// --- FAQ de l'article : masquée quand l'article n'a aucune question ---------
+.faq_content:has(.w-dyn-empty) {
+  display: none;
+}
+
+// --- Liste du blog : bouton « Afficher plus d'articles » -------------------
+// Finsweet List (attributs fs-list-load="more", fs-list-itemsperpage="11",
+// fs-list-loadcount="12" sur la liste) affiche 11 articles puis 12 de plus à
+// chaque clic sur [fs-list-element="pagination-next"] ; Finsweet masque le
+// bouton quand tout est affiché. 11 puis +12 : rangées pleines en 3 et en
+// 2 colonnes (la 1re carte occupe 2 colonnes).
+[data-blog-more] {
+  display: flex;
+  justify-content: center;
+  margin-top: 3rem;
 }

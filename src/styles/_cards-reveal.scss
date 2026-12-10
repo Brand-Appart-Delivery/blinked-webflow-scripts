@@ -15,7 +15,8 @@
     .groupe_grid_block,
     .processus_layout_card,
     [data-cases-card],
-    [data-svc-problem] .svc_problem {
+    [data-svc-problem] .svc_problem,
+    [data-ss-steps] .ss_step {
       opacity: 0;
       transform: translateY(30px);
       will-change: transform, opacity;

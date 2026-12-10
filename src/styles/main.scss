@@ -24,4 +24,5 @@
 @use "chiffres-cles";
 @use "groupe";
 @use "focus";
-@use "fluid"; // en dernier : tailles fluides sous 992px
+@use "fluid"; // tailles fluides sous 992px (après les autres partiels)
+@use "webflow-inline"; // en dernier : CSS repris des embeds Webflow, même ordre qu'avant

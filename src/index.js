@@ -30,6 +30,7 @@ import { initCheckbox } from "./components/checkbox.js";
 import { initFooterLegal } from "./components/footer-legal.js";
 import { initCustomSelect } from "./components/custom-select.js";
 import { initLegalToc } from "./components/legal-toc.js";
+import { initItemsCount } from "./components/items-count.js";
 import { initCardsReveal } from "./animations/cards-reveal.js";
 import { initImageReveal } from "./animations/image-reveal.js";
 import { initParallax, initStoryParallax } from "./animations/parallax.js";
@@ -63,6 +64,7 @@ onReady(() => {
   initCheckbox();
   initCustomSelect(); // filtre catégories du blog
   initLegalToc(); // sommaire des pages légales
+  initItemsCount(); // « 1 mot » / « 12 mots » (lexique)
 
   // Animations et sections (en dernier)
   initCardsReveal();

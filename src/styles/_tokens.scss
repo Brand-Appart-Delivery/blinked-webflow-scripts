@@ -1,0 +1,7 @@
+// src/styles/_tokens.scss — couleurs de la charte, partagées par tous les partiels.
+// Utilisation : @use "tokens" as *; en tête du partiel.
+
+$orange: #f14624; // orange Blinked (accents, focus, numéros)
+$navy: #0e1225; // bleu nuit (fonds sombres)
+$navy-texte: #0d1226; // bleu nuit des textes (couleur de texte Webflow)
+$gris-60: hsla(187.5, 10%, 47%, 0.6); // gris de la charte à 60 % (séparateurs, scrollbar)

@@ -49,6 +49,7 @@ Lexique · Contact · Legal ×3  Réalisations /case-studie/ (1 publié) Témoig
 | animations/cards-reveal | cartes services, chiffres, case studies… | home, services, réalisations, blog |
 | animations/image-reveal | `.image-mask .image-reveal` | home |
 | animations/footer-logo | `.footer_logo_img` | toutes |
+| components/items-count | `[fs-list-element="items-count"]` : accorde le mot qui suit (« 1 mot » / « 12 mots ») | lexique |
 | components/footer-legal | `.footer_newsletter-legal` : « politique de confidentialité » devient un lien (adresse reprise de `.footer_info_links`) | toutes |
 | sections/testimonials-sticky | `.section_avis` | home |
 

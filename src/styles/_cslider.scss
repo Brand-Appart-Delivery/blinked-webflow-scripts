@@ -5,6 +5,7 @@
 // et les transitions, que le Designer ne sait pas faire.
 
 @use "zoom" as *;
+@use "tokens" as *;
 
 $ease: cubic-bezier(0.65, 0, 0.35, 1);
 $duration: 0.65s;
@@ -333,7 +334,7 @@ $button-ease: cubic-bezier(0.23, 1, 0.32, 1);
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  color: #0e1225;
+  color: $navy;
   background-color: #ffffff;
   cursor: pointer;
   transition:
@@ -355,8 +356,8 @@ $button-ease: cubic-bezier(0.23, 1, 0.32, 1);
   }
 
   &:hover {
-    background-color: #0e1225;
-    border-color: #0e1225;
+    background-color: $navy;
+    border-color: $navy;
     color: #ffffff;
   }
 
@@ -395,7 +396,7 @@ $cslider-dark: ".cslider_section.w-variant-8a50fdb5-b317-3bd4-010f-c6f866f1d0d8"
   &:hover {
     background-color: #ffffff;
     border-color: #ffffff;
-    color: #0e1225;
+    color: $navy;
   }
 }
 

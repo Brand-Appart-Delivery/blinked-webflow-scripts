@@ -6,7 +6,8 @@
 // et défile (components/gallery.js), lecteur Plyr dans les médias
 // (components/video-player.js).
 
-$orange: #f14624;
+@use "tokens" as *;
+
 $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
 // --- Chiffres : unité plus petite (« +35 % ») ------------------------------
@@ -193,7 +194,7 @@ body:has(.cs_gallery_track) {
 
   &:hover:not(:disabled) {
     background-color: #ffffff;
-    color: #0e1225;
+    color: $navy;
   }
 
   // Survol : la flèche sort dans son sens et revient par le côté opposé

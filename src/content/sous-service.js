@@ -9,6 +9,9 @@
 // « Audit · Tracking · CRM ». On le découpe en pastilles (une par tag) ; vide,
 // le bloc est retiré.
 //
+// Titres d'étapes : la parenthèse finale (« (J15–J30) ») ne se coupe pas au
+// tiret sur mobile ; elle passe entière à la ligne si besoin.
+//
 // Composant « Sous-service - Intro » : un chiffre du bandeau peut contenir un
 // mot ou une unité (« 4 inventaires », « 5 k€/mois »). On sépare la partie
 // chiffrée (affichée en grand) du reste (affiché plus petit). Un chiffre seul
@@ -78,6 +81,18 @@ function splitNumber(el) {
   el.append(big, small);
 }
 
+// « Activation (J15–J30) » -> « Activation <span class="ss_nowrap">(J15–J30)</span> »
+function keepParenTogether(title) {
+  if (title.children.length) return;
+  const match = title.textContent.match(/^(.*?)(\([^()]+\))\s*$/);
+  if (!match) return;
+  title.textContent = match[1];
+  const span = document.createElement("span");
+  span.className = "ss_nowrap";
+  span.textContent = match[2];
+  title.appendChild(span);
+}
+
 // « Étape 01 », « Step 2 » -> « 01 », « 02 » ; null si ce n'est pas une étape
 const STEP_RE = /^(?:étape|etape|step)\s*0*(\d{1,2})$/i;
 function stepNumber(text) {
@@ -112,6 +127,11 @@ export function initSousService(root = document) {
   root.querySelectorAll("[data-ss-tags]:not([data-ss-tags-ready])").forEach((block) => {
     block.setAttribute("data-ss-tags-ready", "");
     splitTags(block);
+  });
+
+  root.querySelectorAll("[data-ss-steps] .ss_step h3:not([data-ss-title-ready])").forEach((title) => {
+    title.setAttribute("data-ss-title-ready", "");
+    keepParenTogether(title);
   });
 
   root.querySelectorAll("[data-ss-num]:not([data-ss-num-ready])").forEach((el) => {

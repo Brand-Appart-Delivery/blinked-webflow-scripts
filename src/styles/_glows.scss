@@ -12,7 +12,9 @@
 // carrousel de cas clients en variante « Sombre » est transparent : les halos
 // continuent dessous, sans coupure.
 
-$glow-color: #f14624;
+@use "tokens" as *;
+
+$glow-color: $orange;
 // Hauteur du motif (un halo à droite, un à gauche). Chaque halo doit tenir
 // entier dans sa moitié du motif, sinon il est coupé net au raccord.
 $glow-step: 140rem;
@@ -21,7 +23,7 @@ $glow-start: 50rem; // décalage : premier halo sous le hero
 [data-glows] {
   --glow-w: min(46rem, 70vw);
   --glow-h: min(32rem, 60vw); // < 1/4 du motif : pas de coupure
-  background-color: #0e1225;
+  background-color: $navy;
   background-image:
     radial-gradient(
       ellipse var(--glow-w) var(--glow-h) at 100% 25%,
