@@ -28,8 +28,27 @@ $arrow-ease: cubic-bezier(0.23, 1, 0.32, 1); // celle des boutons flèche
 $radius: 1.125rem; // arrondi posé dans Webflow sur .mega_feature
 $card-width: 336; // largeur de la carte (px) pour hover-zoom
 
+// Effets de survol : à la souris seulement. Sur tablette / mobile, :hover reste
+// « collé » après un tap (la carte resterait zoomée en revenant en arrière).
+// Le focus clavier déclenche les mêmes effets.
+@mixin card-hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @content;
+    }
+  }
+
+  &:focus-visible {
+    @content;
+  }
+}
 
 .mega_feature {
+  // Safari : sans ça, le fond qui zoome peut déborder des coins arrondis
+  // pendant l'animation (overflow hidden + border-radius + transform)
+  isolation: isolate;
+  // iOS / Android : pas de flash gris rectangulaire au tap
+  -webkit-tap-highlight-color: transparent;
   transition:
     border-radius 0.8s $arrow-ease,
     border-color 0.4s ease;
@@ -61,10 +80,11 @@ $card-width: 336; // largeur de la carte (px) pour hover-zoom
     inset: 0;
     z-index: -1;
     background:
-      // halo orange qui s'intensifie au survol
+      // halo orange qui s'intensifie au survol. Valeur de secours 0 : sans
+      // @property (anciens navigateurs), var() vide rendrait tout le fond invalide
       radial-gradient(
         70% 60% at 100% 0%,
-        rgba($orange, calc(0.45 * var(--mega-feature-halo))),
+        rgba($orange, calc(0.45 * var(--mega-feature-halo, 0))),
         rgba($orange, 0) 70%
       ),
       radial-gradient(110% 80% at 100% 0%, rgba($orange, 0.55) 0%, rgba($orange, 0.12) 38%, rgba($orange, 0) 62%),
@@ -120,28 +140,29 @@ $card-width: 336; // largeur de la carte (px) pour hover-zoom
   }
 }
 
-.mega_feature:hover,
-.mega_feature:focus-visible {
-  border-radius: hover-radius($radius);
-  border-color: rgba($orange, 0.3);
+.mega_feature {
+  @include card-hover {
+    border-radius: hover-radius($radius);
+    border-color: rgba($orange, 0.3);
 
-  .mega_feature-inner::before {
-    transform: scale(hover-zoom($card-width));
-    --mega-feature-halo: 1;
-  }
+    .mega_feature-inner::before {
+      transform: scale(hover-zoom($card-width));
+      --mega-feature-halo: 1;
+    }
 
-  .mega_feature-inner::after {
-    transform: scale(hover-zoom($card-width));
-  }
+    .mega_feature-inner::after {
+      transform: scale(hover-zoom($card-width));
+    }
 
-  .button_7.is-only-arrow .arr-1 {
-    transform: translate(150%, -50%);
-    opacity: 0;
-  }
+    .button_7.is-only-arrow .arr-1 {
+      transform: translate(150%, -50%);
+      opacity: 0;
+    }
 
-  .button_7.is-only-arrow .arr-2 {
-    transform: translate(-50%, -50%);
-    opacity: 1;
+    .button_7.is-only-arrow .arr-2 {
+      transform: translate(-50%, -50%);
+      opacity: 1;
+    }
   }
 }
 
@@ -171,9 +192,12 @@ $card-width: 336; // largeur de la carte (px) pour hover-zoom
     transform: scaleX(0.55);
   }
 
-  .mega_feature:hover .mega_feature-line,
-  .mega_feature:focus-visible .mega_feature-line {
-    transform: none;
+  .mega_feature {
+    @include card-hover {
+      .mega_feature-line {
+        transform: none;
+      }
+    }
   }
 
   // Ouverture du méga-menu : la carte est là avec le panneau (pas d'arrivée
