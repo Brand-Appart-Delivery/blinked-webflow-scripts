@@ -1,0 +1,13 @@
+{
+  "page": "Réalisations (/realisations)",
+  "pageId": "697b7e86362eefc32b389ab9",
+  "date": "2026-12-10",
+  "note": "Rangée de filtres par secteur avant remplacement par la barre recherche + liste (comme le Blog).",
+  "structure": "section[data-cases].cases_section > padding-global > container-large > .cases_inner > .cases_header + div.cases_filters[data-cases-filters][role=group][aria-label='Filtrer par secteur'] > (a.cases_filter.is-active[data-cases-filter=all] > div 'Tous' + div.cases_filter-count[data-cases-count] '(0)') + Collection List « Secteurs Réalisations » (.cases_filter-list > .cases_filter-item > div.cases_filter-sep[aria-hidden] '/' + a.cases_filter[data-cases-filter] > div[data-cases-filter-name] (nom CMS) + div.cases_filter-count[data-cases-count]) ; puis Collection List Réalisations (.cases_grid > [data-cases-card])",
+  "elementIds": {
+    "cases_filters": "785f0a99-e690-768f-ee4f-45ad955260a1",
+    "bouton Tous": "a2933663-c4f3-dfea-cf78-6e1d1306de4d",
+    "liste secteurs": "faaf33e8-8b76-31a2-e7d3-27fb800c0d60",
+    "liste cartes": "047b12fc-f4bd-a4e3-b6ae-00b9e4a2f75d"
+  }
+}

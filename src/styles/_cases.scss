@@ -5,18 +5,23 @@
 @use "zoom" as *;
 @use "tokens" as *;
 
-// --- Filtre ---------------------------------------------------------------
+// --- Filtre (recherche + secteurs, mêmes classes que le Blog) ----------------
 
-// Les séparateurs « / » sont des éléments Webflow (.cases_filter-sep).
-
-.cases_filter.is-active .cases_filter-count {
-  color: inherit;
+// Sur le Blog, Webflow cale la liste à droite via un id « w-node-… » : on
+// reproduit ce placement ici.
+[data-cases] .select-wrapper {
+  justify-self: end;
 }
 
-// Invisible tant que le JS n'a pas compté les secteurs (évite le saut au
-// load). Même règle dans le head code Webflow, pour qu'elle s'applique
-// avant le chargement de main.css. Repli : visible au bout de 3 s si le
-// JS ne passe pas.
+// Message « aucun cas client » : affiché par le JS quand rien ne correspond.
+[data-cases-empty]:not(.is-visible) {
+  display: none;
+}
+
+// Invisible tant que le JS n'a pas créé les options du select (évite le
+// saut au load). Même règle dans le head code Webflow, pour qu'elle
+// s'applique avant le chargement de main.css. Repli : visible au bout de
+// 3 s si le JS ne passe pas.
 [data-cases-filters]:not(.is-ready) {
   opacity: 0;
   animation: cases-filters-fallback 0s 3s forwards;
@@ -29,15 +34,6 @@
 @keyframes cases-filters-fallback {
   to {
     opacity: 1;
-  }
-}
-
-// Mobile : la rangée défile horizontalement, sans barre visible.
-.cases_filters {
-  scrollbar-width: none;
-
-  &::-webkit-scrollbar {
-    display: none;
   }
 }
 

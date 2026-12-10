@@ -20,7 +20,7 @@ Légende des statuts : **Publiée** = `draft:false` et publiable · **Brouillon*
 | Home | `/` | `6979ce915767387cd0f9aa26` | Publiée (modifiée le 17/11/2026) | Page d'accueil |
 | Services | `/services` | `697b459098e7daa6c0ee89bc` | Publiée (modifiée le 17/11/2026) | Vue d'ensemble des services (SEA, SMA, Display) |
 | Qui sommes-nous | `/qui-sommes-nous` | `6989c7d23794657899686d94` | Publiée | Page agence : équipe, processus, groupe Jaws |
-| Réalisations | `/realisations` | `697b7e86362eefc32b389ab9` | Publiée | Liste des cas clients |
+| Réalisations | `/realisations` | `697b7e86362eefc32b389ab9` | Publiée | Liste des cas clients. Depuis le 2026-12-10 : barre recherche + liste des secteurs (classes du Blog, `form[data-cases-filters]`, `components/cases-filter.js`) à la place des onglets ; étiquette « Nos résultats » |
 | Blog | `/blog` | `6979ce915767387cd0f9aa27` | Publiée | Liste des articles (recherche Finsweet List) |
 | Lexique | `/lexique` | `6979ce915767387cd0f9aa31` | Publiée | Glossaire filtrable par lettre |
 | Contact | `/contact` | `6979ce915767387cd0f9aa35` | Publiée | Formulaire de contact |
@@ -32,7 +32,7 @@ Légende des statuts : **Publiée** = `draft:false` et publiable · **Brouillon*
 | Legal / CGV | `/legal/conditions-generales-de-vente` | `698ddabb5f6f07203997da89` | Publiée | Page légale |
 | Style Guide | `/style-guide` | `6979ce915767387cd0f9aa2a` | Brouillon | Style guide Client-First (`fs-styleguide_*`) |
 | Static page | `/static-template-slug-1769686349586` | `697b4553b0798c9972c15fba` | Brouillon | Gabarit de page vierge |
-| Page juridique | `/static-template-slug-1749804729172` | `6979ce915767387cd0f9aa30` | Brouillon | Gabarit de page légale |
+| Page juridique | `/static-template-slug-1749804729172` | `6979ce915767387cd0f9aa30` | Brouillon | Gabarit de page légale, aligné le 2026-12-10 sur Mentions / CGV (Nav + Footer, `is-hero`, rich text modèle : chapeau, h2 numérotés, liste, h3, date). Slot « Mega menu » de la Nav vide : le coller depuis la Home |
 | Marquee CSS | `/marquee-css` | `6979ce915767387cd0f9aa33` | Brouillon | Bac à sable pour le marquee CSS (`👌-marquee-*`) |
 
 ### 1.1 bis Pages services et sous-services (créées le 1/12/2026, en brouillon)

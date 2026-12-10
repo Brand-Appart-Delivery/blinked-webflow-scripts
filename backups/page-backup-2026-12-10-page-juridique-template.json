@@ -1,0 +1,8 @@
+{
+  "page": "Page juridique (gabarit, brouillon)",
+  "pageId": "6979ce915767387cd0f9aa30",
+  "date": "2026-12-10",
+  "note": "État avant alignement sur Mentions légales / CGV. Pas de Nav ni de Footer, padding-section-medium sans is-hero, lien retour sans cible.",
+  "structure": "page-wrapper > [Global Styles] + main.main-wrapper > section.section_juridique > padding-global > container-large > padding-section-medium > layout-juridique > (juridique-heading > a.return-juridique [icon-embed-xsmall + 'Retour à l’accueil'] + h1 'Mentions légales') + juridique-content > juridique-item_coontent > rich-text-juridique",
+  "richText": "<h3>Propriétaire du site</h3><p>Le site est la propriété “Nom de l’entreprise” Le responsable de la publication est “Nom de l’entreprise”</p>"
+}
