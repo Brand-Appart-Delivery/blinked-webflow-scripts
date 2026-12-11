@@ -335,6 +335,8 @@ L'API renvoie 37 entrées, car chaque formulaire est dupliqué pour chacun des 3
 
 Aucun formulaire ne configure de redirection (`redirectUrl: null`) ni d'email de confirmation.
 
+Formulaires de filtre ou de recherche (Blog, Lexique ×2, Réalisations ×2) : depuis le 2026-12-11, leurs messages de succès et d'erreur sont masqués (réglage Visibility de Webflow, donc absents du HTML). L'envoi est bloqué par Finsweet List (`fs-list-element="filters"`) ou par `components/cases-filter.js`. Newsletter du footer : texte « Inscription confirmée, merci ! », `role="status"` / `role="alert"`, style animé dans `_footer.scss`.
+
 ---
 
 ## 7. Custom code au niveau des pages

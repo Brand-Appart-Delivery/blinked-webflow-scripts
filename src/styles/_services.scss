@@ -32,6 +32,17 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   line-height: 0;
 }
 
+// Fil d'Ariane (« Services > … ») : orange au survol, comme celui des
+// articles. Le lien n'a pas de classe dans Webflow, on le cible par son conteneur.
+.padding-section-service-hero .text-size-small > a {
+  transition: color 0.3s ease;
+
+  &:hover,
+  &:focus-visible {
+    color: $orange;
+  }
+}
+
 // Bouton contour : se remplit au survol
 .svc_button_outline {
   transition:
@@ -518,6 +529,7 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     animation: none;
   }
 
+  .padding-section-service-hero .text-size-small > a,
   .svc_button_outline,
   .svc_exp_illu,
   .svc_benefit_img {

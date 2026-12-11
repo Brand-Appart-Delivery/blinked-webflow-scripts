@@ -5,7 +5,7 @@
 //     Collection List Sous-services en mode « items sélectionnés »
 //     (.mega_feature-cms > .mega_feature-list > .mega_feature-item)
 //       a.mega_feature[data-mega-feature]        cadre (arrondi, bordure), lien vers la page de l'item
-//         .mega_feature-inner                    contenu ; son fond (dégradé + halos) passe en ::before et zoome seul au survol
+//         .mega_feature-inner                    contenu ; le fond (dégradé, halo, ondes) passe en pseudo-éléments et zoome seul au survol
 //           .mega_feature-top > composant Tagline (variante Dark Orange)
 //           .mega_feature-body
 //             .mega_feature-title                champ « Nom »
@@ -59,40 +59,42 @@ $card-width: 336; // largeur de la carte (px) pour hover-zoom
   }
 }
 
-// Intensité du halo orange, animable (dégradé non animable sinon)
-@property --mega-feature-halo {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
+// Le fond (dégradé + halos, aussi posé dans Webflow pour le Designer) passe
+// dans des calques : au survol, seuls ces calques zooment, le contenu
+// (Tagline, textes, bouton) ne bouge pas. Trois calques, du bas vers le haut :
+//   .mega_feature::before         dégradé de fond
+//   .mega_feature-inner::before   halo orange, apparaît au survol (opacity)
+//   .mega_feature-inner::after    ondes
+// Le halo est un calque à part pour animer son opacity : une variable
+// @property dans le dégradé ne s'animait pas partout (saut instantané).
+.mega_feature::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(110% 80% at 100% 0%, rgba($orange, 0.55) 0%, rgba($orange, 0.12) 38%, rgba($orange, 0) 62%),
+    radial-gradient(90% 70% at 0% 100%, rgba(128, 148, 216, 0.28) 0%, rgba(128, 148, 216, 0) 60%),
+    linear-gradient(160deg, #1c2854 0%, $navy 70%);
+  transition: transform 0.9s $arrow-ease;
+  pointer-events: none;
 }
 
-// Le fond (dégradé + halos, aussi posé dans Webflow pour le Designer) passe
-// dans un calque ::before : au survol, seul ce calque zoome, le contenu
-// (Tagline, textes, bouton) ne bouge pas.
 .mega_feature-inner {
   position: relative;
   isolation: isolate;
   background: none;
 
+  // Halo orange qui s'intensifie au survol
   &::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
-    background:
-      // halo orange qui s'intensifie au survol. Valeur de secours 0 : sans
-      // @property (anciens navigateurs), var() vide rendrait tout le fond invalide
-      radial-gradient(
-        70% 60% at 100% 0%,
-        rgba($orange, calc(0.45 * var(--mega-feature-halo, 0))),
-        rgba($orange, 0) 70%
-      ),
-      radial-gradient(110% 80% at 100% 0%, rgba($orange, 0.55) 0%, rgba($orange, 0.12) 38%, rgba($orange, 0) 62%),
-      radial-gradient(90% 70% at 0% 100%, rgba(128, 148, 216, 0.28) 0%, rgba(128, 148, 216, 0) 60%),
-      linear-gradient(160deg, #1c2854 0%, $navy 70%);
+    background: radial-gradient(70% 60% at 100% 0%, rgba($orange, 0.45), rgba($orange, 0) 70%);
+    opacity: 0;
     transition:
       transform 0.9s $arrow-ease,
-      --mega-feature-halo 0.5s ease;
+      opacity 0.5s ease;
     pointer-events: none;
   }
 
@@ -145,13 +147,14 @@ $card-width: 336; // largeur de la carte (px) pour hover-zoom
     border-radius: hover-radius($radius);
     border-color: rgba($orange, 0.3);
 
-    .mega_feature-inner::before {
-      transform: scale(hover-zoom($card-width));
-      --mega-feature-halo: 1;
-    }
-
+    &::before,
     .mega_feature-inner::after {
       transform: scale(hover-zoom($card-width));
+    }
+
+    .mega_feature-inner::before {
+      transform: scale(hover-zoom($card-width));
+      opacity: 1;
     }
 
     .button_7.is-only-arrow .arr-1 {
@@ -212,6 +215,7 @@ $card-width: 336; // largeur de la carte (px) pour hover-zoom
   );
 
   .navbar9_dropdown:not(.w--open) {
+    .mega_feature::before,
     .mega_feature-inner::before,
     .mega_feature-inner::after {
       transform: scale(1.12);
@@ -261,6 +265,7 @@ $card-width: 336; // largeur de la carte (px) pour hover-zoom
   .mega_feature:focus-visible {
     border-radius: $radius;
 
+    &::before,
     .mega_feature-inner::before,
     .mega_feature-inner::after {
       transform: none;
@@ -276,6 +281,7 @@ $card-width: 336; // largeur de la carte (px) pour hover-zoom
 // --- Mouvement réduit : pas d'animation ------------------------------------
 @media (prefers-reduced-motion: reduce) {
   .mega_feature,
+  .mega_feature::before,
   .mega_feature-inner::before,
   .mega_feature-inner::after,
   .mega_feature-line,
@@ -287,8 +293,13 @@ $card-width: 336; // largeur de la carte (px) pour hover-zoom
   }
 
   .navbar9_dropdown:not(.w--open) {
+    .mega_feature::before,
     .mega_feature-inner::before,
-    .mega_feature-inner::after,
+    .mega_feature-inner::after {
+      transform: none;
+    }
+
+    // (pas le halo, qui reste à opacity 0 hors survol)
     .mega_feature-top,
     .mega_feature-title,
     .mega_feature-text,
@@ -302,6 +313,8 @@ $card-width: 336; // largeur de la carte (px) pour hover-zoom
     }
   }
 
+  .mega_feature:hover::before,
+  .mega_feature:focus-visible::before,
   .mega_feature:hover .mega_feature-inner::before,
   .mega_feature:hover .mega_feature-inner::after,
   .mega_feature:focus-visible .mega_feature-inner::before,

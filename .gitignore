@@ -37,3 +37,4 @@ tmp/
 backups/cms-backup-*.json
 backups/webflow-*.md
 backups/*.csv
+backups/images-*/

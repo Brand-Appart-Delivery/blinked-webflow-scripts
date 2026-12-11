@@ -199,6 +199,19 @@ Bilan par page :
   - GIF `Gif-presentez-vous.gif` : 334 Ko (article `loutbound-marketing…`)
   - PNG de 240 à 300 Ko : `Image-01_1x.png` (contact), `Image-02_2x.png` (home), `Header_2x.png` (k-way)
   - formats : 88 webp, 26 avif, 42 png, 11 jpg, 26 svg, 1 gif. Lazy-loading : 1 771 `loading="lazy"`, 2 `eager`.
+  - **2026-12-10** : les 30 PNG/JPG des assets affichés sur le site convertis en WebP via l'API
+    (`compress_assets`, remplacement sur place, même ID d'asset) : 5,3 Mo → 2,2 Mo. Originaux
+    et manifeste dans `backups/images-2026-12-10/`. Deux restent en PNG (le WebP était plus lourd).
+    Les images des **champs image du CMS** ne sont pas des assets du site : `compress_assets`
+    ne les voit pas (conversion locale + mise à jour des fiches nécessaire). Les og:image restent en JPG.
+  - **2026-12-11** : les champs image du CMS (Réalisations, vignettes du blog…) sont déjà servis en
+    WebP optimisé par Webflow (ex. couverture K-Way 2,5 Mo → 257 Ko servis) : rien à faire. Traités
+    à la main : logos Snapchat (2216 px, 870 Ko → 3 Ko) et Prime Vidéo (62 Ko → 4 Ko) de
+    🔒 Plateformes Services, et 5 images du rich text de 2 vieux articles (634 → 193 Ko, GIF → WebP
+    animé). Sauvegardes : `backups/cms-backup-2026-12-11-*.json` et `backups/images-2026-12-11-cms/`.
+  - Reste : og:image de l'accueil = capture PNG de 1,35 Mo ; 4 logos de la home gardent d'anciennes
+    variantes PNG dans leur `srcset` (re-sélectionner l'image dans le Designer) ; le JSON-LD de
+    `/blog` liste des articles fictifs du template (`cms-future-20-…`, « Nom prénom »).
 - **Polices** : Golos Text via le WebFont loader (script bloquant + CSS Google Fonts), 5 graisses (300/400/500/600/700). Le CSS utilise aussi `font-weight: 800`, qui n'est pas chargé (gras synthétique), et une valeur invalide `font-weight: medium` (3 fois). Pistes : charger les polices en `<link>` avec `display=swap`, ou les héberger sur Webflow, et retirer le 300 s'il est rare.
 
 ---
