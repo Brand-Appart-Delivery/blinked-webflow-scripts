@@ -184,7 +184,6 @@ ces deux champs.
 |---|---|---|---|---|
 | Nom de l'entreprise | `name` | PlainText | R | |
 | Slug | `slug` | PlainText | R | |
-| Levier | `levier` | Reference → Leviers Réalisations | | remplacé par `tags-leviers`, groupe « À supprimer » (suppression bloquée : encore lié dans le Designer) |
 | Image de couverture | `image-de-couverture` | Image | | |
 | SEO / Image de partage | `overlay` | Image | | og:image / twitter:image du template (slug historique `overlay`) |
 | Description brève | `description-breve` | PlainText 1 ligne | | |
@@ -194,7 +193,6 @@ ces deux champs.
 | Texte Pourcentage 2 | `texte-pourcentage-2` | PlainText 1 ligne | | |
 | Pourcentage 3 / Texte Pourcentage 3 | `pourcentage-3` / `texte-pourcentage-3` | PlainText 1 ligne | | **jamais remplis** |
 | Pourcentage 4 / Texte Pourcentage 4 | `pourcentage-4` / `texte-pourcentage-4` | PlainText 1 ligne | | **jamais remplis** |
-| Services | `services` | MultiReference → Services | | 1 item renseigné |
 | Secteurs Case studies | `secteurs-case-studies` | MultiReference → Secteurs Réalisations | | 1 item renseigné |
 | Avis | `avis` | Reference → Témoignages clients | | 1 item renseigné |
 | SEO / Meta-title | `seo-meta-title` | PlainText 1 ligne | | SEO — **vide partout** |
@@ -438,7 +436,16 @@ carte résultat clé, « Les résultats clés » (Pourcentage 1-4),
 carrousel des autres cas.
 
 Champs regroupés dans le CMS : Hero · Carte résultat clé · Les résultats clés · Récit (composants) ·
-Le mot du client · Cartes et classement · SEO (Meta-title, Meta-desc, Image de partage) · À supprimer (`levier`).
+Le mot du client · Cartes et classement · SEO (Meta-title, Meta-desc, Image de partage).
+
+2026-12-11 : champs `image-carte-paysage` et `image-carte-paysage-inversee` supprimés (cartes paysage de la
+home remplacées par le carrousel `cslider`, qui lit « Image carte »). `levier` était relié dans
+`section_infos`, une des 4 sections masquées de l'ancienne fiche (`section_header_cs`, `section_infos`,
+`section_pourcent`, `section_avis`), supprimées le même jour. `services` (MultiRef, lu nulle part)
+supprimé aussi. `levier` supprimé après retrait de l'ancienne liste masquée de `/realisations`
+(`section_case-study`, « Trier par levier »). Code des cartes `.home-case` retiré (`_home-cases.scss`,
+`animations/home-cases.js`). Sauvegarde :
+`backups/cms-backup-2026-12-11-realisations-champs-inutilises.json`.
 
 2026-12-07 : champs `problematique-titre`, `-texte-1`, `-texte-2` supprimés (contenu déjà recopié dans
 « Récit »), ainsi que la section Problématique masquée du template. `levier` reste à supprimer (encore

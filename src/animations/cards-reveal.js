@@ -14,7 +14,6 @@ import { prefersReducedMotion } from "../utils/motion.js";
 const SELECTORS = [
   ".services_card",
   ".chiffre-cle_block_bloc",
-  ".home-case",
   ".temoignages_block",
   ".blog34_item-link",
   ".groupe_grid_block",

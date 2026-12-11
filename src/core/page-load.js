@@ -6,11 +6,11 @@
 //    La même règle est dans le head code Webflow pour agir avant ce script.
 //
 // 2. Images chargées tout de suite (pas en lazy-load) là où on les voit dès
-//    l'arrivée ou très vite : cartes « Nos succès » de la home et toutes les
-//    images des fiches cas client. Évite aussi les sauts de hauteur au scroll.
+//    l'arrivée ou très vite : toutes les images des fiches cas client.
+//    Évite aussi les sauts de hauteur au scroll.
 //    Option Webflow : [data-eager-images] sur un conteneur pour en ajouter.
 
-const EAGER = [".home-case_image", ".home-case_image-reverse", "[data-eager-images] img"];
+const EAGER = ["[data-eager-images] img"];
 const CASE_STUDY_PATH = /^\/case-studie\//; // template « Réalisations »
 
 function scrollToTopOnReload() {

@@ -112,6 +112,9 @@ méga-menu), triée par « Ordre ». Chaque carte est un lien vers la fiche sous
   Expertises Services, 6 dessinées pour l'occasion (Bing, ChatGPT, Leadgen, Stratégie Social Ads,
   Amazon DSP, Retargeting).
 - Texte : champ `description-breve` (1 phrase, ~80 caractères).
+- Champ `sous-titre-menu` des **Sous-services** supprimé le 2026-12-11 : branché nulle part, rempli sur
+  la seule fiche Bing Ads (« Microsoft Advertising »). Sauvegarde :
+  `backups/cms-backup-2026-12-11-sous-services-sous-titre-menu.json`. Celui de **Services** reste (ordre des colonnes du méga-menu).
 - Titre et intro de la section : champs `expertises-titre-section` / `expertises-description-section`
   de la fiche Service.
 - Le champ `expertises` (Expertises Services) des fiches Service n'est plus affiché.
